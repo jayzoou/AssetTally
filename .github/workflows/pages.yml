@@ -56,6 +56,10 @@ jobs:
 
   verify:
     needs: deploy
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit, firefox]
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -68,8 +72,9 @@ jobs:
           cache: npm
           cache-dependency-path: website/package-lock.json
       - run: npm ci --no-audit --no-fund
-      - run: npx playwright-core install --with-deps --only-shell chromium
+      - run: npx playwright-core install --with-deps ${{ matrix.engine }}
       - name: Allow the Playwright headless shell to create its Chromium sandbox
+        if: matrix.engine == 'chromium'
         run: |
           shell=("$HOME"/.cache/ms-playwright/chromium_headless_shell-*/chrome-headless-shell-linux*/chrome-headless-shell)
           test "${#shell[@]}" = 1 && test -x "${shell[0]}" || exit 1
@@ -80,3 +85,5 @@ jobs:
           }
           EOF
       - run: npm run test:live
+        env:
+          BROWSER: ${{ matrix.engine }}

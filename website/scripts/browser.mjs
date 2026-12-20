@@ -107,6 +107,11 @@ try {
   await page.locator('.download .button').click()
   // The URL commits before the inline screenshots arrive on slower connections.
   await page.waitForURL(site.url + 'hoobank.html', { waitUntil: 'load' })
+  // Firefox keeps offscreen previews lazy even after the document load event.
+  for (const image of await page.locator('.shots img').all()) {
+    await image.scrollIntoViewIfNeeded()
+    await image.evaluate((img) => img.decode())
+  }
   const screenshots = await page
     .locator('img')
     .evaluateAll((images) => images.map((image) => [image.complete, image.naturalWidth, image.naturalHeight]))

@@ -17,7 +17,7 @@ npm run preview -- --host 127.0.0.1
 
 ## GitHub Pages
 
-推送到 main 的官网改动会触发 [Website](../.github/workflows/pages.yml) 工作流。构建和静态检查通过后，仅上传 website/dist，部署后比对提交号并通过 Chromium 验证线上页面。也可在 main 手动触发。线上复测使用以下命令，设置 GITHUB_SHA 可同时核对版本。
+推送到 main 的官网改动会触发 [Website](../.github/workflows/pages.yml) 工作流。构建和静态检查通过后，仅上传 website/dist，部署后比对提交号并通过 Chromium、WebKit 和 Firefox 验证线上页面。也可在 main 手动触发。线上复测使用以下命令，设置 GITHUB_SHA 可同时核对版本。
 
 ```sh
 npm run test:live
