@@ -6,7 +6,7 @@ import { join } from 'node:path'
 import { readFile, readdir } from 'node:fs/promises'
 import assetTally from '../dist/index.js'
 import { verify } from '../dist/verify.js'
-import { fixture, markup, componentFixture } from './fixtures.mjs'
+import { fixture, markup, componentFixture, shared } from './fixtures.mjs'
 
 // Firefox on macOS requires a profile in a short, canonical temp directory.
 if (process.platform === 'darwin') process.env.TMPDIR = '/private/tmp'
@@ -132,10 +132,25 @@ if (engines.includes(chromium))
   test('dev consumes markers without encoding images', async (t) => {
     const browser = await chromium.launch(launchOptions)
     t.after(() => browser.close())
-    for (const kind of ['react', 'html', 'vue'])
+    for (const kind of ['react', 'react-entry', 'html', 'vue'])
       await t.test(kind, async (t) => {
-        const f = await fixture(kind)
+        const f = await fixture(kind === 'react-entry' ? 'react' : kind)
         t.after(f.clean)
+        // A component export can Fast Refresh. An entry calling createRoot
+        // can briefly render its edit before Vite reloads the whole document.
+        if (kind === 'react') {
+          await f.put(
+            'App.tsx',
+            `import hero from './source.png'
+export default function App(){return <>${shared}<img id="local" src={hero}/></>}`,
+          )
+          await f.put(
+            'main.tsx',
+            `import {createRoot} from 'react-dom/client'
+import App from './App'
+createRoot(document.getElementById('app')!).render(<App/>)`,
+          )
+        }
         const server = await createServer({
           configFile: false,
           root: f.root,
@@ -143,6 +158,7 @@ if (engines.includes(chromium))
           server: { host: '127.0.0.1', port: 0 },
           logLevel: 'error',
         })
+        server.ws.on('assettally:probe', (_, client) => client.send('assettally:ready', {}))
         await server.listen()
         t.after(() => server.close())
         const p = await browser.newPage()
@@ -163,13 +179,38 @@ if (engines.includes(chromium))
           )
         }
         await checkOriginal()
-        const entry = kind === 'html' ? 'index.html' : kind === 'react' ? 'main.tsx' : 'App.vue'
+        const entry = { html: 'index.html', react: 'App.tsx', 'react-entry': 'main.tsx', vue: 'App.vue' }[
+          kind
+        ]
         const initial = await f.read(entry)
-        await f.put(entry, initial.replace('id="auto"', 'id="auto" alt="updated" no-assettally'))
+        // The DOM can render before Vite finishes dependency discovery or
+        // reconnects after a full reload. Probe this document before each edit.
+        const edit = async (source) => {
+          await p.waitForLoadState('load')
+          await server.waitForRequestsIdle()
+          await p.evaluate(async () => {
+            const { createHotContext } = await import('/@vite/client')
+            const hot = createHotContext('/assettally-test-probe')
+            await new Promise((resolve, reject) => {
+              const timeout = setTimeout(() => reject(Error('Vite HMR handshake timed out')), 5000)
+              const ready = () => {
+                clearTimeout(timeout)
+                hot.off('assettally:ready', ready)
+                resolve()
+              }
+              hot.on('assettally:ready', ready)
+              hot.send('assettally:probe', {})
+            })
+          })
+          const reload = kind === 'html' || kind === 'react-entry'
+          await Promise.all([reload && p.waitForEvent('load', { timeout: 8000 }), f.put(entry, source)])
+        }
+        await edit(initial.replace('id="auto"', 'id="auto" alt="updated" no-assettally'))
         await p.locator('#auto[alt=updated]').waitFor({ state: 'attached', timeout: 8000 })
         assert.equal(await p.locator('[no-assettally],[no-assettaiiy]').count(), 0)
-        await f.put(entry, initial)
+        await edit(initial)
         await p.locator('#auto:not([alt])').waitFor({ state: 'attached', timeout: 8000 })
+        assert.equal(await p.locator('[no-assettally],[no-assettaiiy],[srcset]').count(), 0)
         await checkOriginal()
       })
   })
