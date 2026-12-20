@@ -97,16 +97,25 @@ try {
   }
   await page.goto(site.url + 'zh/')
   await page.locator('.cases a').nth(1).click()
-  assert.equal(page.url(), site.url + 'zh/reports/sakai/#controlled')
+  await page.waitForURL(site.url + 'zh/reports/sakai/#controlled')
   assert.equal(await page.locator('#controlled .metric').count(), 6)
   await page.goto(site.url + 'zh/')
   await page.locator('.card-link').click()
-  assert.equal(page.url(), site.url + 'zh/reports/hoobank/')
+  await page.waitForURL(site.url + 'zh/reports/hoobank/')
   await page.locator('.language').click()
-  assert.equal(page.url(), site.url + 'reports/hoobank/')
+  await page.waitForURL(site.url + 'reports/hoobank/')
   await page.locator('.download .button').click()
-  assert.equal(page.url(), site.url + 'hoobank.html')
-  assert.ok((await page.locator('img').count()) >= 4)
+  // The URL commits before the inline screenshots arrive on slower connections.
+  await page.waitForURL(site.url + 'hoobank.html', { waitUntil: 'load' })
+  const screenshots = await page
+    .locator('img')
+    .evaluateAll((images) => images.map((image) => [image.complete, image.naturalWidth, image.naturalHeight]))
+  assert.deepEqual(screenshots, [
+    [true, 390, 823],
+    [true, 390, 823],
+    [true, 1440, 900],
+    [true, 1440, 900],
+  ])
   assert.deepEqual(failures, [])
   if (live) {
     const manifest = await page.request.get(site.url + 'sidepages.json')

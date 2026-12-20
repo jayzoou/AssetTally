@@ -36,6 +36,12 @@ export async function serve() {
       'Content-Length': bytes.length,
       ...(compress ? { 'Content-Encoding': 'gzip' } : {}),
     })
+    // Exercise a committed navigation with the screenshot payload still in flight.
+    if (key === 'hoobank.html' && request.method === 'GET') {
+      response.write(bytes.subarray(0, 4096))
+      setTimeout(() => response.end(bytes.subarray(4096)), 150)
+      return
+    }
     response.end(request.method === 'HEAD' ? undefined : bytes)
   })
   server.listen(0, '127.0.0.1')
