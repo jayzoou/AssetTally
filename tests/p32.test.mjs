@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { join } from 'node:path'
 import { readFile } from 'node:fs/promises'
 import { availableParallelism } from 'node:os'
-import { fixture, sizes } from './fixtures.mjs'
+import { fullMemoryBudget, fixture, sizes } from './fixtures.mjs'
 import { screenshot, cover } from './p15.fixture.mjs'
 import { Encoder } from '../dist/images.js'
 import { configure } from '../dist/config.js'
@@ -18,6 +18,7 @@ const card = { source: 'tailwind', basis: 'viewport-bound', sizes: 'auto, 100vw'
 const run = (encoder, path, layout = card) => encoder.optimize(path, policy, layout, false, undefined, true)
 
 test('medium cards overlap within the decode budget and match sequential and warm files', async (t) => {
+  fullMemoryBudget(t)
   const f = await fixture()
   t.after(f.clean)
   const paths = []

@@ -5,7 +5,7 @@ import type { ResolvedConfig } from 'vite'
 
 export function literalHero(id: string, code: string) {
   return (
-    /(?:^|\/)(?:Hero|Banner|Masthead)(?:Section|Widget|Banner)?\.vue$/i.test(id) &&
+    /(?:^|[\\/])(?:Hero|Banner|Masthead)(?:Section|Widget|Banner)?\.vue$/i.test(id) &&
     /<img\b/.test(code) &&
     !/<(?:script|style|picture)\b|no-assetta/i.test(code)
   )

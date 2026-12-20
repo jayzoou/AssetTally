@@ -1,6 +1,6 @@
 import { basename, dirname, posix, resolve } from 'node:path'
 import type { Rollup } from 'vite'
-import type { Context, RecordLine } from './transform.js'
+import { nativeId, type Context, type RecordLine } from './transform.js'
 import type { Site } from './sources.js'
 import type { Result } from './images.js'
 
@@ -235,7 +235,7 @@ export async function preload(ctx: Context, bundle: Rollup.OutputBundle) {
     for (const file of chunk.imports) if (bundle[file]) queue.add(bundle[file])
     for (const id of Object.keys(chunk.modules)) {
       if (/(?:^|\/)(?:react-router(?:-dom)?|vue-router|@tanstack\/react-router)\//.test(id)) router = true
-      if (chunk.modules[id].renderedLength !== 0) eager.add(id)
+      if (chunk.modules[id].renderedLength !== 0) eager.add(nativeId(id))
     }
   }
   for (const x of outputs)

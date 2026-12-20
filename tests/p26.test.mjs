@@ -5,7 +5,7 @@ import { readFile } from 'node:fs/promises'
 import sharp from 'sharp'
 import { configure } from '../dist/config.js'
 import { Encoder, equalRgba } from '../dist/images.js'
-import { fixture, sizes, markup, backgroundFixture } from './fixtures.mjs'
+import { fullMemoryBudget, fixture, sizes, markup, backgroundFixture } from './fixtures.mjs'
 import { screenshot, cover } from './p15.fixture.mjs'
 import { responsiveFixture } from './p12.fixture.mjs'
 
@@ -128,6 +128,7 @@ test('small square thumbnails keep 2x by default, strict public budgets can fit 
 })
 
 test('the image queue admits three verified small surfaces, two large ones, and settles after decode failures', async (t) => {
+  fullMemoryBudget(t)
   const f = await fixture()
   t.after(f.clean)
   async function batch(edge, corrupt) {

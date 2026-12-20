@@ -12,6 +12,12 @@ import type { Site } from './sources.js'
 
 const load = createRequire(import.meta.url)
 export const slash = (s: string) => s.split(sep).join('/')
+// Keep virtual identifiers and query strings opaque at the Vite boundary.
+export function nativeId(id: string) {
+  if (sep === '/' || !isAbsolute(id)) return id
+  const end = id.search(/[?#]/)
+  return end < 0 ? id.replaceAll('/', sep) : id.slice(0, end).replaceAll('/', sep) + id.slice(end)
+}
 export function inside(root: string, path: string) {
   const rel = relative(root, path)
   return !isAbsolute(rel) && rel !== '..' && !rel.startsWith('..' + sep)
@@ -843,5 +849,8 @@ export async function transformSites(
     else edit().append('\n' + text + '\n')
   }
   if (!out?.hasChanged()) return
-  return { code: out.toString(), map: out.generateMap({ hires: true, source: id, includeContent: true }) }
+  return {
+    code: out.toString(),
+    map: out.generateMap({ hires: true, source: slash(id), includeContent: true }),
+  }
 }

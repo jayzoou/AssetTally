@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { join } from 'node:path'
 import { readFile } from 'node:fs/promises'
 import sharp from 'sharp'
-import { fixture, componentFixture } from './fixtures.mjs'
+import { fullMemoryBudget, fixture, componentFixture } from './fixtures.mjs'
 import { screenshot, cover } from './p15.fixture.mjs'
 import { configure } from '../dist/config.js'
 import { Encoder } from '../dist/images.js'
@@ -54,6 +54,7 @@ for (const channels of [3, 4])
   test(
     channels + '-channel overlapping covers honor the shared byte cap and match serial and cached files',
     async (t) => {
+      fullMemoryBudget(t)
       const f = await fixture()
       t.after(f.clean)
       const files = ['public/a.png', 'public/b.png']

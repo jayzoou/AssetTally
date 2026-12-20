@@ -5,7 +5,7 @@ import { join } from 'node:path'
 import { availableParallelism } from 'node:os'
 import { mkdir, readFile, symlink } from 'node:fs/promises'
 import { createRequire } from 'node:module'
-import { fixture, componentFixture } from './fixtures.mjs'
+import { fullMemoryBudget, fixture, componentFixture } from './fixtures.mjs'
 import { screenshot, cover } from './p15.fixture.mjs'
 import { Encoder } from '../dist/images.js'
 import { configure } from '../dist/config.js'
@@ -16,6 +16,7 @@ const optimize = (encoder, file, options = {}) =>
   encoder.optimize(file, policy(options), cover, false, undefined, true)
 
 test('mixed card probes wait for large permits and release the queue after errors', async (t) => {
+  fullMemoryBudget(t)
   const f = await fixture()
   t.after(f.clean)
   const enc = new Encoder(join(f.root, 'mix'), true, true)

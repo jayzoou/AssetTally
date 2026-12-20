@@ -9,7 +9,7 @@ import type { Plugin, ResolvedConfig } from 'vite'
 import { configure, type AssetTallyOptions } from './config.js'
 import { preload } from './priority.js'
 import { Encoder } from './images.js'
-import { inside, slash, resolveAsset, transformSites, type Context } from './transform.js'
+import { inside, nativeId, slash, resolveAsset, transformSites, type Context } from './transform.js'
 import { inspectBundle, finish, reportDirectory } from './report.js'
 import { validateVerify } from './verify-options.js'
 export type { AssetTallyOptions, Rule, ImageOptions, Method, Ignore } from './config.js'
@@ -52,7 +52,17 @@ export function assetTally(settings: AssetTallyOptions = {}): Plugin {
     name: 'assettally',
     enforce: 'pre',
     configResolved(config) {
-      c = config
+      // Vite exposes slash-separated paths even on Windows. Use native paths
+      // for graph keys shared with realpath/join, without mutating Vite's config.
+      c =
+        process.platform === 'win32'
+          ? {
+              ...config,
+              root: nativeId(config.root),
+              publicDir: nativeId(config.publicDir),
+              cacheDir: nativeId(config.cacheDir),
+            }
+          : config
     },
     async buildStart() {
       start = performance.now()
@@ -87,6 +97,7 @@ export function assetTally(settings: AssetTallyOptions = {}): Plugin {
       let cache = join(c.cacheDir, 'assettally')
       if (
         !inside(c.root, cache) ||
+        /[\s,?#"'<>]/.test(relative(c.root, cache)) ||
         inside(resolve(c.root, c.build.outDir), cache) ||
         (c.publicDir && inside(c.publicDir, cache))
       )
@@ -200,8 +211,8 @@ export function assetTally(settings: AssetTallyOptions = {}): Plugin {
       let entry: string | undefined
       const classic = new Set<string>()
       const resolver: import('./transform.js').Resolver = async (url, from) => {
-        const hit = await this.resolve(url, from, { skipSelf: true })
-        return hit && !hit.external ? hit.id : undefined
+        const hit = await this.resolve(url, slash(from), { skipSelf: true })
+        return hit && !hit.external ? nativeId(hit.id) : undefined
       }
       for (const id of inputs) {
         if (!id.endsWith('.html')) continue
@@ -420,7 +431,7 @@ export function assetTally(settings: AssetTallyOptions = {}): Plugin {
         const edited = await transformSites(
           ctx,
           code,
-          info.filename,
+          nativeId(info.filename),
           doc.sites,
           async () => undefined,
           isBuild() && !doc.customBase,
@@ -441,6 +452,8 @@ export function assetTally(settings: AssetTallyOptions = {}): Plugin {
         },
       },
       handler: timed('transform', async function (code, id, env) {
+        const viteId = id
+        id = nativeId(id)
         const ctx = current
         if (!ctx) return
         if (ctx.hydration && !/no-assetta/i.test(code)) return
@@ -481,7 +494,7 @@ export function assetTally(settings: AssetTallyOptions = {}): Plugin {
               !/position\s*:\s*fixed/.test(code))) &&
           !/[&?](?:module|src|inline)(?:[=&]|$)/.test(id) &&
           !id.includes('\0') &&
-          !id.includes('/node_modules/') &&
+          !viteId.includes('/node_modules/') &&
           inside(c.root, id.split('?')[0]) &&
           code.length < (ctx.batchThemes || ctx.runtime?.schedule ? 4096 : 512) &&
           /^\s*@import\s+["']\/(?:[\w-]+\/)*[\w-]+\.scss["']\s*;/.test(code)
@@ -505,7 +518,7 @@ export function assetTally(settings: AssetTallyOptions = {}): Plugin {
           !id.includes('?') &&
           !id.includes('\0') &&
           /\.(?:vue|[jt]sx?)$/.test(id) &&
-          !id.includes('/node_modules/') &&
+          !viteId.includes('/node_modules/') &&
           inside(c.root, id) &&
           code.includes('innerWidth') &&
           code.includes('innerHeight') &&
@@ -520,7 +533,7 @@ export function assetTally(settings: AssetTallyOptions = {}): Plugin {
           ctx?.enabled &&
           optimize &&
           !id.includes('\0') &&
-          !/\/node_modules\/|\.module\./.test(id) &&
+          !/\/node_modules\/|\.module\./.test(viteId) &&
           inside(c.root, id) &&
           (inlineStyle ||
             (/\.(?:s?css)$/.test(id) && !id.includes('?')) ||
@@ -556,7 +569,7 @@ export function assetTally(settings: AssetTallyOptions = {}): Plugin {
               if (!code.includes('url(') || /\.scss(?:&|$)/.test(id))
                 return {
                   code: styleEdits.toString(),
-                  map: styleEdits.generateMap({ source: id, hires: true, includeContent: true }),
+                  map: styleEdits.generateMap({ source: slash(id), hires: true, includeContent: true }),
                 }
             }
           }
@@ -572,7 +585,7 @@ export function assetTally(settings: AssetTallyOptions = {}): Plugin {
           id.includes('\0') ||
           id.includes('?') ||
           !inside(c.root, id) ||
-          /\/node_modules\//.test(id)
+          /\/node_modules\//.test(viteId)
         )
           return
         const pending = ctx.bridges.waiting.get(id)
@@ -595,8 +608,9 @@ export function assetTally(settings: AssetTallyOptions = {}): Plugin {
         ) {
           const { lateImports } = await import('./section-order.js')
           for (const spec of lateImports(code, id)) {
-            const child = await this.resolve(spec, id, { skipSelf: true })
-            if (child && !child.external && inside(c.root, child.id)) ctx.critical.lateModules.add(child.id)
+            const child = await this.resolve(spec, viteId, { skipSelf: true })
+            if (child && !child.external && inside(c.root, child.id))
+              ctx.critical.lateModules.add(nativeId(child.id))
           }
         }
         if (
@@ -615,11 +629,12 @@ export function assetTally(settings: AssetTallyOptions = {}): Plugin {
               /<Logo\b[^>]*(?:setDidLoad|onLoad|@load)\s*=/.test(code)
             ) {
               const spec = /^\s*import\s+Logo\s+from\s+["']([./][\w./-]+)["']/m.exec(code)?.[1]
-              const hit = spec && (await this.resolve(spec, id, { skipSelf: true }).catch(() => undefined))
-              if (hit && !hit.external) ctx.critical.loaders.set(id, hit.id)
+              const hit =
+                spec && (await this.resolve(spec, viteId, { skipSelf: true }).catch(() => undefined))
+              if (hit && !hit.external) ctx.critical.loaders.set(id, nativeId(hit.id))
             }
             if (
-              /\/Logo\.(?:[jt]sx|vue)$/i.test(id) &&
+              /\/Logo\.(?:[jt]sx|vue)$/i.test(viteId) &&
               !/(?:loading|fetchpriority|crossorigin|srcset|referrerpolicy)\s*=/i.test(code)
             ) {
               const src =
@@ -636,8 +651,8 @@ export function assetTally(settings: AssetTallyOptions = {}): Plugin {
           ) {
             const { parallelReads } = await import('./blocking.js')
             styleEdits = await parallelReads(ctx, id, code, async (spec, from) => {
-              const hit = await this.resolve(spec, from, { skipSelf: true })
-              return hit && !hit.external ? hit.id : undefined
+              const hit = await this.resolve(spec, slash(from), { skipSelf: true })
+              return hit && !hit.external ? nativeId(hit.id) : undefined
             }).catch(() => undefined)
           }
         }
@@ -659,7 +674,7 @@ export function assetTally(settings: AssetTallyOptions = {}): Plugin {
           if (styleEdits)
             return {
               code: styleEdits.toString(),
-              map: styleEdits.generateMap({ source: id, hires: true, includeContent: true }),
+              map: styleEdits.generateMap({ source: slash(id), hires: true, includeContent: true }),
             }
           return
         }
@@ -687,7 +702,7 @@ export function assetTally(settings: AssetTallyOptions = {}): Plugin {
           !css &&
           code.length < 262144 &&
           /(?:^|\/)(?:App|Hero(?:Section|Banner|Widget)?|Masthead|Home|index|main)\.(?:[jt]sx|vue)$/i.test(
-            id,
+            viteId,
           ) &&
           /<(?:p|h1)\b/.test(code)
         // Avoid the component pass for presentational JSX/SFC modules.
@@ -818,8 +833,8 @@ export function assetTally(settings: AssetTallyOptions = {}): Plugin {
           return
         }
         const resolver: import('./transform.js').Resolver = async (url, from) => {
-          const result = await this.resolve(url, from, { skipSelf: true })
-          return result && !result.external ? result.id : undefined
+          const result = await this.resolve(url, slash(from), { skipSelf: true })
+          return result && !result.external ? nativeId(result.id) : undefined
         }
         if (sample && !deferredFont) {
           const { collect } = await import('./fonts.js')

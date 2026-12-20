@@ -6,6 +6,18 @@ import react from '@vitejs/plugin-react'
 import sharp from 'sharp'
 import assetTally from '../dist/index.js'
 
+// Pixel assertions open output files by path. libvips must release them
+// before Vite replaces the output directory or a test invalidates the cache.
+if (process.platform === 'win32') sharp.cache(false)
+
+// These tests assert the full concurrency tier. Low-memory and live
+// feedback behavior are exercised separately with changing signals.
+export function fullMemoryBudget(t) {
+  t.mock.method(process, 'availableMemory', () => 2 * 1024 ** 3)
+  t.mock.method(process, 'constrainedMemory', () => 0)
+  t.mock.method(process.memoryUsage, 'rss', () => 200 * 1024 ** 2)
+}
+
 export const sizes = { sizes: '240px', widths: [240, 480], minBytes: 0 }
 export const shared =
   '<img id="original" src="/hero.png" no-assettaiiy /><img id="auto" src="/hero.png" /><img id="fixed" src="/hero.png" no-assettally="responsive" />'
@@ -81,7 +93,8 @@ const count=ref(0)
     read,
     run,
     plugins,
-    files: () => readdir(join(root, 'dist'), { recursive: true }),
+    files: async () =>
+      (await readdir(join(root, 'dist'), { recursive: true })).map((file) => file.replaceAll('\\', '/')),
     // Finder may recreate .DS_Store while Node is walking the temporary tree.
     clean: () => rm(root, { recursive: true, force: true, maxRetries: 3, retryDelay: 50 }),
   }
