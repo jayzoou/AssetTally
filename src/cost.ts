@@ -21,6 +21,7 @@ export async function componentPreflight(
 ) {
   const output = resolve(c.root, c.build.outDir)
   const cache = join(c.cacheDir, 'assettally')
+  const publicDir = c.publicDir && resolve(c.publicDir)
   const queue = [c.root]
   const modules: string[] = []
   let belowFloor = true,
@@ -70,7 +71,7 @@ export async function componentPreflight(
           if (!info.isFile()) return
           const { path, root } = rasters[j]
           if (!root) {
-            if (!c.publicDir || !path.startsWith(c.publicDir + sep)) return
+            if (!publicDir || !path.startsWith(publicDir + sep)) return
             rootOnly = false
           }
           belowFloor = false

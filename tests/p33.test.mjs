@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { join } from 'node:path'
 import { rename, readFile, writeFile, stat, utimes } from 'node:fs/promises'
+import { normalizePath } from 'vite'
 import { BuildClock } from '../dist/timing.js'
 import { fixture, componentFixture, sizes } from './fixtures.mjs'
 
@@ -112,19 +113,24 @@ for (const kind of ['vue', 'react'])
     assert.equal(warm.buildId, first.buildId)
     const index = join(f.root, 'cache/assettally/analysis-v1.json')
     assert.ok(!(await readFile(index, 'utf8')).includes('example.org/private'))
+    const target = normalizePath(join(f.root, file))
+    let rewrites = 0
     const rewritten = await run({
       plugins: [
         {
           name: 'rewrite',
           enforce: 'pre',
           transform(c, id) {
-            if (id === join(f.root, file)) return active
+            if (id !== target) return
+            rewrites++
+            return active
           },
         },
         ...f.plugins(),
         (await import('../dist/index.js')).default({ ...opts, report: 'detailed' }),
       ],
     })
+    assert.equal(rewrites, 1)
     assert.ok(
       rewritten.references.some((row) => row.asset === 'public/hero.png' && row.status === 'optimized'),
     )

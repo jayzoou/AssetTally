@@ -52,17 +52,9 @@ export function assetTally(settings: AssetTallyOptions = {}): Plugin {
     name: 'assettally',
     enforce: 'pre',
     configResolved(config) {
-      // Vite exposes slash-separated paths even on Windows. Use native paths
-      // for graph keys shared with realpath/join, without mutating Vite's config.
-      c =
-        process.platform === 'win32'
-          ? {
-              ...config,
-              root: nativeId(config.root),
-              publicDir: nativeId(config.publicDir),
-              cacheDir: nativeId(config.cacheDir),
-            }
-          : config
+      // Vite keys its Sass worker by this exact object. Normalize individual
+      // filesystem keys only, never clone or modify the resolved config.
+      c = config
     },
     async buildStart() {
       start = performance.now()

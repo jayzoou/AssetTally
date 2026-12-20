@@ -222,6 +222,19 @@ test('Vue reuses a root theme only while its imports emit no CSS rules', async (
     { css: { preprocessorOptions: { scss: { silenceDeprecations: ['import'] } } } },
   )
   assert.equal(other.sharedThemes, 2)
+  // A cached Sass worker from the first root must not hide CSS emitted
+  // by the same import in a different Vite project.
+  await second.put('_theme.scss', '.second-root {color:blue}')
+  const distinct = await second.run(
+    {},
+    { css: { preprocessorOptions: { scss: { silenceDeprecations: ['import'] } } } },
+  )
+  assert.equal(distinct.sharedThemes, 0)
+  const sheets = (await second.files()).filter((file) => file.endsWith('.css'))
+  assert.match(
+    (await Promise.all(sheets.map((file) => second.read('dist/' + file)))).join(''),
+    /\.second-root/,
+  )
   assert.equal((await run({ cache: false })).sharedThemes, 0)
   assert.equal((await run({}, { additionalData: (s) => s })).sharedThemes, 0)
   assert.equal((await run({ mode: 'audit' })).sharedThemes, 0)

@@ -5,7 +5,7 @@ import { relative, resolve } from 'node:path'
 import { getBindingIdentifiers, isFunction, traverseFast } from './visitors.js'
 import type { CallExpression, Node } from '@babel/types'
 import { program, type Site } from './sources.js'
-import { inside, slash, type Context, type RecordLine } from './transform.js'
+import { inside, nativeId, slash, type Context, type RecordLine } from './transform.js'
 import type { Ignore } from './config.js'
 
 import type { Layout } from './layout.js'
@@ -81,7 +81,7 @@ const raster = /\.(?:png|jpe?g)$/i
 
 async function catalog(ctx: Context, state: Runtime) {
   const c = ctx.config,
-    pub = c.publicDir
+    pub = nativeId(c.publicDir)
   if (!pub || !inside(c.root, pub) || (await realpath(pub)) !== pub) return []
   const queue = new Set([...state.roots].sort())
   const found = new Map<string, Asset>()
