@@ -45,7 +45,7 @@ jobs:
           ASSETTALLY_VITE: ${{ matrix.vite }}
 
   browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
@@ -58,6 +58,29 @@ jobs:
           cache: npm
       - run: npm ci --include=optional
       - run: npx playwright-core install --with-deps ${{ matrix.engine }}
+      - name: Allow the Playwright headless shell to create its Chromium sandbox
+        if: matrix.engine == 'chromium'
+        run: |
+          shell=("$HOME"/.cache/ms-playwright/chromium_headless_shell-*/chrome-headless-shell-linux*/chrome-headless-shell)
+          test "${#shell[@]}" = 1 && test -x "${shell[0]}" || exit 1
+          sudo apparmor_parser -r <<EOF
+          abi <abi/4.0>,
+          profile assettally-headless-shell "${shell[0]}" flags=(unconfined) {
+            userns,
+          }
+          EOF
+          node --input-type=module <<'JS'
+          import { chromium } from 'playwright-core'
+          import assert from 'node:assert/strict'
+          const browser = await chromium.launch({ chromiumSandbox: true, args: ['--enable-automation'] })
+          try {
+            const session = await browser.newBrowserCDPSession()
+            const command = await session.send('Browser.getBrowserCommandLine')
+            assert.ok(!command.arguments.includes('--no-sandbox'))
+          } finally {
+            await browser.close()
+          }
+          JS
       - run: npm run test:browser
         env:
           ASSETTALLY_BROWSER: ${{ matrix.engine }}

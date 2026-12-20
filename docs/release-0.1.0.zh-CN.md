@@ -37,5 +37,5 @@ npm pack --json
 ```
 
 - 对照候选包的 SHA-512 和文件清单。不要根据同名压缩包判断内容一致。检查 npm 中的双语 README 链接以及安装示例。
-- 当前仓库尚未建立发布提交和远端。建立版本来源后，核对仓库地址和包元数据，运行已有的 GitHub Actions 矩阵，特别是 Linux x64 和 Windows。本地结果不能代替远端 CI。
+- 在 [GitHub Actions](https://github.com/jayzoou/AssetTally/actions/workflows/test.yml) 对照候选提交的完整 SHA，确认 Linux x64、Linux ARM64、Windows 和 macOS 的 Node 22 / 24 构建、三种浏览器以及 Vite 7 / 8 安装测试全部通过。发布前核对仓库地址和包元数据。
 - 正式发布前再次检查包名、账号权限和登录状态。公开查询返回 404 不代表已经取得名称。确认发布授权后再执行发布操作，发布后从注册表重新安装验证。
