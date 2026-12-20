@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## 0.1.0
 
 - Optimize local PNG and JPEG images in React, Vue 3 and HTML client builds with Vite 7 or 8. Preserve explicit loading hints, source sets and per-image opt-outs.
 - Coordinate responsive image candidates, critical styles and font preloads. Inspect build timings, cache activity and output sizes.

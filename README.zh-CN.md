@@ -1,5 +1,6 @@
 # AssetTally
 
+[![npm 版本](https://img.shields.io/npm/v/assettally.svg)](https://www.npmjs.com/package/assettally)
 [![构建与测试](https://github.com/jayzoou/AssetTally/actions/workflows/test.yml/badge.svg?branch=main&event=push)](https://github.com/jayzoou/AssetTally/actions/workflows/test.yml?query=branch%3Amain)
 [![Node.js 22.12+](https://img.shields.io/badge/Node.js-22.12%2B-43853d)](https://github.com/jayzoou/AssetTally/blob/main/package.json)
 [![Vite 7 / 8](https://img.shields.io/badge/Vite-7%20%7C%208-646CFF)](https://github.com/jayzoou/AssetTally/blob/main/package.json)
@@ -15,17 +16,10 @@
 
 ## 接入
 
-需要 **Node.js 22.12+** 和 **Vite 7 或 8**。0.1.0 尚未发布到 npm，可先在 AssetTally 源码目录打包试用。
+需要 **Node.js 22.12+** 和 **Vite 7 或 8**。
 
 ```sh
-npm ci --include=optional
-npm pack
-```
-
-然后在应用目录安装，按实际目录调整路径。
-
-```sh
-npm install -D ../AssetTally/assettally-0.1.0.tgz
+npm install -D assettally
 ```
 
 请保留可选依赖以安装 Sharp。Sharp 不可用时，插件会保留原图并报告处理失败。

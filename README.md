@@ -1,5 +1,6 @@
 # AssetTally
 
+[![npm version](https://img.shields.io/npm/v/assettally.svg)](https://www.npmjs.com/package/assettally)
 [![CI](https://github.com/jayzoou/AssetTally/actions/workflows/test.yml/badge.svg?branch=main&event=push)](https://github.com/jayzoou/AssetTally/actions/workflows/test.yml?query=branch%3Amain)
 [![Node.js 22.12+](https://img.shields.io/badge/Node.js-22.12%2B-43853d)](https://github.com/jayzoou/AssetTally/blob/main/package.json)
 [![Vite 7 / 8](https://img.shields.io/badge/Vite-7%20%7C%208-646CFF)](https://github.com/jayzoou/AssetTally/blob/main/package.json)
@@ -15,17 +16,10 @@ The build summary shows what changed on disk. Optional Chromium verification com
 
 ## Installation
 
-Requires **Node.js 22.12+** and **Vite 7 or 8**. Version 0.1.0 is not yet on npm. Build a local archive in the AssetTally checkout.
+Requires **Node.js 22.12+** and **Vite 7 or 8**.
 
 ```sh
-npm ci --include=optional
-npm pack
-```
-
-Then install the archive from your app. Adjust the path to match your checkout.
-
-```sh
-npm install -D ../AssetTally/assettally-0.1.0.tgz
+npm install -D assettally
 ```
 
 Keep optional dependencies enabled for Sharp. If Sharp is unavailable, AssetTally keeps the original images and reports the failure.
