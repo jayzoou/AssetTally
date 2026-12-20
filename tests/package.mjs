@@ -41,7 +41,14 @@ try {
       packed.files.some((x) => x.path === file),
       file,
     )
-  assert.ok(!packed.files.some((x) => x.path.startsWith('tests/')))
+  const paths = new Set(packed.files.map((x) => x.path))
+  for (const file of ['README.md', 'README.zh-CN.md', 'CHANGELOG.md', 'LICENSE', 'package.json'])
+    assert.ok(paths.has(file), file)
+  for (const file of paths)
+    assert.match(
+      file,
+      /^(?:dist\/(?:[\w-]+(?:\.d\.ts|\.js)|visitors\.LICENSE\.md)|README(?:\.zh-CN)?\.md|CHANGELOG\.md|LICENSE|package\.json)$/,
+    )
   const seven = process.env.ASSETTALLY_VITE === '7'
   const deps = seven
     ? { vite: '^7.3.0', '@vitejs/plugin-react': '^5.1.0', react: '^18.3.1', 'react-dom': '^18.3.1' }
@@ -60,6 +67,35 @@ try {
   }
   await writeFile(join(dir, 'package.json'), JSON.stringify(packageJSON))
   run(npm, ['install', '--prefer-offline', '--no-fund', '--no-audit', '--ignore-scripts'], dir)
+  const installed = join(dir, 'node_modules', 'assettally')
+  const pkg = JSON.parse(await readFile(join(installed, 'package.json'), 'utf8'))
+  assert.equal(pkg.name, 'assettally')
+  assert.equal(pkg.version, packed.version)
+  for (const target of [
+    pkg.types,
+    pkg.main,
+    ...Object.values(pkg.bin),
+    ...Object.values(pkg.exports).flatMap(Object.values),
+  ])
+    assert.ok(paths.has(target.replace(/^\.\//, '')), target)
+  run(
+    'node',
+    [
+      '--input-type=module',
+      '-e',
+      "import plugin, {assetTally} from 'assettally'; import sub from 'assettally/vite'; if (plugin !== assetTally || sub !== plugin || plugin().name !== 'assettally') throw Error('plugin exports')",
+    ],
+    dir,
+  )
+  run(
+    'node',
+    [
+      '--input-type=commonjs',
+      '-e',
+      "if (require('assettally').default !== require('assettally/vite').assetTally) throw Error('require exports')",
+    ],
+    dir,
+  )
   const vite = join(dir, 'node_modules', 'vite', 'bin', 'vite.js')
   console.log(run('node', [vite, '--version'], dir).trim(), packed.size, 'bytes packed')
   // Vite may bundle vite.config.ts as CommonJS if type is omitted.
@@ -413,8 +449,8 @@ export default defineConfig({ plugins: [${framework ? 'framework(),' : ''}assetT
     await rename(inactive, viteDir)
   }
   console.log('Standalone verification types passed')
-  const cli = join(dir, 'node_modules', 'assettally', 'dist', 'cli.js')
-  assert.match(run('node', [cli, '--help'], dir), /verify/)
+  const cli = join('node_modules', '.bin', process.platform === 'win32' ? 'assettally.cmd' : 'assettally')
+  assert.match(run(cli, ['--help'], dir), /assettally verify/)
 } finally {
   await rm(dir, { recursive: true, force: true })
 }

@@ -535,6 +535,27 @@ function baselinePage(
   )
     return candidate
 }
+// Resolve the nearest existing parent before recursive mkdir. A symlink
+// can point inside the site even when the requested directory is new.
+async function prepareReport(root: string, dest: string) {
+  const outside = (path: string) => {
+    if (inside(root, path)) throw Error('Reports must be outside the site')
+  }
+  let parent = resolve(dest)
+  outside(parent)
+  for (;;) {
+    try {
+      outside(await realpath(parent))
+      break
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== 'ENOENT' || dirname(parent) === parent) throw error
+      parent = dirname(parent)
+    }
+  }
+  await mkdir(dest, { recursive: true })
+  outside(await realpath(dest))
+}
+
 export async function verify(
   directory: string,
   options: VerifyOptions = {},
@@ -543,9 +564,8 @@ export async function verify(
 ) {
   validateVerify(options)
   const root = await realpath(directory)
-  if (inside(root, resolve(dest))) throw Error('Reports must be outside the site')
-  await mkdir(dest, { recursive: true })
-  if (inside(root, await realpath(dest))) throw Error('Reports must be outside the site')
+  if (!(await stat(root)).isDirectory()) throw Error('Verification requires a site directory')
+  await prepareReport(root, dest)
   const base = !options.base || options.base === './' ? '/' : options.base.replace(/\/?$/, '/')
   const endpoints = options.paths ?? ['/']
   const viewports = options.viewports ?? [

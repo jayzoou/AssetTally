@@ -1,20 +1,34 @@
 # AssetTally
 
-English · [简体中文](./README.zh-CN.md)
+[![CI](https://github.com/jayzoou/AssetTally/actions/workflows/test.yml/badge.svg?branch=main&event=push)](https://github.com/jayzoou/AssetTally/actions/workflows/test.yml?query=branch%3Amain)
+[![Node.js 22.12+](https://img.shields.io/badge/Node.js-22.12%2B-43853d)](https://github.com/jayzoou/AssetTally/blob/main/package.json)
+[![Vite 7 / 8](https://img.shields.io/badge/Vite-7%20%7C%208-646CFF)](https://github.com/jayzoou/AssetTally/blob/main/package.json)
+[![MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/jayzoou/AssetTally/blob/main/LICENSE)
 
-Optimize local images, reduce stylesheet blocking, coordinate hero and entry script loading, and preload critical fonts in a single Vite build. See which files changed, how much your site ships and, optionally, what the browser actually downloads.
+English · [简体中文](https://github.com/jayzoou/AssetTally/blob/main/README.zh-CN.md) · [Changelog](https://github.com/jayzoou/AssetTally/blob/main/CHANGELOG.md) · [Issues](https://github.com/jayzoou/AssetTally/issues)
 
-AssetTally works with client-rendered React, Vue 3 and plain HTML. It keeps your entry points, router, scripts and output directory. Plain HTML stays script-free.
+**Optimize images and first paint in one Vite build.**
+
+Add AssetTally to `vite.config.ts` for React, Vue 3 or plain HTML. It generates responsive images, reduces render-blocking CSS and coordinates hero images, entry scripts and critical fonts. Keep your entry points, router and output directory. Script-free HTML stays script-free.
+
+The build summary shows what changed on disk. Optional Chromium verification compares bytes downloaded, FCP, LCP and CLS in a local HTML report.
 
 ## Installation
 
-AssetTally 0.1.0 requires Node.js 22.12+ and Vite 7 or 8. Use the local archive for pre-release testing. Run `npm ci` and `npm pack` in a clean checkout, then install the resulting file in your app.
+Requires **Node.js 22.12+** and **Vite 7 or 8**. Version 0.1.0 is not yet on npm. Build a local archive in the AssetTally checkout.
 
 ```sh
-npm install -D ../assettally/assettally-0.1.0.tgz
+npm ci --include=optional
+npm pack
 ```
 
-Once published, install from the registry with `npm install -D assettally`.
+Then install the archive from your app. Adjust the path to match your checkout.
+
+```sh
+npm install -D ../AssetTally/assettally-0.1.0.tgz
+```
+
+Keep optional dependencies enabled for Sharp. If Sharp is unavailable, AssetTally keeps the original images and reports the failure.
 
 Add the plugin to `vite.config.ts` alongside your existing plugins. No other app files need edits.
 
@@ -401,7 +415,7 @@ Vite still copies public files. A smaller replacement can reduce browser traffic
 
 ### Optional read-only browser verification
 
-Use a trusted local site. Pass a compatible Chromium path through `verify.executablePath` or run `npx playwright-core install chromium` once. A normal build never installs or launches a browser.
+Use a trusted local site. Pass a compatible Chromium path through `verify.executablePath` or run `npx playwright-core@1.65.1 install chromium` once. A normal build never installs or launches a browser.
 
 Open `.assettally/report.html` after verification. This offline file includes screenshots, individual runs, the largest initial requests and reasons for incomplete checks. It stays outside the site. Review screenshots and resource paths before sharing.
 
@@ -495,4 +509,4 @@ The default browser test uses Chromium. Select `webkit` or `firefox` individuall
 
 Set `ASSETTALLY_TEST_WOFF2` to a local Latin WOFF2 file when running `npm run test:browser` to verify font loading and preload reuse on React, Vue and HTML pages.
 
-[MIT](./LICENSE)
+[MIT](https://github.com/jayzoou/AssetTally/blob/main/LICENSE)

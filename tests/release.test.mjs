@@ -1,6 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { mkdir, mkdtemp, readFile, rm, symlink } from 'node:fs/promises'
+import { spawnSync } from 'node:child_process'
+import { fileURLToPath } from 'node:url'
+import { verify } from '../dist/verify.js'
+import { mkdir, mkdtemp, readFile, readdir, rm, symlink, writeFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import assetTally from '../dist/index.js'
 import { fixture } from './fixtures.mjs'
@@ -55,4 +58,51 @@ test('a symlink cannot redirect the detailed report into the deployment director
   await symlink(join(f.root, 'dist'), join(f.root, '.assettally'), 'junction')
   await assert.rejects(f.run(), /outside the site/)
   assert.ok(!(await f.files()).includes('build.json'))
+})
+
+test('a linked report parent cannot create new directories in the site', async (t) => {
+  const f = await fixture()
+  t.after(f.clean)
+  const site = join(f.root, 'dist')
+  await mkdir(site)
+  await symlink(site, join(f.root, 'reports'), 'junction')
+  await assert.rejects(verify(site, {}, join(f.root, 'reports', 'new', 'run')), /outside the site/)
+  assert.deepEqual(await readdir(site), [])
+  await assert.rejects(verify(join(f.root, 'index.html'), {}, site), /site directory/)
+})
+
+test('empty CLI flags cannot silently disable a baseline or write to the current directory', async (t) => {
+  const f = await fixture()
+  t.after(f.clean)
+  const cli = fileURLToPath(new URL('../dist/cli.js', import.meta.url))
+  for (const flag of ['baseline', 'report', 'runs', 'ready-selector']) {
+    const result = spawnSync(
+      process.execPath,
+      [cli, 'verify', 'public', '--' + flag + '=', '--browser=missing'],
+      { cwd: f.root, encoding: 'utf8' },
+    )
+    assert.equal(result.status, 2)
+    assert.match(result.stderr, new RegExp('Empty option --' + flag))
+  }
+  assert.ok(!(await readdir(f.root)).includes('.assettally'))
+})
+
+test('prepack rejects stale or missing compiled modules without deleting files', async (t) => {
+  const cwd = await mkdtemp(resolve('.tmp-pack-'))
+  t.after(() => rm(cwd, { recursive: true, force: true }))
+  const check = () =>
+    spawnSync(process.execPath, [fileURLToPath(new URL('../check-dist.mjs', import.meta.url))], {
+      cwd,
+      encoding: 'utf8',
+    })
+  for (const dir of ['src', 'dist']) await mkdir(join(cwd, dir))
+  for (const file of ['src/index.ts', 'dist/index.js', 'dist/visitors.LICENSE.md'])
+    await writeFile(join(cwd, file), 'fixture')
+  assert.match(check().stderr, /Missing build output: index.d.ts/)
+  await writeFile(join(cwd, 'dist/index.d.ts'), 'fixture')
+  assert.equal(check().status, 0)
+  const stale = join(cwd, 'dist/old.js')
+  await writeFile(stale, 'old')
+  assert.match(check().stderr, /Unexpected dist entry.*old.js/)
+  assert.equal(await readFile(stale, 'utf8'), 'old')
 })

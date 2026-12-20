@@ -25,6 +25,9 @@ async function main() {
     if (!values.help) process.exitCode = 2
     return
   }
+  for (const [key, value] of Object.entries(values)) {
+    if (typeof value === 'string' && !value.trim()) throw Error('Empty option --' + key)
+  }
   const dest = resolve(values.report ?? '.assettally')
   const result = await verify(
     positionals[1],

@@ -1,28 +1,47 @@
 {
   "name": "assettally",
   "version": "0.1.0",
-  "description": "Build-time image optimization and asset reports for Vite, with optional read-only browser verification",
+  "description": "Vite plugin for responsive images, critical CSS and font preloading in React, Vue and HTML. Verify page performance locally with Chromium.",
   "type": "module",
   "license": "MIT",
+  "author": "AssetTally contributors",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jayzoou/AssetTally.git"
+  },
+  "homepage": "https://github.com/jayzoou/AssetTally#readme",
+  "bugs": {
+    "url": "https://github.com/jayzoou/AssetTally/issues"
+  },
   "engines": {
     "node": ">=22.12.0"
   },
   "keywords": [
+    "vite",
     "vite-plugin",
-    "images",
-    "responsive-images",
     "react",
     "vue",
-    "performance"
+    "html",
+    "image-optimization",
+    "responsive-images",
+    "webp",
+    "web-performance",
+    "core-web-vitals",
+    "playwright"
   ],
   "files": [
-    "dist",
+    "dist/*.js",
+    "dist/*.d.ts",
+    "dist/visitors.LICENSE.md",
     "README.zh-CN.md",
+    "CHANGELOG.md",
     "LICENSE"
   ],
   "bin": {
     "assettally": "dist/cli.js"
   },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -44,9 +63,9 @@
     "typecheck": "tsc --noEmit",
     "test": "npm run build && node --test --test-concurrency=1 tests/*.test.mjs",
     "test:browser": "npm run build && node --test --test-concurrency=1 tests/*.browser.mjs",
-    "test:package": "npm run build && node tests/package.mjs",
-    "prepack": "npm run build",
-    "format:check": "prettier --check src tests"
+    "test:package": "npm run prepack && node tests/package.mjs",
+    "prepack": "npm run build && node check-dist.mjs",
+    "format:check": "prettier --check src tests build-visitors.mjs check-dist.mjs"
   },
   "dependencies": {
     "@babel/parser": "^7.28.5",

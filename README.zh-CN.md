@@ -1,18 +1,34 @@
 # AssetTally
 
-[English](./README.md) · 中文
+[![构建与测试](https://github.com/jayzoou/AssetTally/actions/workflows/test.yml/badge.svg?branch=main&event=push)](https://github.com/jayzoou/AssetTally/actions/workflows/test.yml?query=branch%3Amain)
+[![Node.js 22.12+](https://img.shields.io/badge/Node.js-22.12%2B-43853d)](https://github.com/jayzoou/AssetTally/blob/main/package.json)
+[![Vite 7 / 8](https://img.shields.io/badge/Vite-7%20%7C%208-646CFF)](https://github.com/jayzoou/AssetTally/blob/main/package.json)
+[![MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/jayzoou/AssetTally/blob/main/LICENSE)
 
-AssetTally 在一次 `vite build` 中优化 React、Vue 和原生 HTML 的本地图片，减少入口样式阻塞，协调首屏图片与入口脚本的加载顺序，并预加载关键字体。保留现有入口、路由和输出目录。纯 HTML 页面仍然可以是零脚本。
+[English](https://github.com/jayzoou/AssetTally/blob/main/README.md) · 简体中文 · [更新日志](https://github.com/jayzoou/AssetTally/blob/main/CHANGELOG.md) · [问题反馈](https://github.com/jayzoou/AssetTally/issues)
+
+**一次 `vite build`，优化图片和首屏加载。**
+
+在 React、Vue 3 或原生 HTML 项目中，只需修改 `vite.config.ts`。AssetTally 自动生成响应式图片，减少 CSS 渲染阻塞，协调首屏图片、入口脚本和关键字体的加载顺序。保留原有入口、路由和输出目录，纯 HTML 页面不额外注入脚本。
+
+构建摘要显示产物体积变化。按需启用 Chromium 验证，还能在本地 HTML 报告中对比实际下载量、FCP、LCP 和 CLS。
 
 ## 接入
 
-AssetTally 0.1.0 需要 Node.js 22.12+ 和 Vite 7 或 8。发布前可用本地安装包试用。在干净的 AssetTally 源码目录中执行 `npm ci` 和 `npm pack`，然后在应用中安装生成的文件。
+需要 **Node.js 22.12+** 和 **Vite 7 或 8**。0.1.0 尚未发布到 npm，可先在 AssetTally 源码目录打包试用。
 
 ```sh
-npm install -D ../assettally/assettally-0.1.0.tgz
+npm ci --include=optional
+npm pack
 ```
 
-发布到 npm 后可执行 `npm install -D assettally`。
+然后在应用目录安装，按实际目录调整路径。
+
+```sh
+npm install -D ../AssetTally/assettally-0.1.0.tgz
+```
+
+请保留可选依赖以安装 Sharp。Sharp 不可用时，插件会保留原图并报告处理失败。
 
 只需编辑应用的 `vite.config.ts`。保留其他插件和配置。
 
@@ -397,7 +413,7 @@ Vue 项目中，多个样式块可以共享同一个根路径 SCSS 导入。每�
 
 ### 可选的只读验证
 
-仅验证可信的本地站点。浏览器不会随默认构建启动或下载。可以通过 `verify.executablePath` 指向兼容的 Chromium，或用 `npx playwright-core install chromium` 安装对应浏览器。
+仅验证可信的本地站点。浏览器不会随默认构建启动或下载。可以通过 `verify.executablePath` 指向兼容的 Chromium，或用 `npx playwright-core@1.65.1 install chromium` 安装对应浏览器。
 
 每次验证会在 `.assettally/report.html` 生成可离线打开的单文件报告，包含首屏截图、各轮指标、最大的初始请求和异常原因。报告留在构建目录外。共享前请检查截图和资源路径是否包含敏感信息。
 
@@ -491,4 +507,4 @@ ASSETTALLY_BROWSER=all npm run test:browser
 
 可为 `npm run test:browser` 设置 `ASSETTALLY_TEST_WOFF2`，指向本地拉丁 WOFF2 文件，额外验证三种页面的字体加载和预加载复用。
 
-[MIT](./LICENSE)
+[MIT](https://github.com/jayzoou/AssetTally/blob/main/LICENSE)
