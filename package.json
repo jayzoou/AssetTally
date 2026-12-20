@@ -1,0 +1,88 @@
+{
+  "name": "assettally",
+  "version": "0.1.0",
+  "description": "Build-time image optimization and asset reports for Vite, with optional read-only browser verification",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "keywords": [
+    "vite-plugin",
+    "images",
+    "responsive-images",
+    "react",
+    "vue",
+    "performance"
+  ],
+  "files": [
+    "dist",
+    "README.zh-CN.md",
+    "LICENSE"
+  ],
+  "bin": {
+    "assettally": "dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.js"
+    },
+    "./vite": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.js"
+    },
+    "./verify": {
+      "types": "./dist/verify.d.ts",
+      "import": "./dist/verify.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node build-visitors.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && node --test --test-concurrency=1 tests/*.test.mjs",
+    "test:browser": "npm run build && node --test --test-concurrency=1 tests/*.browser.mjs",
+    "test:package": "npm run build && node tests/package.mjs",
+    "prepack": "npm run build",
+    "format:check": "prettier --check src tests"
+  },
+  "dependencies": {
+    "@babel/parser": "^7.28.5",
+    "@babel/types": "^7.29.20",
+    "@vue/compiler-dom": "^3.5.0",
+    "@vue/compiler-sfc": "^3.5.0",
+    "magic-string": "^0.30.21",
+    "parse5": "^7.3.0",
+    "picomatch": "^4.0.3",
+    "playwright-core": "1.65.1",
+    "postcss": "^8.5.0",
+    "postcss-value-parser": "^4.2.0"
+  },
+  "optionalDependencies": {
+    "sharp": "0.35.6"
+  },
+  "peerDependencies": {
+    "vite": "^7.0.0 || ^8.0.0"
+  },
+  "peerDependenciesMeta": {
+    "vite": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/picomatch": "^4.0.0",
+    "@types/react": "^19.0.0",
+    "@vitejs/plugin-react": "^6.0.0",
+    "@vitejs/plugin-vue": "^6.0.0",
+    "prettier": "^3.10.3",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "sass": "1.109.0",
+    "typescript": "~5.9.3",
+    "vite": "^8.0.0",
+    "vue": "^3.5.0"
+  }
+}

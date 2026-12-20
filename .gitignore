@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.assettally/
+*.tgz
+.DS_Store
+coverage/
+*.log
+.tmp-*/

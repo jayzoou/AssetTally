@@ -1,0 +1,6601 @@
+{
+  "platform": "macOS arm64",
+  "node": "v22.22.2",
+  "vite": "8.4.4",
+  "react": "19.3.1",
+  "vue": "3.5.48",
+  "sharp": "0.35.6",
+  "modes": [
+    "vite",
+    "p1",
+    "p2"
+  ],
+  "sites": [
+    {
+      "name": "HooBank",
+      "repo": "adrianhajdin/project_hoobank",
+      "ref": "54887f678438f5196d692de2a42727c2332e8e38",
+      "coverage": {
+        "previousMobileBitmapInstances": 10,
+        "largeResolved": 3,
+        "ofWhichForwarded": 0,
+        "inferred": 3,
+        "applied": 3,
+        "componentImages": {
+          "traced": 0,
+          "responsive": 0
+        }
+      },
+      "layouts": [
+        {
+          "asset": "src/assets/bill.png",
+          "dimensions": [
+            1120,
+            1038
+          ],
+          "layout": {
+            "source": "tailwind",
+            "columnAt": 1060,
+            "basis": "viewport-bound",
+            "sizes": "(min-width: 1060px) max(50vw, 583px), 100vw",
+            "reserve": true
+          },
+          "sizes": "(min-width: 1060px) max(50vw, 583px), 100vw",
+          "originalBytes": 667556,
+          "replacementBytes": 447306,
+          "variants": [
+            {
+              "width": 416,
+              "height": 386,
+              "bytes": 90312,
+              "format": "webp",
+              "equalPixels": true,
+              "profileBytes": 0,
+              "profileMatch": true,
+              "rawMatch": true
+            },
+            {
+              "width": 800,
+              "height": 741,
+              "bytes": 327214,
+              "format": "webp",
+              "equalPixels": true,
+              "profileBytes": 0,
+              "profileMatch": true,
+              "rawMatch": true
+            }
+          ]
+        },
+        {
+          "asset": "src/assets/card.png",
+          "dimensions": [
+            1026,
+            899
+          ],
+          "layout": {
+            "source": "tailwind",
+            "columnAt": 1060,
+            "basis": "viewport-bound",
+            "sizes": "(min-width: 1060px) max(50vw, 583px), 100vw",
+            "reserve": true
+          },
+          "sizes": "(min-width: 1060px) max(50vw, 583px), 100vw",
+          "originalBytes": 494632,
+          "replacementBytes": 320992,
+          "variants": [
+            {
+              "width": 800,
+              "height": 701,
+              "bytes": 276304,
+              "format": "webp",
+              "equalPixels": true,
+              "profileBytes": 0,
+              "profileMatch": true,
+              "rawMatch": true
+            }
+          ]
+        },
+        {
+          "asset": "src/assets/robot.png",
+          "dimensions": [
+            1338,
+            1348
+          ],
+          "layout": {
+            "source": "tailwind",
+            "columnAt": 1060,
+            "basis": "viewport-bound",
+            "sizes": "(min-width: 1060px) max(50vw, 583px), 100vw",
+            "reserve": true
+          },
+          "sizes": "(min-width: 1060px) max(50vw, 583px), 100vw",
+          "originalBytes": 1090500,
+          "replacementBytes": 727500,
+          "variants": [
+            {
+              "width": 416,
+              "height": 419,
+              "bytes": 102274,
+              "format": "webp",
+              "equalPixels": true,
+              "profileBytes": 0,
+              "profileMatch": true,
+              "rawMatch": true
+            },
+            {
+              "width": 800,
+              "height": 806,
+              "bytes": 312948,
+              "format": "webp",
+              "equalPixels": true,
+              "profileBytes": 0,
+              "profileMatch": true,
+              "rawMatch": true
+            }
+          ]
+        }
+      ],
+      "builds": [
+        {
+          "mode": "vite",
+          "outputBytes": 2697708,
+          "imageFilesBytes": 2358426,
+          "buildMs": [
+            363,
+            393,
+            387
+          ],
+          "medianBuildMs": 387,
+          "status": "passed",
+          "environment": {
+            "browser": "159.0.8154.6",
+            "platform": "darwin",
+            "arch": "arm64",
+            "base": "/",
+            "viewports": [
+              {
+                "width": 412,
+                "height": 823,
+                "dpr": 1.75
+              },
+              {
+                "width": 1440,
+                "height": 900,
+                "dpr": 1
+              }
+            ],
+            "endpoints": [
+              "/"
+            ],
+            "spa": false,
+            "network": "local-gzip-v1",
+            "mobile": {
+              "untilWidth": 600,
+              "downBytesSec": 500000,
+              "upBytesSec": 125000,
+              "latencyMs": 80,
+              "cpu": 4
+            }
+          },
+          "readings": [
+            {
+              "route": "/",
+              "viewport": {
+                "width": 412,
+                "height": 823,
+                "dpr": 1.75
+              },
+              "metrics": {
+                "bytes": 2439930,
+                "imageBytes": 2333383,
+                "afterBytes": 2439930,
+                "lcp": 5256,
+                "cls": 0.0023791911251859403,
+                "fcp": 476
+              },
+              "runs": [
+                {
+                  "imageBytes": 2333383,
+                  "bytes": 2439930,
+                  "lcp": 5260,
+                  "element": "IMG",
+                  "fcp": 484,
+                  "cls": 0.0023791911251859403,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [],
+                  "blocked": [],
+                  "stable": true
+                },
+                {
+                  "imageBytes": 2333383,
+                  "bytes": 2439930,
+                  "lcp": 5256,
+                  "element": "IMG",
+                  "fcp": 476,
+                  "cls": 0.0023791911251859403,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [],
+                  "blocked": [],
+                  "stable": true
+                },
+                {
+                  "imageBytes": 2333383,
+                  "bytes": 2439930,
+                  "lcp": 5256,
+                  "element": "IMG",
+                  "fcp": 476,
+                  "cls": 0.0023791911251859403,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [],
+                  "blocked": [],
+                  "stable": true
+                }
+              ]
+            },
+            {
+              "route": "/",
+              "viewport": {
+                "width": 1440,
+                "height": 900,
+                "dpr": 1
+              },
+              "metrics": {
+                "bytes": 2439930,
+                "imageBytes": 2333383,
+                "afterBytes": 2439930,
+                "lcp": 100,
+                "cls": 0.002522752717362183,
+                "fcp": 80
+              },
+              "runs": [
+                {
+                  "imageBytes": 2333383,
+                  "bytes": 2439930,
+                  "lcp": 80,
+                  "element": "IMG",
+                  "fcp": 80,
+                  "cls": 0.002522752717362183,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [],
+                  "blocked": [],
+                  "stable": true
+                },
+                {
+                  "imageBytes": 2333383,
+                  "bytes": 2439930,
+                  "lcp": 100,
+                  "element": "IMG",
+                  "fcp": 80,
+                  "cls": 0.002522752717362183,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [],
+                  "blocked": [],
+                  "stable": true
+                },
+                {
+                  "imageBytes": 2333383,
+                  "bytes": 2439930,
+                  "lcp": 108,
+                  "element": "IMG",
+                  "fcp": 80,
+                  "cls": 0.10076233283567496,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [],
+                  "blocked": [],
+                  "stable": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "mode": "p1",
+          "outputBytes": 3050864,
+          "imageFilesBytes": 2710588,
+          "buildMs": [
+            539,
+            562,
+            554
+          ],
+          "medianBuildMs": 554,
+          "status": "passed",
+          "environment": {
+            "browser": "159.0.8154.6",
+            "platform": "darwin",
+            "arch": "arm64",
+            "base": "/",
+            "viewports": [
+              {
+                "width": 412,
+                "height": 823,
+                "dpr": 1.75
+              },
+              {
+                "width": 1440,
+                "height": 900,
+                "dpr": 1
+              }
+            ],
+            "endpoints": [
+              "/"
+            ],
+            "spa": false,
+            "network": "local-gzip-v1",
+            "mobile": {
+              "untilWidth": 600,
+              "downBytesSec": 500000,
+              "upBytesSec": 125000,
+              "latencyMs": 80,
+              "cpu": 4
+            }
+          },
+          "readings": [
+            {
+              "route": "/",
+              "viewport": {
+                "width": 412,
+                "height": 823,
+                "dpr": 1.75
+              },
+              "metrics": {
+                "bytes": 1104284,
+                "imageBytes": 997161,
+                "afterBytes": 1104284,
+                "lcp": 2560,
+                "cls": 0.0023791911251859403,
+                "fcp": 492
+              },
+              "runs": [
+                {
+                  "imageBytes": 997161,
+                  "bytes": 1104284,
+                  "lcp": 2584,
+                  "element": "IMG",
+                  "fcp": 492,
+                  "cls": 0.0023791911251859403,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [],
+                  "blocked": [],
+                  "stable": true
+                },
+                {
+                  "imageBytes": 997161,
+                  "bytes": 1104284,
+                  "lcp": 2560,
+                  "element": "IMG",
+                  "fcp": 484,
+                  "cls": 0.0023791911251859403,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [],
+                  "blocked": [],
+                  "stable": true
+                },
+                {
+                  "imageBytes": 997161,
+                  "bytes": 1104284,
+                  "lcp": 2560,
+                  "element": "IMG",
+                  "fcp": 492,
+                  "cls": 0.0023791911251859403,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [],
+                  "blocked": [],
+                  "stable": true
+                }
+              ]
+            },
+            {
+              "route": "/",
+              "viewport": {
+                "width": 1440,
+                "height": 900,
+                "dpr": 1
+              },
+              "metrics": {
+                "bytes": 1104284,
+                "imageBytes": 997161,
+                "afterBytes": 1104284,
+                "lcp": 84,
+                "cls": 0.002522752717362183,
+                "fcp": 64
+              },
+              "runs": [
+                {
+                  "imageBytes": 997161,
+                  "bytes": 1104284,
+                  "lcp": 88,
+                  "element": "IMG",
+                  "fcp": 64,
+                  "cls": 0.002522752717362183,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [],
+                  "blocked": [],
+                  "stable": true
+                },
+                {
+                  "imageBytes": 997161,
+                  "bytes": 1104284,
+                  "lcp": 84,
+                  "element": "IMG",
+                  "fcp": 64,
+                  "cls": 0.002522752717362183,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [],
+                  "blocked": [],
+                  "stable": true
+                },
+                {
+                  "imageBytes": 997161,
+                  "bytes": 1104284,
+                  "lcp": 84,
+                  "element": "IMG",
+                  "fcp": 64,
+                  "cls": 0.002522752717362183,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [],
+                  "blocked": [],
+                  "stable": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "mode": "p2",
+          "outputBytes": 3050864,
+          "imageFilesBytes": 2710588,
+          "buildMs": [
+            566,
+            562,
+            639
+          ],
+          "medianBuildMs": 566,
+          "status": "passed",
+          "environment": {
+            "browser": "159.0.8154.6",
+            "platform": "darwin",
+            "arch": "arm64",
+            "base": "/",
+            "viewports": [
+              {
+                "width": 412,
+                "height": 823,
+                "dpr": 1.75
+              },
+              {
+                "width": 1440,
+                "height": 900,
+                "dpr": 1
+              }
+            ],
+            "endpoints": [
+              "/"
+            ],
+            "spa": false,
+            "network": "local-gzip-v1",
+            "mobile": {
+              "untilWidth": 600,
+              "downBytesSec": 500000,
+              "upBytesSec": 125000,
+              "latencyMs": 80,
+              "cpu": 4
+            }
+          },
+          "readings": [
+            {
+              "route": "/",
+              "viewport": {
+                "width": 412,
+                "height": 823,
+                "dpr": 1.75
+              },
+              "metrics": {
+                "bytes": 1104284,
+                "imageBytes": 997161,
+                "afterBytes": 1104284,
+                "lcp": 2564,
+                "cls": 0.0023791911251859403,
+                "fcp": 476
+              },
+              "runs": [
+                {
+                  "imageBytes": 997161,
+                  "bytes": 1104284,
+                  "lcp": 2568,
+                  "element": "IMG",
+                  "fcp": 480,
+                  "cls": 0.0023791911251859403,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [],
+                  "blocked": [],
+                  "stable": true
+                },
+                {
+                  "imageBytes": 997161,
+                  "bytes": 1104284,
+                  "lcp": 2564,
+                  "element": "IMG",
+                  "fcp": 476,
+                  "cls": 0.0023791911251859403,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [],
+                  "blocked": [],
+                  "stable": true
+                },
+                {
+                  "imageBytes": 997161,
+                  "bytes": 1104284,
+                  "lcp": 2540,
+                  "element": "IMG",
+                  "fcp": 468,
+                  "cls": 0.0023791911251859403,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [],
+                  "blocked": [],
+                  "stable": true
+                }
+              ]
+            },
+            {
+              "route": "/",
+              "viewport": {
+                "width": 1440,
+                "height": 900,
+                "dpr": 1
+              },
+              "metrics": {
+                "bytes": 1104284,
+                "imageBytes": 997161,
+                "afterBytes": 1104284,
+                "lcp": 72,
+                "cls": 0.002522752717362183,
+                "fcp": 72
+              },
+              "runs": [
+                {
+                  "imageBytes": 997161,
+                  "bytes": 1104284,
+                  "lcp": 80,
+                  "element": "IMG",
+                  "fcp": 64,
+                  "cls": 0.002522752717362183,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [],
+                  "blocked": [],
+                  "stable": true
+                },
+                {
+                  "imageBytes": 997161,
+                  "bytes": 1104284,
+                  "lcp": 72,
+                  "element": "IMG",
+                  "fcp": 72,
+                  "cls": 0.002522752717362183,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [],
+                  "blocked": [],
+                  "stable": true
+                },
+                {
+                  "imageBytes": 997161,
+                  "bytes": 1104284,
+                  "lcp": 72,
+                  "element": "IMG",
+                  "fcp": 72,
+                  "cls": 0.002522752717362183,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [],
+                  "blocked": [],
+                  "stable": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Agency",
+      "repo": "StartBootstrap/startbootstrap-agency",
+      "ref": "b2d5d5c6b1396bc5b0e8dd92c693b106cfb7cee1",
+      "coverage": {
+        "previousMobileBitmapInstances": 13,
+        "largeResolved": 0,
+        "ofWhichForwarded": 0,
+        "inferred": 0,
+        "applied": 0,
+        "componentImages": {
+          "traced": 0,
+          "responsive": 0
+        }
+      },
+      "layouts": [],
+      "builds": [
+        {
+          "mode": "vite",
+          "outputBytes": 1266442,
+          "imageFilesBytes": 1013061,
+          "buildMs": [
+            297,
+            350,
+            249
+          ],
+          "medianBuildMs": 297,
+          "status": "failed",
+          "environment": {
+            "browser": "159.0.8154.6",
+            "platform": "darwin",
+            "arch": "arm64",
+            "base": "/",
+            "viewports": [
+              {
+                "width": 412,
+                "height": 823,
+                "dpr": 1.75
+              },
+              {
+                "width": 1440,
+                "height": 900,
+                "dpr": 1
+              }
+            ],
+            "endpoints": [
+              "/"
+            ],
+            "spa": false,
+            "network": "local-gzip-v1",
+            "mobile": {
+              "untilWidth": 600,
+              "downBytesSec": 500000,
+              "upBytesSec": 125000,
+              "latencyMs": 80,
+              "cpu": 4
+            }
+          },
+          "readings": [
+            {
+              "route": "/",
+              "viewport": {
+                "width": 412,
+                "height": 823,
+                "dpr": 1.75
+              },
+              "metrics": {
+                "bytes": 1015219,
+                "imageBytes": 977466,
+                "afterBytes": 1015219,
+                "lcp": 1936,
+                "cls": 0,
+                "fcp": 516
+              },
+              "runs": [
+                {
+                  "imageBytes": 977466,
+                  "bytes": 1015219,
+                  "lcp": 1940,
+                  "element": "HEADER",
+                  "fcp": 524,
+                  "cls": 0,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [
+                    "script error"
+                  ],
+                  "blocked": [
+                    "use.fontawesome.com",
+                    "fonts.googleapis.com",
+                    "cdn.jsdelivr.net",
+                    "cdn.startbootstrap.com"
+                  ],
+                  "stable": true
+                },
+                {
+                  "imageBytes": 977466,
+                  "bytes": 1015219,
+                  "lcp": 1936,
+                  "element": "HEADER",
+                  "fcp": 516,
+                  "cls": 0,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [
+                    "script error"
+                  ],
+                  "blocked": [
+                    "use.fontawesome.com",
+                    "fonts.googleapis.com",
+                    "cdn.jsdelivr.net",
+                    "cdn.startbootstrap.com"
+                  ],
+                  "stable": true
+                },
+                {
+                  "imageBytes": 977466,
+                  "bytes": 1015219,
+                  "lcp": 1932,
+                  "element": "HEADER",
+                  "fcp": 512,
+                  "cls": 0,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [
+                    "script error"
+                  ],
+                  "blocked": [
+                    "use.fontawesome.com",
+                    "fonts.googleapis.com",
+                    "cdn.jsdelivr.net",
+                    "cdn.startbootstrap.com"
+                  ],
+                  "stable": true
+                }
+              ]
+            },
+            {
+              "route": "/",
+              "viewport": {
+                "width": 1440,
+                "height": 900,
+                "dpr": 1
+              },
+              "metrics": {
+                "bytes": 1015219,
+                "imageBytes": 977466,
+                "afterBytes": 1015219,
+                "lcp": 60,
+                "cls": 0,
+                "fcp": 32
+              },
+              "runs": [
+                {
+                  "imageBytes": 977466,
+                  "bytes": 1015219,
+                  "lcp": 64,
+                  "element": "HEADER",
+                  "fcp": 36,
+                  "cls": 0.005008326903292181,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [
+                    "script error"
+                  ],
+                  "blocked": [
+                    "use.fontawesome.com",
+                    "fonts.googleapis.com",
+                    "cdn.jsdelivr.net",
+                    "cdn.startbootstrap.com"
+                  ],
+                  "stable": true
+                },
+                {
+                  "imageBytes": 977466,
+                  "bytes": 1015219,
+                  "lcp": 60,
+                  "element": "HEADER",
+                  "fcp": 32,
+                  "cls": 0,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [
+                    "script error"
+                  ],
+                  "blocked": [
+                    "use.fontawesome.com",
+                    "fonts.googleapis.com",
+                    "cdn.jsdelivr.net",
+                    "cdn.startbootstrap.com"
+                  ],
+                  "stable": true
+                },
+                {
+                  "imageBytes": 977466,
+                  "bytes": 1015219,
+                  "lcp": 60,
+                  "element": "HEADER",
+                  "fcp": 32,
+                  "cls": 0,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [
+                    "script error"
+                  ],
+                  "blocked": [
+                    "use.fontawesome.com",
+                    "fonts.googleapis.com",
+                    "cdn.jsdelivr.net",
+                    "cdn.startbootstrap.com"
+                  ],
+                  "stable": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "mode": "p1",
+          "outputBytes": 1117634,
+          "imageFilesBytes": 864197,
+          "buildMs": [
+            475,
+            488,
+            524
+          ],
+          "medianBuildMs": 488,
+          "status": "failed",
+          "environment": {
+            "browser": "159.0.8154.6",
+            "platform": "darwin",
+            "arch": "arm64",
+            "base": "/",
+            "viewports": [
+              {
+                "width": 412,
+                "height": 823,
+                "dpr": 1.75
+              },
+              {
+                "width": 1440,
+                "height": 900,
+                "dpr": 1
+              }
+            ],
+            "endpoints": [
+              "/"
+            ],
+            "spa": false,
+            "network": "local-gzip-v1",
+            "mobile": {
+              "untilWidth": 600,
+              "downBytesSec": 500000,
+              "upBytesSec": 125000,
+              "latencyMs": 80,
+              "cpu": 4
+            }
+          },
+          "readings": [
+            {
+              "route": "/",
+              "viewport": {
+                "width": 412,
+                "height": 823,
+                "dpr": 1.75
+              },
+              "metrics": {
+                "bytes": 866409,
+                "imageBytes": 828602,
+                "afterBytes": 866409,
+                "lcp": 1936,
+                "cls": 0,
+                "fcp": 524
+              },
+              "runs": [
+                {
+                  "imageBytes": 828602,
+                  "bytes": 866409,
+                  "lcp": 1936,
+                  "element": "HEADER",
+                  "fcp": 524,
+                  "cls": 0,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [
+                    "script error"
+                  ],
+                  "blocked": [
+                    "use.fontawesome.com",
+                    "fonts.googleapis.com",
+                    "cdn.jsdelivr.net",
+                    "cdn.startbootstrap.com"
+                  ],
+                  "stable": true
+                },
+                {
+                  "imageBytes": 828602,
+                  "bytes": 866409,
+                  "lcp": 1940,
+                  "element": "HEADER",
+                  "fcp": 524,
+                  "cls": 0,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [
+                    "script error"
+                  ],
+                  "blocked": [
+                    "use.fontawesome.com",
+                    "fonts.googleapis.com",
+                    "cdn.jsdelivr.net",
+                    "cdn.startbootstrap.com"
+                  ],
+                  "stable": true
+                },
+                {
+                  "imageBytes": 828602,
+                  "bytes": 866409,
+                  "lcp": 1936,
+                  "element": "HEADER",
+                  "fcp": 520,
+                  "cls": 0,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [
+                    "script error"
+                  ],
+                  "blocked": [
+                    "use.fontawesome.com",
+                    "fonts.googleapis.com",
+                    "cdn.jsdelivr.net",
+                    "cdn.startbootstrap.com"
+                  ],
+                  "stable": true
+                }
+              ]
+            },
+            {
+              "route": "/",
+              "viewport": {
+                "width": 1440,
+                "height": 900,
+                "dpr": 1
+              },
+              "metrics": {
+                "bytes": 866409,
+                "imageBytes": 828602,
+                "afterBytes": 866409,
+                "lcp": 60,
+                "cls": 0.005008326903292181,
+                "fcp": 36
+              },
+              "runs": [
+                {
+                  "imageBytes": 828602,
+                  "bytes": 866409,
+                  "lcp": 60,
+                  "element": "HEADER",
+                  "fcp": 32,
+                  "cls": 0.005008326903292181,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [
+                    "script error"
+                  ],
+                  "blocked": [
+                    "use.fontawesome.com",
+                    "fonts.googleapis.com",
+                    "cdn.jsdelivr.net",
+                    "cdn.startbootstrap.com"
+                  ],
+                  "stable": true
+                },
+                {
+                  "imageBytes": 828602,
+                  "bytes": 866409,
+                  "lcp": 60,
+                  "element": "HEADER",
+                  "fcp": 36,
+                  "cls": 0.005008326903292181,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [
+                    "script error"
+                  ],
+                  "blocked": [
+                    "use.fontawesome.com",
+                    "fonts.googleapis.com",
+                    "cdn.jsdelivr.net",
+                    "cdn.startbootstrap.com"
+                  ],
+                  "stable": true
+                },
+                {
+                  "imageBytes": 828602,
+                  "bytes": 866409,
+                  "lcp": 60,
+                  "element": "HEADER",
+                  "fcp": 36,
+                  "cls": 0,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [
+                    "script error"
+                  ],
+                  "blocked": [
+                    "use.fontawesome.com",
+                    "fonts.googleapis.com",
+                    "cdn.jsdelivr.net",
+                    "cdn.startbootstrap.com"
+                  ],
+                  "stable": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "mode": "p2",
+          "outputBytes": 1117634,
+          "imageFilesBytes": 864197,
+          "buildMs": [
+            491,
+            502,
+            477
+          ],
+          "medianBuildMs": 491,
+          "status": "failed",
+          "environment": {
+            "browser": "159.0.8154.6",
+            "platform": "darwin",
+            "arch": "arm64",
+            "base": "/",
+            "viewports": [
+              {
+                "width": 412,
+                "height": 823,
+                "dpr": 1.75
+              },
+              {
+                "width": 1440,
+                "height": 900,
+                "dpr": 1
+              }
+            ],
+            "endpoints": [
+              "/"
+            ],
+            "spa": false,
+            "network": "local-gzip-v1",
+            "mobile": {
+              "untilWidth": 600,
+              "downBytesSec": 500000,
+              "upBytesSec": 125000,
+              "latencyMs": 80,
+              "cpu": 4
+            }
+          },
+          "readings": [
+            {
+              "route": "/",
+              "viewport": {
+                "width": 412,
+                "height": 823,
+                "dpr": 1.75
+              },
+              "metrics": {
+                "bytes": 866409,
+                "imageBytes": 828602,
+                "afterBytes": 866409,
+                "lcp": 1928,
+                "cls": 0,
+                "fcp": 516
+              },
+              "runs": [
+                {
+                  "imageBytes": 828602,
+                  "bytes": 866409,
+                  "lcp": 1940,
+                  "element": "HEADER",
+                  "fcp": 516,
+                  "cls": 0,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [
+                    "script error"
+                  ],
+                  "blocked": [
+                    "use.fontawesome.com",
+                    "fonts.googleapis.com",
+                    "cdn.jsdelivr.net",
+                    "cdn.startbootstrap.com"
+                  ],
+                  "stable": true
+                },
+                {
+                  "imageBytes": 828602,
+                  "bytes": 866409,
+                  "lcp": 1928,
+                  "element": "HEADER",
+                  "fcp": 512,
+                  "cls": 0,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [
+                    "script error"
+                  ],
+                  "blocked": [
+                    "use.fontawesome.com",
+                    "fonts.googleapis.com",
+                    "cdn.jsdelivr.net",
+                    "cdn.startbootstrap.com"
+                  ],
+                  "stable": true
+                },
+                {
+                  "imageBytes": 828602,
+                  "bytes": 866409,
+                  "lcp": 1924,
+                  "element": "HEADER",
+                  "fcp": 528,
+                  "cls": 0,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [
+                    "script error"
+                  ],
+                  "blocked": [
+                    "use.fontawesome.com",
+                    "fonts.googleapis.com",
+                    "cdn.jsdelivr.net",
+                    "cdn.startbootstrap.com"
+                  ],
+                  "stable": true
+                }
+              ]
+            },
+            {
+              "route": "/",
+              "viewport": {
+                "width": 1440,
+                "height": 900,
+                "dpr": 1
+              },
+              "metrics": {
+                "bytes": 866409,
+                "imageBytes": 828602,
+                "afterBytes": 866409,
+                "lcp": 60,
+                "cls": 0,
+                "fcp": 32
+              },
+              "runs": [
+                {
+                  "imageBytes": 828602,
+                  "bytes": 866409,
+                  "lcp": 60,
+                  "element": "HEADER",
+                  "fcp": 36,
+                  "cls": 0,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [
+                    "script error"
+                  ],
+                  "blocked": [
+                    "use.fontawesome.com",
+                    "fonts.googleapis.com",
+                    "cdn.jsdelivr.net",
+                    "cdn.startbootstrap.com"
+                  ],
+                  "stable": true
+                },
+                {
+                  "imageBytes": 828602,
+                  "bytes": 866409,
+                  "lcp": 60,
+                  "element": "HEADER",
+                  "fcp": 32,
+                  "cls": 0,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [
+                    "script error"
+                  ],
+                  "blocked": [
+                    "use.fontawesome.com",
+                    "fonts.googleapis.com",
+                    "cdn.jsdelivr.net",
+                    "cdn.startbootstrap.com"
+                  ],
+                  "stable": true
+                },
+                {
+                  "imageBytes": 828602,
+                  "bytes": 866409,
+                  "lcp": 60,
+                  "element": "HEADER",
+                  "fcp": 32,
+                  "cls": 0,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [
+                    "script error"
+                  ],
+                  "blocked": [
+                    "use.fontawesome.com",
+                    "fonts.googleapis.com",
+                    "cdn.jsdelivr.net",
+                    "cdn.startbootstrap.com"
+                  ],
+                  "stable": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Foxy Agency",
+      "repo": "ryanbalieiro/vue-agency-landing-page-template",
+      "ref": "1d8faf77ed723d764ff9492f941d8e524dc59f37",
+      "coverage": {
+        "previousMobileBitmapInstances": 23,
+        "largeResolved": 11,
+        "ofWhichForwarded": 11,
+        "inferred": 11,
+        "applied": 11,
+        "componentImages": {
+          "traced": 14,
+          "responsive": 11
+        }
+      },
+      "layouts": [
+        {
+          "asset": "public/images/history/history-1.png",
+          "dimensions": [
+            200,
+            200
+          ],
+          "layout": {
+            "source": "component",
+            "basis": "container-bound",
+            "sizes": "(max-width: 767.98px) min(80px, 20vw), (max-width: 991.98px) 120px, (max-width: 1199.98px) 150px, 180px",
+            "slots": [
+              80,
+              120,
+              150,
+              180
+            ],
+            "reserve": false
+          },
+          "sizes": "(max-width: 767.98px) min(80px, 20vw), (max-width: 991.98px) 120px, (max-width: 1199.98px) 150px, 180px",
+          "originalBytes": 103152,
+          "replacementBytes": 65348,
+          "variants": [
+            {
+              "width": 80,
+              "height": 80,
+              "bytes": 13250,
+              "format": "webp",
+              "equalPixels": true,
+              "profileBytes": 516,
+              "profileMatch": true,
+              "rawMatch": true
+            },
+            {
+              "width": 160,
+              "height": 160,
+              "bytes": 44822,
+              "format": "webp",
+              "equalPixels": true,
+              "profileBytes": 516,
+              "profileMatch": true,
+              "rawMatch": true
+            }
+          ]
+        },
+        {
+          "asset": "public/images/history/history-2.png",
+          "dimensions": [
+            200,
+            200
+          ],
+          "layout": {
+            "source": "component",
+            "basis": "container-bound",
+            "sizes": "(max-width: 767.98px) min(80px, 20vw), (max-width: 991.98px) 120px, (max-width: 1199.98px) 150px, 180px",
+            "slots": [
+              80,
+              120,
+              150,
+              180
+            ],
+            "reserve": false
+          },
+          "sizes": "(max-width: 767.98px) min(80px, 20vw), (max-width: 991.98px) 120px, (max-width: 1199.98px) 150px, 180px",
+          "originalBytes": 86875,
+          "replacementBytes": 51260,
+          "variants": [
+            {
+              "width": 80,
+              "height": 80,
+              "bytes": 10506,
+              "format": "webp",
+              "equalPixels": true,
+              "profileBytes": 516,
+              "profileMatch": true,
+              "rawMatch": true
+            },
+            {
+              "width": 160,
+              "height": 160,
+              "bytes": 35362,
+              "format": "webp",
+              "equalPixels": true,
+              "profileBytes": 516,
+              "profileMatch": true,
+              "rawMatch": true
+            }
+          ]
+        },
+        {
+          "asset": "public/images/history/history-3.png",
+          "dimensions": [
+            200,
+            200
+          ],
+          "layout": {
+            "source": "component",
+            "basis": "container-bound",
+            "sizes": "(max-width: 767.98px) min(80px, 20vw), (max-width: 991.98px) 120px, (max-width: 1199.98px) 150px, 180px",
+            "slots": [
+              80,
+              120,
+              150,
+              180
+            ],
+            "reserve": false
+          },
+          "sizes": "(max-width: 767.98px) min(80px, 20vw), (max-width: 991.98px) 120px, (max-width: 1199.98px) 150px, 180px",
+          "originalBytes": 79627,
+          "replacementBytes": 48132,
+          "variants": [
+            {
+              "width": 80,
+              "height": 80,
+              "bytes": 9984,
+              "format": "webp",
+              "equalPixels": true,
+              "profileBytes": 516,
+              "profileMatch": true,
+              "rawMatch": true
+            },
+            {
+              "width": 160,
+              "height": 160,
+              "bytes": 33902,
+              "format": "webp",
+              "equalPixels": true,
+              "profileBytes": 516,
+              "profileMatch": true,
+              "rawMatch": true
+            }
+          ]
+        },
+        {
+          "asset": "public/images/history/history-4.png",
+          "dimensions": [
+            200,
+            200
+          ],
+          "layout": {
+            "source": "component",
+            "basis": "container-bound",
+            "sizes": "(max-width: 767.98px) min(80px, 20vw), (max-width: 991.98px) 120px, (max-width: 1199.98px) 150px, 180px",
+            "slots": [
+              80,
+              120,
+              150,
+              180
+            ],
+            "reserve": false
+          },
+          "sizes": "(max-width: 767.98px) min(80px, 20vw), (max-width: 991.98px) 120px, (max-width: 1199.98px) 150px, 180px",
+          "originalBytes": 84105,
+          "replacementBytes": 47542,
+          "variants": [
+            {
+              "width": 80,
+              "height": 80,
+              "bytes": 9446,
+              "format": "webp",
+              "equalPixels": true,
+              "profileBytes": 516,
+              "profileMatch": true,
+              "rawMatch": true
+            },
+            {
+              "width": 160,
+              "height": 160,
+              "bytes": 32890,
+              "format": "webp",
+              "equalPixels": true,
+              "profileBytes": 516,
+              "profileMatch": true,
+              "rawMatch": true
+            }
+          ]
+        },
+        {
+          "asset": "public/images/history/history-5.png",
+          "dimensions": [
+            200,
+            200
+          ],
+          "layout": {
+            "source": "component",
+            "basis": "container-bound",
+            "sizes": "(max-width: 767.98px) min(80px, 20vw), (max-width: 991.98px) 120px, (max-width: 1199.98px) 150px, 180px",
+            "slots": [
+              80,
+              120,
+              150,
+              180
+            ],
+            "reserve": false
+          },
+          "sizes": "(max-width: 767.98px) min(80px, 20vw), (max-width: 991.98px) 120px, (max-width: 1199.98px) 150px, 180px",
+          "originalBytes": 84000,
+          "replacementBytes": 48996,
+          "variants": [
+            {
+              "width": 80,
+              "height": 80,
+              "bytes": 10544,
+              "format": "webp",
+              "equalPixels": true,
+              "profileBytes": 516,
+              "profileMatch": true,
+              "rawMatch": true
+            },
+            {
+              "width": 160,
+              "height": 160,
+              "bytes": 34098,
+              "format": "webp",
+              "equalPixels": true,
+              "profileBytes": 516,
+              "profileMatch": true,
+              "rawMatch": true
+            }
+          ]
+        },
+        {
+          "asset": "public/images/avatars/person-1.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "layout": {
+            "source": "component",
+            "basis": "container-bound",
+            "sizes": "(max-width: 575.98px) 110px, (max-width: 767.98px) 130px, (max-width: 991.98px) 140px, (max-width: 1199.98px) 145px, (max-width: 1399.98px) 150px, 170px",
+            "slots": [
+              110,
+              130,
+              140,
+              145,
+              150,
+              170
+            ],
+            "reserve": false
+          },
+          "sizes": "(max-width: 575.98px) 110px, (max-width: 767.98px) 130px, (max-width: 991.98px) 140px, (max-width: 1199.98px) 145px, (max-width: 1399.98px) 150px, 170px",
+          "originalBytes": 152950,
+          "replacementBytes": 95226,
+          "variants": [
+            {
+              "width": 220,
+              "height": 220,
+              "bytes": 74674,
+              "format": "webp",
+              "equalPixels": true,
+              "profileBytes": 3344,
+              "profileMatch": true,
+              "rawMatch": true
+            }
+          ]
+        },
+        {
+          "asset": "public/images/avatars/person-2.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "layout": {
+            "source": "component",
+            "basis": "container-bound",
+            "sizes": "(max-width: 575.98px) 110px, (max-width: 767.98px) 130px, (max-width: 991.98px) 140px, (max-width: 1199.98px) 145px, (max-width: 1399.98px) 150px, 170px",
+            "slots": [
+              110,
+              130,
+              140,
+              145,
+              150,
+              170
+            ],
+            "reserve": false
+          },
+          "sizes": "(max-width: 575.98px) 110px, (max-width: 767.98px) 130px, (max-width: 991.98px) 140px, (max-width: 1199.98px) 145px, (max-width: 1399.98px) 150px, 170px",
+          "originalBytes": 106022,
+          "replacementBytes": 57394,
+          "variants": [
+            {
+              "width": 220,
+              "height": 220,
+              "bytes": 47572,
+              "format": "webp",
+              "equalPixels": true,
+              "profileBytes": 3344,
+              "profileMatch": true,
+              "rawMatch": true
+            }
+          ]
+        },
+        {
+          "asset": "public/images/avatars/person-4.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "layout": {
+            "source": "component",
+            "basis": "container-bound",
+            "sizes": "(max-width: 575.98px) 110px, (max-width: 767.98px) 130px, (max-width: 991.98px) 140px, (max-width: 1199.98px) 145px, (max-width: 1399.98px) 150px, 170px",
+            "slots": [
+              110,
+              130,
+              140,
+              145,
+              150,
+              170
+            ],
+            "reserve": false
+          },
+          "sizes": "(max-width: 575.98px) 110px, (max-width: 767.98px) 130px, (max-width: 991.98px) 140px, (max-width: 1199.98px) 145px, (max-width: 1399.98px) 150px, 170px",
+          "originalBytes": 137568,
+          "replacementBytes": 79726,
+          "variants": [
+            {
+              "width": 220,
+              "height": 220,
+              "bytes": 62124,
+              "format": "webp",
+              "equalPixels": true,
+              "profileBytes": 0,
+              "profileMatch": true,
+              "rawMatch": true
+            }
+          ]
+        },
+        {
+          "asset": "public/images/avatars/person-3.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "layout": {
+            "source": "component",
+            "basis": "container-bound",
+            "sizes": "(max-width: 575.98px) 110px, (max-width: 767.98px) 130px, (max-width: 991.98px) 140px, (max-width: 1199.98px) 145px, (max-width: 1399.98px) 150px, 170px",
+            "slots": [
+              110,
+              130,
+              140,
+              145,
+              150,
+              170
+            ],
+            "reserve": false
+          },
+          "sizes": "(max-width: 575.98px) 110px, (max-width: 767.98px) 130px, (max-width: 991.98px) 140px, (max-width: 1199.98px) 145px, (max-width: 1399.98px) 150px, 170px",
+          "originalBytes": 99925,
+          "replacementBytes": 53226,
+          "variants": [
+            {
+              "width": 220,
+              "height": 220,
+              "bytes": 43994,
+              "format": "webp",
+              "equalPixels": true,
+              "profileBytes": 3344,
+              "profileMatch": true,
+              "rawMatch": true
+            }
+          ]
+        },
+        {
+          "asset": "public/images/avatars/person-5.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "layout": {
+            "source": "component",
+            "basis": "container-bound",
+            "sizes": "(max-width: 575.98px) 110px, (max-width: 767.98px) 130px, (max-width: 991.98px) 140px, (max-width: 1199.98px) 145px, (max-width: 1399.98px) 150px, 170px",
+            "slots": [
+              110,
+              130,
+              140,
+              145,
+              150,
+              170
+            ],
+            "reserve": false
+          },
+          "sizes": "(max-width: 575.98px) 110px, (max-width: 767.98px) 130px, (max-width: 991.98px) 140px, (max-width: 1199.98px) 145px, (max-width: 1399.98px) 150px, 170px",
+          "originalBytes": 96939,
+          "replacementBytes": 50472,
+          "variants": [
+            {
+              "width": 220,
+              "height": 220,
+              "bytes": 41148,
+              "format": "webp",
+              "equalPixels": true,
+              "profileBytes": 516,
+              "profileMatch": true,
+              "rawMatch": true
+            }
+          ]
+        },
+        {
+          "asset": "public/images/avatars/person-6.png",
+          "dimensions": [
+            256,
+            256
+          ],
+          "layout": {
+            "source": "component",
+            "basis": "container-bound",
+            "sizes": "(max-width: 575.98px) 110px, (max-width: 767.98px) 130px, (max-width: 991.98px) 140px, (max-width: 1199.98px) 145px, (max-width: 1399.98px) 150px, 170px",
+            "slots": [
+              110,
+              130,
+              140,
+              145,
+              150,
+              170
+            ],
+            "reserve": false
+          },
+          "sizes": "(max-width: 575.98px) 110px, (max-width: 767.98px) 130px, (max-width: 991.98px) 140px, (max-width: 1199.98px) 145px, (max-width: 1399.98px) 150px, 170px",
+          "originalBytes": 120600,
+          "replacementBytes": 65712,
+          "variants": [
+            {
+              "width": 220,
+              "height": 220,
+              "bytes": 52632,
+              "format": "webp",
+              "equalPixels": true,
+              "profileBytes": 516,
+              "profileMatch": true,
+              "rawMatch": true
+            }
+          ]
+        }
+      ],
+      "builds": [
+        {
+          "mode": "vite",
+          "outputBytes": 4061692,
+          "imageFilesBytes": 2118610,
+          "buildMs": [
+            4014,
+            4124,
+            3837
+          ],
+          "medianBuildMs": 4014,
+          "status": "failed",
+          "environment": {
+            "browser": "159.0.8154.6",
+            "platform": "darwin",
+            "arch": "arm64",
+            "base": "/vue-agency-landing-page-template/",
+            "viewports": [
+              {
+                "width": 412,
+                "height": 823,
+                "dpr": 1.75
+              },
+              {
+                "width": 1440,
+                "height": 900,
+                "dpr": 1
+              }
+            ],
+            "endpoints": [
+              "/"
+            ],
+            "spa": false,
+            "readySelector": "body:not(:has(#foxy-loader)) .foxy-quote-avatar img",
+            "network": "local-gzip-v1",
+            "mobile": {
+              "untilWidth": 600,
+              "downBytesSec": 500000,
+              "upBytesSec": 125000,
+              "latencyMs": 80,
+              "cpu": 4
+            }
+          },
+          "readings": [
+            {
+              "route": "/",
+              "viewport": {
+                "width": 412,
+                "height": 823,
+                "dpr": 1.75
+              },
+              "metrics": {
+                "bytes": 2226817,
+                "imageBytes": 1729300,
+                "afterBytes": 2226817,
+                "lcp": 2424,
+                "cls": 0.8595438848772162,
+                "fcp": 1504
+              },
+              "runs": [
+                {
+                  "imageBytes": 1729300,
+                  "bytes": 2226817,
+                  "lcp": 2388,
+                  "element": "IMG",
+                  "fcp": 1504,
+                  "cls": 0.8595217390662441,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [
+                    "script error"
+                  ],
+                  "blocked": [
+                    "fonts.googleapis.com",
+                    "admin.ryanbalieiro.com"
+                  ],
+                  "stable": true
+                },
+                {
+                  "imageBytes": 1729300,
+                  "bytes": 2226817,
+                  "lcp": 2428,
+                  "element": "IMG",
+                  "fcp": 1520,
+                  "cls": 0.8595438848772162,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [
+                    "script error"
+                  ],
+                  "blocked": [
+                    "fonts.googleapis.com",
+                    "admin.ryanbalieiro.com"
+                  ],
+                  "stable": true
+                },
+                {
+                  "imageBytes": 1729300,
+                  "bytes": 2226817,
+                  "lcp": 2424,
+                  "element": "IMG",
+                  "fcp": 1484,
+                  "cls": 0.8596162278597256,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [
+                    "script error"
+                  ],
+                  "blocked": [
+                    "fonts.googleapis.com",
+                    "admin.ryanbalieiro.com"
+                  ],
+                  "stable": true
+                }
+              ]
+            },
+            {
+              "route": "/",
+              "viewport": {
+                "width": 1440,
+                "height": 900,
+                "dpr": 1
+              },
+              "metrics": {
+                "bytes": 2226817,
+                "imageBytes": 1729300,
+                "afterBytes": 2226817,
+                "lcp": 1324,
+                "cls": 0.5365501543209876,
+                "fcp": 1008
+              },
+              "runs": [
+                {
+                  "imageBytes": 1729300,
+                  "bytes": 2226817,
+                  "lcp": 1324,
+                  "element": "IMG",
+                  "fcp": 1008,
+                  "cls": 0.536557098765432,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [
+                    "script error"
+                  ],
+                  "blocked": [
+                    "fonts.googleapis.com",
+                    "admin.ryanbalieiro.com"
+                  ],
+                  "stable": true
+                },
+                {
+                  "imageBytes": 1729300,
+                  "bytes": 2226817,
+                  "lcp": 1340,
+                  "element": "IMG",
+                  "fcp": 992,
+                  "cls": 0.5365501543209876,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [
+                    "script error"
+                  ],
+                  "blocked": [
+                    "fonts.googleapis.com",
+                    "admin.ryanbalieiro.com"
+                  ],
+                  "stable": true
+                },
+                {
+                  "imageBytes": 1729300,
+                  "bytes": 2226817,
+                  "lcp": 1308,
+                  "element": "IMG",
+                  "fcp": 1008,
+                  "cls": 0.5365439814814813,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [
+                    "script error"
+                  ],
+                  "blocked": [
+                    "fonts.googleapis.com",
+                    "admin.ryanbalieiro.com"
+                  ],
+                  "stable": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "mode": "p1",
+          "outputBytes": 4726015,
+          "imageFilesBytes": 2781644,
+          "buildMs": [
+            3731,
+            3668,
+            3732
+          ],
+          "medianBuildMs": 3731,
+          "status": "failed",
+          "environment": {
+            "browser": "159.0.8154.6",
+            "platform": "darwin",
+            "arch": "arm64",
+            "base": "/vue-agency-landing-page-template/",
+            "viewports": [
+              {
+                "width": 412,
+                "height": 823,
+                "dpr": 1.75
+              },
+              {
+                "width": 1440,
+                "height": 900,
+                "dpr": 1
+              }
+            ],
+            "endpoints": [
+              "/"
+            ],
+            "spa": false,
+            "readySelector": "body:not(:has(#foxy-loader)) .foxy-quote-avatar img",
+            "network": "local-gzip-v1",
+            "mobile": {
+              "untilWidth": 600,
+              "downBytesSec": 500000,
+              "upBytesSec": 125000,
+              "latencyMs": 80,
+              "cpu": 4
+            }
+          },
+          "readings": [
+            {
+              "route": "/",
+              "viewport": {
+                "width": 412,
+                "height": 823,
+                "dpr": 1.75
+              },
+              "metrics": {
+                "bytes": 1738947,
+                "imageBytes": 1240571,
+                "afterBytes": 1738947,
+                "lcp": 2424,
+                "cls": 0.8596117986975311,
+                "fcp": 1516
+              },
+              "runs": [
+                {
+                  "imageBytes": 1240571,
+                  "bytes": 1738947,
+                  "lcp": 2368,
+                  "element": "IMG",
+                  "fcp": 1516,
+                  "cls": 0.8597151458154014,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [
+                    "script error"
+                  ],
+                  "blocked": [
+                    "fonts.googleapis.com",
+                    "admin.ryanbalieiro.com"
+                  ],
+                  "stable": true
+                },
+                {
+                  "imageBytes": 1240571,
+                  "bytes": 1738947,
+                  "lcp": 2424,
+                  "element": "IMG",
+                  "fcp": 1516,
+                  "cls": 0.8596117986975311,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [
+                    "script error"
+                  ],
+                  "blocked": [
+                    "fonts.googleapis.com",
+                    "admin.ryanbalieiro.com"
+                  ],
+                  "stable": true
+                },
+                {
+                  "imageBytes": 1240571,
+                  "bytes": 1738947,
+                  "lcp": 2424,
+                  "element": "IMG",
+                  "fcp": 1500,
+                  "cls": 0.8595128807418552,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [
+                    "script error"
+                  ],
+                  "blocked": [
+                    "fonts.googleapis.com",
+                    "admin.ryanbalieiro.com"
+                  ],
+                  "stable": true
+                }
+              ]
+            },
+            {
+              "route": "/",
+              "viewport": {
+                "width": 1440,
+                "height": 900,
+                "dpr": 1
+              },
+              "metrics": {
+                "bytes": 1738947,
+                "imageBytes": 1240571,
+                "afterBytes": 1738947,
+                "lcp": 1308,
+                "cls": 0.536557098765432,
+                "fcp": 1008
+              },
+              "runs": [
+                {
+                  "imageBytes": 1240571,
+                  "bytes": 1738947,
+                  "lcp": 1340,
+                  "element": "IMG",
+                  "fcp": 1008,
+                  "cls": 0.536557098765432,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [
+                    "script error"
+                  ],
+                  "blocked": [
+                    "fonts.googleapis.com",
+                    "admin.ryanbalieiro.com"
+                  ],
+                  "stable": true
+                },
+                {
+                  "imageBytes": 1240571,
+                  "bytes": 1738947,
+                  "lcp": 1308,
+                  "element": "IMG",
+                  "fcp": 1008,
+                  "cls": 0.5365501543209876,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [
+                    "script error"
+                  ],
+                  "blocked": [
+                    "fonts.googleapis.com",
+                    "admin.ryanbalieiro.com"
+                  ],
+                  "stable": true
+                },
+                {
+                  "imageBytes": 1240571,
+                  "bytes": 1738947,
+                  "lcp": 1308,
+                  "element": "IMG",
+                  "fcp": 1008,
+                  "cls": 0.5365578703703704,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [
+                    "script error"
+                  ],
+                  "blocked": [
+                    "fonts.googleapis.com",
+                    "admin.ryanbalieiro.com"
+                  ],
+                  "stable": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "mode": "p2",
+          "outputBytes": 5287716,
+          "imageFilesBytes": 3338592,
+          "buildMs": [
+            3862,
+            3726,
+            3813
+          ],
+          "medianBuildMs": 3813,
+          "status": "failed",
+          "environment": {
+            "browser": "159.0.8154.6",
+            "platform": "darwin",
+            "arch": "arm64",
+            "base": "/vue-agency-landing-page-template/",
+            "viewports": [
+              {
+                "width": 412,
+                "height": 823,
+                "dpr": 1.75
+              },
+              {
+                "width": 1440,
+                "height": 900,
+                "dpr": 1
+              }
+            ],
+            "endpoints": [
+              "/"
+            ],
+            "spa": false,
+            "readySelector": "body:not(:has(#foxy-loader)) .foxy-quote-avatar img",
+            "network": "local-gzip-v1",
+            "mobile": {
+              "untilWidth": 600,
+              "downBytesSec": 500000,
+              "upBytesSec": 125000,
+              "latencyMs": 80,
+              "cpu": 4
+            }
+          },
+          "readings": [
+            {
+              "route": "/",
+              "viewport": {
+                "width": 412,
+                "height": 823,
+                "dpr": 1.75
+              },
+              "metrics": {
+                "bytes": 1580681,
+                "imageBytes": 1080755,
+                "afterBytes": 1580681,
+                "lcp": 2352,
+                "cls": 0.859551266814207,
+                "fcp": 1496
+              },
+              "runs": [
+                {
+                  "imageBytes": 1080755,
+                  "bytes": 1580681,
+                  "lcp": 2352,
+                  "element": "IMG",
+                  "fcp": 1516,
+                  "cls": 0.859551266814207,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [
+                    "script error"
+                  ],
+                  "blocked": [
+                    "fonts.googleapis.com",
+                    "admin.ryanbalieiro.com"
+                  ],
+                  "stable": true
+                },
+                {
+                  "imageBytes": 1080755,
+                  "bytes": 1580681,
+                  "lcp": 2352,
+                  "element": "IMG",
+                  "fcp": 1496,
+                  "cls": 0.8594966404804756,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [
+                    "script error"
+                  ],
+                  "blocked": [
+                    "fonts.googleapis.com",
+                    "admin.ryanbalieiro.com"
+                  ],
+                  "stable": true
+                },
+                {
+                  "imageBytes": 1080755,
+                  "bytes": 1580681,
+                  "lcp": 2380,
+                  "element": "IMG",
+                  "fcp": 1496,
+                  "cls": 0.859710716653207,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [
+                    "script error"
+                  ],
+                  "blocked": [
+                    "fonts.googleapis.com",
+                    "admin.ryanbalieiro.com"
+                  ],
+                  "stable": true
+                }
+              ]
+            },
+            {
+              "route": "/",
+              "viewport": {
+                "width": 1440,
+                "height": 900,
+                "dpr": 1
+              },
+              "metrics": {
+                "bytes": 1660885,
+                "imageBytes": 1160959,
+                "afterBytes": 1660885,
+                "lcp": 1340,
+                "cls": 0.5365609567901234,
+                "fcp": 1000
+              },
+              "runs": [
+                {
+                  "imageBytes": 1160959,
+                  "bytes": 1660885,
+                  "lcp": 1340,
+                  "element": "IMG",
+                  "fcp": 992,
+                  "cls": 0.5365648148148148,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [
+                    "script error"
+                  ],
+                  "blocked": [
+                    "fonts.googleapis.com",
+                    "admin.ryanbalieiro.com"
+                  ],
+                  "stable": true
+                },
+                {
+                  "imageBytes": 1160959,
+                  "bytes": 1660885,
+                  "lcp": 1364,
+                  "element": "IMG",
+                  "fcp": 1000,
+                  "cls": 0.5365601851851851,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [
+                    "script error"
+                  ],
+                  "blocked": [
+                    "fonts.googleapis.com",
+                    "admin.ryanbalieiro.com"
+                  ],
+                  "stable": true
+                },
+                {
+                  "imageBytes": 1160959,
+                  "bytes": 1660885,
+                  "lcp": 1340,
+                  "element": "IMG",
+                  "fcp": 1012,
+                  "cls": 0.5365609567901234,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [
+                    "script error"
+                  ],
+                  "blocked": [
+                    "fonts.googleapis.com",
+                    "admin.ryanbalieiro.com"
+                  ],
+                  "stable": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Sakai",
+      "repo": "primefaces/sakai-vue",
+      "ref": "ec6b6ef53ad4fa7f2861277f50f2d9e236c40372",
+      "coverage": {
+        "previousMobileBitmapInstances": 1,
+        "largeResolved": 1,
+        "ofWhichForwarded": 0,
+        "inferred": 1,
+        "applied": 1,
+        "componentImages": {
+          "traced": 0,
+          "responsive": 0
+        }
+      },
+      "layouts": [
+        {
+          "asset": "public/demo/images/landing/screen-1.png",
+          "dimensions": [
+            609,
+            420
+          ],
+          "layout": {
+            "source": "tailwind",
+            "basis": "viewport-bound",
+            "sizes": "(min-width: 768px) 609px, 75vw",
+            "reserve": true
+          },
+          "sizes": "(min-width: 768px) 609px, 75vw",
+          "originalBytes": 67522,
+          "replacementBytes": 38164,
+          "variants": [
+            {
+              "width": 320,
+              "height": 221,
+              "bytes": 19982,
+              "format": "webp",
+              "equalPixels": true,
+              "profileBytes": 0,
+              "profileMatch": true,
+              "rawMatch": true
+            }
+          ]
+        }
+      ],
+      "builds": [
+        {
+          "mode": "vite",
+          "outputBytes": 5867827,
+          "imageFilesBytes": 2390660,
+          "buildMs": [
+            850,
+            864,
+            807
+          ],
+          "medianBuildMs": 850,
+          "status": "inconclusive",
+          "environment": {
+            "browser": "159.0.8154.6",
+            "platform": "darwin",
+            "arch": "arm64",
+            "base": "/",
+            "viewports": [
+              {
+                "width": 412,
+                "height": 823,
+                "dpr": 1.75
+              },
+              {
+                "width": 1440,
+                "height": 900,
+                "dpr": 1
+              }
+            ],
+            "endpoints": [
+              "/landing"
+            ],
+            "spa": true,
+            "readySelector": "img[alt=\"Hero Image\"]",
+            "network": "local-gzip-v1",
+            "mobile": {
+              "untilWidth": 600,
+              "downBytesSec": 500000,
+              "upBytesSec": 125000,
+              "latencyMs": 80,
+              "cpu": 4
+            }
+          },
+          "readings": [
+            {
+              "route": "/landing",
+              "viewport": {
+                "width": 412,
+                "height": 823,
+                "dpr": 1.75
+              },
+              "metrics": {
+                "bytes": 1417502,
+                "imageBytes": 1225439,
+                "afterBytes": 1417502,
+                "lcp": 1356,
+                "cls": 0.09582272651713747,
+                "fcp": 764
+              },
+              "runs": [
+                {
+                  "imageBytes": 1225439,
+                  "bytes": 1417502,
+                  "lcp": 1360,
+                  "element": "IMG",
+                  "fcp": 768,
+                  "cls": 0.09582272651713747,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [],
+                  "blocked": [
+                    "fonts.cdnfonts.com"
+                  ],
+                  "stable": true
+                },
+                {
+                  "imageBytes": 1225439,
+                  "bytes": 1417502,
+                  "lcp": 1356,
+                  "element": "IMG",
+                  "fcp": 764,
+                  "cls": 0.09582272651713747,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [],
+                  "blocked": [
+                    "fonts.cdnfonts.com"
+                  ],
+                  "stable": true
+                },
+                {
+                  "imageBytes": 1225439,
+                  "bytes": 1417502,
+                  "lcp": 1352,
+                  "element": "IMG",
+                  "fcp": 760,
+                  "cls": 0.09582272651713747,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [],
+                  "blocked": [
+                    "fonts.cdnfonts.com"
+                  ],
+                  "stable": true
+                }
+              ]
+            },
+            {
+              "route": "/landing",
+              "viewport": {
+                "width": 1440,
+                "height": 900,
+                "dpr": 1
+              },
+              "metrics": {
+                "bytes": 1417502,
+                "imageBytes": 1225439,
+                "afterBytes": 1417502,
+                "lcp": 76,
+                "cls": 0,
+                "fcp": 76
+              },
+              "runs": [
+                {
+                  "imageBytes": 1225439,
+                  "bytes": 1417502,
+                  "lcp": 76,
+                  "element": "IMG",
+                  "fcp": 76,
+                  "cls": 0,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [],
+                  "blocked": [
+                    "fonts.cdnfonts.com"
+                  ],
+                  "stable": true
+                },
+                {
+                  "imageBytes": 1225439,
+                  "bytes": 1417502,
+                  "lcp": 76,
+                  "element": "IMG",
+                  "fcp": 76,
+                  "cls": 0,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [],
+                  "blocked": [
+                    "fonts.cdnfonts.com"
+                  ],
+                  "stable": true
+                },
+                {
+                  "imageBytes": 1225439,
+                  "bytes": 1417502,
+                  "lcp": 84,
+                  "element": "IMG",
+                  "fcp": 76,
+                  "cls": 0.15008680555555556,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [],
+                  "blocked": [
+                    "fonts.cdnfonts.com"
+                  ],
+                  "stable": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "mode": "p1",
+          "outputBytes": 5926211,
+          "imageFilesBytes": 2448806,
+          "buildMs": [
+            980,
+            960,
+            882
+          ],
+          "medianBuildMs": 960,
+          "status": "inconclusive",
+          "environment": {
+            "browser": "159.0.8154.6",
+            "platform": "darwin",
+            "arch": "arm64",
+            "base": "/",
+            "viewports": [
+              {
+                "width": 412,
+                "height": 823,
+                "dpr": 1.75
+              },
+              {
+                "width": 1440,
+                "height": 900,
+                "dpr": 1
+              }
+            ],
+            "endpoints": [
+              "/landing"
+            ],
+            "spa": true,
+            "readySelector": "img[alt=\"Hero Image\"]",
+            "network": "local-gzip-v1",
+            "mobile": {
+              "untilWidth": 600,
+              "downBytesSec": 500000,
+              "upBytesSec": 125000,
+              "latencyMs": 80,
+              "cpu": 4
+            }
+          },
+          "readings": [
+            {
+              "route": "/landing",
+              "viewport": {
+                "width": 412,
+                "height": 823,
+                "dpr": 1.75
+              },
+              "metrics": {
+                "bytes": 1388341,
+                "imageBytes": 1196081,
+                "afterBytes": 1388341,
+                "lcp": 1160,
+                "cls": 0.000040433126480947356,
+                "fcp": 768
+              },
+              "runs": [
+                {
+                  "imageBytes": 1196081,
+                  "bytes": 1388341,
+                  "lcp": 1160,
+                  "element": "IMG",
+                  "fcp": 768,
+                  "cls": 0.000040433126480947356,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [],
+                  "blocked": [
+                    "fonts.cdnfonts.com"
+                  ],
+                  "stable": true
+                },
+                {
+                  "imageBytes": 1196081,
+                  "bytes": 1388341,
+                  "lcp": 1156,
+                  "element": "IMG",
+                  "fcp": 760,
+                  "cls": 0.000040433126480947356,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [],
+                  "blocked": [
+                    "fonts.cdnfonts.com"
+                  ],
+                  "stable": true
+                },
+                {
+                  "imageBytes": 1196081,
+                  "bytes": 1388341,
+                  "lcp": 1164,
+                  "element": "IMG",
+                  "fcp": 772,
+                  "cls": 0.000040433126480947356,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [],
+                  "blocked": [
+                    "fonts.cdnfonts.com"
+                  ],
+                  "stable": true
+                }
+              ]
+            },
+            {
+              "route": "/landing",
+              "viewport": {
+                "width": 1440,
+                "height": 900,
+                "dpr": 1
+              },
+              "metrics": {
+                "bytes": 1388341,
+                "imageBytes": 1196081,
+                "afterBytes": 1388341,
+                "lcp": 96,
+                "cls": 0.15008680555555556,
+                "fcp": 80
+              },
+              "runs": [
+                {
+                  "imageBytes": 1196081,
+                  "bytes": 1388341,
+                  "lcp": 96,
+                  "element": "IMG",
+                  "fcp": 84,
+                  "cls": 0.15008680555555556,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [],
+                  "blocked": [
+                    "fonts.cdnfonts.com"
+                  ],
+                  "stable": true
+                },
+                {
+                  "imageBytes": 1196081,
+                  "bytes": 1388341,
+                  "lcp": 96,
+                  "element": "IMG",
+                  "fcp": 80,
+                  "cls": 0.15008680555555556,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [],
+                  "blocked": [
+                    "fonts.cdnfonts.com"
+                  ],
+                  "stable": true
+                },
+                {
+                  "imageBytes": 1196081,
+                  "bytes": 1388341,
+                  "lcp": 92,
+                  "element": "IMG",
+                  "fcp": 76,
+                  "cls": 0.15008680555555556,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [],
+                  "blocked": [
+                    "fonts.cdnfonts.com"
+                  ],
+                  "stable": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "mode": "p2",
+          "outputBytes": 5926211,
+          "imageFilesBytes": 2448806,
+          "buildMs": [
+            951,
+            1075,
+            972
+          ],
+          "medianBuildMs": 972,
+          "status": "inconclusive",
+          "environment": {
+            "browser": "159.0.8154.6",
+            "platform": "darwin",
+            "arch": "arm64",
+            "base": "/",
+            "viewports": [
+              {
+                "width": 412,
+                "height": 823,
+                "dpr": 1.75
+              },
+              {
+                "width": 1440,
+                "height": 900,
+                "dpr": 1
+              }
+            ],
+            "endpoints": [
+              "/landing"
+            ],
+            "spa": true,
+            "readySelector": "img[alt=\"Hero Image\"]",
+            "network": "local-gzip-v1",
+            "mobile": {
+              "untilWidth": 600,
+              "downBytesSec": 500000,
+              "upBytesSec": 125000,
+              "latencyMs": 80,
+              "cpu": 4
+            }
+          },
+          "readings": [
+            {
+              "route": "/landing",
+              "viewport": {
+                "width": 412,
+                "height": 823,
+                "dpr": 1.75
+              },
+              "metrics": {
+                "bytes": 1388341,
+                "imageBytes": 1196081,
+                "afterBytes": 1388341,
+                "lcp": 1144,
+                "cls": 0.000040433126480947356,
+                "fcp": 748
+              },
+              "runs": [
+                {
+                  "imageBytes": 1196081,
+                  "bytes": 1388341,
+                  "lcp": 1140,
+                  "element": "IMG",
+                  "fcp": 740,
+                  "cls": 0.000040433126480947356,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [],
+                  "blocked": [
+                    "fonts.cdnfonts.com"
+                  ],
+                  "stable": true
+                },
+                {
+                  "imageBytes": 1196081,
+                  "bytes": 1388341,
+                  "lcp": 1144,
+                  "element": "IMG",
+                  "fcp": 748,
+                  "cls": 0.000040433126480947356,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [],
+                  "blocked": [
+                    "fonts.cdnfonts.com"
+                  ],
+                  "stable": true
+                },
+                {
+                  "imageBytes": 1196081,
+                  "bytes": 1388341,
+                  "lcp": 1156,
+                  "element": "IMG",
+                  "fcp": 760,
+                  "cls": 0.000040433126480947356,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [],
+                  "blocked": [
+                    "fonts.cdnfonts.com"
+                  ],
+                  "stable": true
+                }
+              ]
+            },
+            {
+              "route": "/landing",
+              "viewport": {
+                "width": 1440,
+                "height": 900,
+                "dpr": 1
+              },
+              "metrics": {
+                "bytes": 1388341,
+                "imageBytes": 1196081,
+                "afterBytes": 1388341,
+                "lcp": 92,
+                "cls": 0.15008680555555556,
+                "fcp": 80
+              },
+              "runs": [
+                {
+                  "imageBytes": 1196081,
+                  "bytes": 1388341,
+                  "lcp": 92,
+                  "element": "IMG",
+                  "fcp": 76,
+                  "cls": 0.15008680555555556,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [],
+                  "blocked": [
+                    "fonts.cdnfonts.com"
+                  ],
+                  "stable": true
+                },
+                {
+                  "imageBytes": 1196081,
+                  "bytes": 1388341,
+                  "lcp": 92,
+                  "element": "IMG",
+                  "fcp": 80,
+                  "cls": 0.15008680555555556,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [],
+                  "blocked": [
+                    "fonts.cdnfonts.com"
+                  ],
+                  "stable": true
+                },
+                {
+                  "imageBytes": 1196081,
+                  "bytes": 1388341,
+                  "lcp": 80,
+                  "element": "IMG",
+                  "fcp": 80,
+                  "cls": 0,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "issues": [],
+                  "blocked": [
+                    "fonts.cdnfonts.com"
+                  ],
+                  "stable": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "all": {
+      "n": 198,
+      "within15": 153,
+      "meanAbsRelativeError": 0.12880986309735884,
+      "maxDelta": 0,
+      "adequate": 198,
+      "singleRequest": 198,
+      "reduced": 162
+    },
+    "mobile": {
+      "n": 88,
+      "within15": 48,
+      "meanAbsRelativeError": 0.16768981237655706,
+      "maxDelta": 0,
+      "adequate": 88,
+      "singleRequest": 88,
+      "reduced": 77
+    },
+    "phone": {
+      "n": 11,
+      "within15": 6,
+      "meanAbsRelativeError": 0.16320908528700734,
+      "maxDelta": 0,
+      "adequate": 11,
+      "singleRequest": 11,
+      "reduced": 11
+    },
+    "desktop": {
+      "n": 110,
+      "within15": 105,
+      "meanAbsRelativeError": 0.09770590367400049,
+      "maxDelta": 0,
+      "adequate": 110,
+      "singleRequest": 110,
+      "reduced": 85
+    }
+  },
+  "choices": [
+    {
+      "width": 320,
+      "dpr": 2,
+      "display": 50,
+      "displayHeight": 50,
+      "estimate": 64,
+      "required": 100,
+      "selected": 160,
+      "sourceWidth": 200,
+      "bytes": 44822,
+      "previousBytes": 65348,
+      "error": 0.28,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-1.png"
+    },
+    {
+      "width": 320,
+      "dpr": 2,
+      "display": 50,
+      "displayHeight": 50,
+      "estimate": 64,
+      "required": 100,
+      "selected": 160,
+      "sourceWidth": 200,
+      "bytes": 35362,
+      "previousBytes": 51260,
+      "error": 0.28,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-2.png"
+    },
+    {
+      "width": 320,
+      "dpr": 2,
+      "display": 50,
+      "displayHeight": 50,
+      "estimate": 64,
+      "required": 100,
+      "selected": 160,
+      "sourceWidth": 200,
+      "bytes": 33902,
+      "previousBytes": 48132,
+      "error": 0.28,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-3.png"
+    },
+    {
+      "width": 320,
+      "dpr": 2,
+      "display": 50,
+      "displayHeight": 50,
+      "estimate": 64,
+      "required": 100,
+      "selected": 160,
+      "sourceWidth": 200,
+      "bytes": 32890,
+      "previousBytes": 47542,
+      "error": 0.28,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-4.png"
+    },
+    {
+      "width": 320,
+      "dpr": 2,
+      "display": 50,
+      "displayHeight": 50,
+      "estimate": 64,
+      "required": 100,
+      "selected": 160,
+      "sourceWidth": 200,
+      "bytes": 34098,
+      "previousBytes": 48996,
+      "error": 0.28,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-5.png"
+    },
+    {
+      "width": 320,
+      "dpr": 2,
+      "display": 98,
+      "displayHeight": 98,
+      "estimate": 110,
+      "required": 196,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 74674,
+      "previousBytes": 95226,
+      "error": 0.12244897959183665,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-1.png"
+    },
+    {
+      "width": 320,
+      "dpr": 2,
+      "display": 98,
+      "displayHeight": 98,
+      "estimate": 110,
+      "required": 196,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 47572,
+      "previousBytes": 57394,
+      "error": 0.12244897959183665,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-2.png"
+    },
+    {
+      "width": 320,
+      "dpr": 2,
+      "display": 98,
+      "displayHeight": 98,
+      "estimate": 110,
+      "required": 196,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 62124,
+      "previousBytes": 79726,
+      "error": 0.12244897959183665,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-4.png"
+    },
+    {
+      "width": 320,
+      "dpr": 2,
+      "display": 98,
+      "displayHeight": 98,
+      "estimate": 110,
+      "required": 196,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 43994,
+      "previousBytes": 53226,
+      "error": 0.12244897959183665,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-3.png"
+    },
+    {
+      "width": 320,
+      "dpr": 2,
+      "display": 98,
+      "displayHeight": 98,
+      "estimate": 110,
+      "required": 196,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 41148,
+      "previousBytes": 50472,
+      "error": 0.12244897959183665,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-5.png"
+    },
+    {
+      "width": 320,
+      "dpr": 2,
+      "display": 98,
+      "displayHeight": 98,
+      "estimate": 110,
+      "required": 196,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 52632,
+      "previousBytes": 65712,
+      "error": 0.12244897959183665,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-6.png"
+    },
+    {
+      "width": 360,
+      "dpr": 2,
+      "display": 58,
+      "displayHeight": 58,
+      "estimate": 72,
+      "required": 116,
+      "selected": 160,
+      "sourceWidth": 200,
+      "bytes": 44822,
+      "previousBytes": 65348,
+      "error": 0.24137931034482762,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-1.png"
+    },
+    {
+      "width": 360,
+      "dpr": 2,
+      "display": 58,
+      "displayHeight": 58,
+      "estimate": 72,
+      "required": 116,
+      "selected": 160,
+      "sourceWidth": 200,
+      "bytes": 35362,
+      "previousBytes": 51260,
+      "error": 0.24137931034482762,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-2.png"
+    },
+    {
+      "width": 360,
+      "dpr": 2,
+      "display": 58,
+      "displayHeight": 58,
+      "estimate": 72,
+      "required": 116,
+      "selected": 160,
+      "sourceWidth": 200,
+      "bytes": 33902,
+      "previousBytes": 48132,
+      "error": 0.24137931034482762,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-3.png"
+    },
+    {
+      "width": 360,
+      "dpr": 2,
+      "display": 58,
+      "displayHeight": 58,
+      "estimate": 72,
+      "required": 116,
+      "selected": 160,
+      "sourceWidth": 200,
+      "bytes": 32890,
+      "previousBytes": 47542,
+      "error": 0.24137931034482762,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-4.png"
+    },
+    {
+      "width": 360,
+      "dpr": 2,
+      "display": 58,
+      "displayHeight": 58,
+      "estimate": 72,
+      "required": 116,
+      "selected": 160,
+      "sourceWidth": 200,
+      "bytes": 34098,
+      "previousBytes": 48996,
+      "error": 0.24137931034482762,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-5.png"
+    },
+    {
+      "width": 360,
+      "dpr": 2,
+      "display": 98,
+      "displayHeight": 98,
+      "estimate": 110,
+      "required": 196,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 74674,
+      "previousBytes": 95226,
+      "error": 0.12244897959183665,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-1.png"
+    },
+    {
+      "width": 360,
+      "dpr": 2,
+      "display": 98,
+      "displayHeight": 98,
+      "estimate": 110,
+      "required": 196,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 47572,
+      "previousBytes": 57394,
+      "error": 0.12244897959183665,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-2.png"
+    },
+    {
+      "width": 360,
+      "dpr": 2,
+      "display": 98,
+      "displayHeight": 98,
+      "estimate": 110,
+      "required": 196,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 62124,
+      "previousBytes": 79726,
+      "error": 0.12244897959183665,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-4.png"
+    },
+    {
+      "width": 360,
+      "dpr": 2,
+      "display": 98,
+      "displayHeight": 98,
+      "estimate": 110,
+      "required": 196,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 43994,
+      "previousBytes": 53226,
+      "error": 0.12244897959183665,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-3.png"
+    },
+    {
+      "width": 360,
+      "dpr": 2,
+      "display": 98,
+      "displayHeight": 98,
+      "estimate": 110,
+      "required": 196,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 41148,
+      "previousBytes": 50472,
+      "error": 0.12244897959183665,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-5.png"
+    },
+    {
+      "width": 360,
+      "dpr": 2,
+      "display": 98,
+      "displayHeight": 98,
+      "estimate": 110,
+      "required": 196,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 52632,
+      "previousBytes": 65712,
+      "error": 0.12244897959183665,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-6.png"
+    },
+    {
+      "width": 390,
+      "dpr": 3,
+      "display": 64,
+      "displayHeight": 64,
+      "estimate": 78,
+      "required": 192,
+      "selected": 200,
+      "sourceWidth": 200,
+      "bytes": 65348,
+      "previousBytes": 65348,
+      "error": 0.21875,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-1.png"
+    },
+    {
+      "width": 390,
+      "dpr": 3,
+      "display": 64,
+      "displayHeight": 64,
+      "estimate": 78,
+      "required": 192,
+      "selected": 200,
+      "sourceWidth": 200,
+      "bytes": 51260,
+      "previousBytes": 51260,
+      "error": 0.21875,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-2.png"
+    },
+    {
+      "width": 390,
+      "dpr": 3,
+      "display": 64,
+      "displayHeight": 64,
+      "estimate": 78,
+      "required": 192,
+      "selected": 200,
+      "sourceWidth": 200,
+      "bytes": 48132,
+      "previousBytes": 48132,
+      "error": 0.21875,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-3.png"
+    },
+    {
+      "width": 390,
+      "dpr": 3,
+      "display": 64,
+      "displayHeight": 64,
+      "estimate": 78,
+      "required": 192,
+      "selected": 200,
+      "sourceWidth": 200,
+      "bytes": 47542,
+      "previousBytes": 47542,
+      "error": 0.21875,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-4.png"
+    },
+    {
+      "width": 390,
+      "dpr": 3,
+      "display": 64,
+      "displayHeight": 64,
+      "estimate": 78,
+      "required": 192,
+      "selected": 200,
+      "sourceWidth": 200,
+      "bytes": 48996,
+      "previousBytes": 48996,
+      "error": 0.21875,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-5.png"
+    },
+    {
+      "width": 390,
+      "dpr": 3,
+      "display": 98,
+      "displayHeight": 98,
+      "estimate": 110,
+      "required": 256,
+      "selected": 256,
+      "sourceWidth": 256,
+      "bytes": 95226,
+      "previousBytes": 95226,
+      "error": 0.12244897959183665,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-1.png"
+    },
+    {
+      "width": 390,
+      "dpr": 3,
+      "display": 98,
+      "displayHeight": 98,
+      "estimate": 110,
+      "required": 256,
+      "selected": 256,
+      "sourceWidth": 256,
+      "bytes": 57394,
+      "previousBytes": 57394,
+      "error": 0.12244897959183665,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-2.png"
+    },
+    {
+      "width": 390,
+      "dpr": 3,
+      "display": 98,
+      "displayHeight": 98,
+      "estimate": 110,
+      "required": 256,
+      "selected": 256,
+      "sourceWidth": 256,
+      "bytes": 79726,
+      "previousBytes": 79726,
+      "error": 0.12244897959183665,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-4.png"
+    },
+    {
+      "width": 390,
+      "dpr": 3,
+      "display": 98,
+      "displayHeight": 98,
+      "estimate": 110,
+      "required": 256,
+      "selected": 256,
+      "sourceWidth": 256,
+      "bytes": 53226,
+      "previousBytes": 53226,
+      "error": 0.12244897959183665,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-3.png"
+    },
+    {
+      "width": 390,
+      "dpr": 3,
+      "display": 98,
+      "displayHeight": 98,
+      "estimate": 110,
+      "required": 256,
+      "selected": 256,
+      "sourceWidth": 256,
+      "bytes": 50472,
+      "previousBytes": 50472,
+      "error": 0.12244897959183665,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-5.png"
+    },
+    {
+      "width": 390,
+      "dpr": 3,
+      "display": 98,
+      "displayHeight": 98,
+      "estimate": 110,
+      "required": 256,
+      "selected": 256,
+      "sourceWidth": 256,
+      "bytes": 65712,
+      "previousBytes": 65712,
+      "error": 0.12244897959183665,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-6.png"
+    },
+    {
+      "width": 412,
+      "dpr": 1,
+      "display": 66,
+      "displayHeight": 66,
+      "estimate": 80,
+      "required": 66,
+      "selected": 80,
+      "sourceWidth": 200,
+      "bytes": 13250,
+      "previousBytes": 65348,
+      "error": 0.21212121212121215,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-1.png"
+    },
+    {
+      "width": 412,
+      "dpr": 1,
+      "display": 66,
+      "displayHeight": 66,
+      "estimate": 80,
+      "required": 66,
+      "selected": 80,
+      "sourceWidth": 200,
+      "bytes": 10506,
+      "previousBytes": 51260,
+      "error": 0.21212121212121215,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-2.png"
+    },
+    {
+      "width": 412,
+      "dpr": 1,
+      "display": 66,
+      "displayHeight": 66,
+      "estimate": 80,
+      "required": 66,
+      "selected": 80,
+      "sourceWidth": 200,
+      "bytes": 9984,
+      "previousBytes": 48132,
+      "error": 0.21212121212121215,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-3.png"
+    },
+    {
+      "width": 412,
+      "dpr": 1,
+      "display": 66,
+      "displayHeight": 66,
+      "estimate": 80,
+      "required": 66,
+      "selected": 80,
+      "sourceWidth": 200,
+      "bytes": 9446,
+      "previousBytes": 47542,
+      "error": 0.21212121212121215,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-4.png"
+    },
+    {
+      "width": 412,
+      "dpr": 1,
+      "display": 66,
+      "displayHeight": 66,
+      "estimate": 80,
+      "required": 66,
+      "selected": 80,
+      "sourceWidth": 200,
+      "bytes": 10544,
+      "previousBytes": 48996,
+      "error": 0.21212121212121215,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-5.png"
+    },
+    {
+      "width": 412,
+      "dpr": 1,
+      "display": 98,
+      "displayHeight": 98,
+      "estimate": 110,
+      "required": 98,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 74674,
+      "previousBytes": 95226,
+      "error": 0.12244897959183665,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-1.png"
+    },
+    {
+      "width": 412,
+      "dpr": 1,
+      "display": 98,
+      "displayHeight": 98,
+      "estimate": 110,
+      "required": 98,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 47572,
+      "previousBytes": 57394,
+      "error": 0.12244897959183665,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-2.png"
+    },
+    {
+      "width": 412,
+      "dpr": 1,
+      "display": 98,
+      "displayHeight": 98,
+      "estimate": 110,
+      "required": 98,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 62124,
+      "previousBytes": 79726,
+      "error": 0.12244897959183665,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-4.png"
+    },
+    {
+      "width": 412,
+      "dpr": 1,
+      "display": 98,
+      "displayHeight": 98,
+      "estimate": 110,
+      "required": 98,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 43994,
+      "previousBytes": 53226,
+      "error": 0.12244897959183665,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-3.png"
+    },
+    {
+      "width": 412,
+      "dpr": 1,
+      "display": 98,
+      "displayHeight": 98,
+      "estimate": 110,
+      "required": 98,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 41148,
+      "previousBytes": 50472,
+      "error": 0.12244897959183665,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-5.png"
+    },
+    {
+      "width": 412,
+      "dpr": 1,
+      "display": 98,
+      "displayHeight": 98,
+      "estimate": 110,
+      "required": 98,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 52632,
+      "previousBytes": 65712,
+      "error": 0.12244897959183665,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-6.png"
+    },
+    {
+      "width": 412,
+      "dpr": 1.75,
+      "display": 66,
+      "displayHeight": 66,
+      "estimate": 80,
+      "required": 115.5,
+      "selected": 160,
+      "sourceWidth": 200,
+      "bytes": 44822,
+      "previousBytes": 65348,
+      "error": 0.21212121212121215,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-1.png"
+    },
+    {
+      "width": 412,
+      "dpr": 1.75,
+      "display": 66,
+      "displayHeight": 66,
+      "estimate": 80,
+      "required": 115.5,
+      "selected": 160,
+      "sourceWidth": 200,
+      "bytes": 35362,
+      "previousBytes": 51260,
+      "error": 0.21212121212121215,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-2.png"
+    },
+    {
+      "width": 412,
+      "dpr": 1.75,
+      "display": 66,
+      "displayHeight": 66,
+      "estimate": 80,
+      "required": 115.5,
+      "selected": 160,
+      "sourceWidth": 200,
+      "bytes": 33902,
+      "previousBytes": 48132,
+      "error": 0.21212121212121215,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-3.png"
+    },
+    {
+      "width": 412,
+      "dpr": 1.75,
+      "display": 66,
+      "displayHeight": 66,
+      "estimate": 80,
+      "required": 115.5,
+      "selected": 160,
+      "sourceWidth": 200,
+      "bytes": 32890,
+      "previousBytes": 47542,
+      "error": 0.21212121212121215,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-4.png"
+    },
+    {
+      "width": 412,
+      "dpr": 1.75,
+      "display": 66,
+      "displayHeight": 66,
+      "estimate": 80,
+      "required": 115.5,
+      "selected": 160,
+      "sourceWidth": 200,
+      "bytes": 34098,
+      "previousBytes": 48996,
+      "error": 0.21212121212121215,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-5.png"
+    },
+    {
+      "width": 412,
+      "dpr": 1.75,
+      "display": 98,
+      "displayHeight": 98,
+      "estimate": 110,
+      "required": 171.5,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 74674,
+      "previousBytes": 95226,
+      "error": 0.12244897959183665,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-1.png"
+    },
+    {
+      "width": 412,
+      "dpr": 1.75,
+      "display": 98,
+      "displayHeight": 98,
+      "estimate": 110,
+      "required": 171.5,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 47572,
+      "previousBytes": 57394,
+      "error": 0.12244897959183665,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-2.png"
+    },
+    {
+      "width": 412,
+      "dpr": 1.75,
+      "display": 98,
+      "displayHeight": 98,
+      "estimate": 110,
+      "required": 171.5,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 62124,
+      "previousBytes": 79726,
+      "error": 0.12244897959183665,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-4.png"
+    },
+    {
+      "width": 412,
+      "dpr": 1.75,
+      "display": 98,
+      "displayHeight": 98,
+      "estimate": 110,
+      "required": 171.5,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 43994,
+      "previousBytes": 53226,
+      "error": 0.12244897959183665,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-3.png"
+    },
+    {
+      "width": 412,
+      "dpr": 1.75,
+      "display": 98,
+      "displayHeight": 98,
+      "estimate": 110,
+      "required": 171.5,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 41148,
+      "previousBytes": 50472,
+      "error": 0.12244897959183665,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-5.png"
+    },
+    {
+      "width": 412,
+      "dpr": 1.75,
+      "display": 98,
+      "displayHeight": 98,
+      "estimate": 110,
+      "required": 171.5,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 52632,
+      "previousBytes": 65712,
+      "error": 0.12244897959183665,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-6.png"
+    },
+    {
+      "width": 430,
+      "dpr": 2,
+      "display": 66,
+      "displayHeight": 66,
+      "estimate": 80,
+      "required": 132,
+      "selected": 160,
+      "sourceWidth": 200,
+      "bytes": 44822,
+      "previousBytes": 65348,
+      "error": 0.21212121212121215,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-1.png"
+    },
+    {
+      "width": 430,
+      "dpr": 2,
+      "display": 66,
+      "displayHeight": 66,
+      "estimate": 80,
+      "required": 132,
+      "selected": 160,
+      "sourceWidth": 200,
+      "bytes": 35362,
+      "previousBytes": 51260,
+      "error": 0.21212121212121215,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-2.png"
+    },
+    {
+      "width": 430,
+      "dpr": 2,
+      "display": 66,
+      "displayHeight": 66,
+      "estimate": 80,
+      "required": 132,
+      "selected": 160,
+      "sourceWidth": 200,
+      "bytes": 33902,
+      "previousBytes": 48132,
+      "error": 0.21212121212121215,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-3.png"
+    },
+    {
+      "width": 430,
+      "dpr": 2,
+      "display": 66,
+      "displayHeight": 66,
+      "estimate": 80,
+      "required": 132,
+      "selected": 160,
+      "sourceWidth": 200,
+      "bytes": 32890,
+      "previousBytes": 47542,
+      "error": 0.21212121212121215,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-4.png"
+    },
+    {
+      "width": 430,
+      "dpr": 2,
+      "display": 66,
+      "displayHeight": 66,
+      "estimate": 80,
+      "required": 132,
+      "selected": 160,
+      "sourceWidth": 200,
+      "bytes": 34098,
+      "previousBytes": 48996,
+      "error": 0.21212121212121215,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-5.png"
+    },
+    {
+      "width": 430,
+      "dpr": 2,
+      "display": 98,
+      "displayHeight": 98,
+      "estimate": 110,
+      "required": 196,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 74674,
+      "previousBytes": 95226,
+      "error": 0.12244897959183665,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-1.png"
+    },
+    {
+      "width": 430,
+      "dpr": 2,
+      "display": 98,
+      "displayHeight": 98,
+      "estimate": 110,
+      "required": 196,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 47572,
+      "previousBytes": 57394,
+      "error": 0.12244897959183665,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-2.png"
+    },
+    {
+      "width": 430,
+      "dpr": 2,
+      "display": 98,
+      "displayHeight": 98,
+      "estimate": 110,
+      "required": 196,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 62124,
+      "previousBytes": 79726,
+      "error": 0.12244897959183665,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-4.png"
+    },
+    {
+      "width": 430,
+      "dpr": 2,
+      "display": 98,
+      "displayHeight": 98,
+      "estimate": 110,
+      "required": 196,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 43994,
+      "previousBytes": 53226,
+      "error": 0.12244897959183665,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-3.png"
+    },
+    {
+      "width": 430,
+      "dpr": 2,
+      "display": 98,
+      "displayHeight": 98,
+      "estimate": 110,
+      "required": 196,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 41148,
+      "previousBytes": 50472,
+      "error": 0.12244897959183665,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-5.png"
+    },
+    {
+      "width": 430,
+      "dpr": 2,
+      "display": 98,
+      "displayHeight": 98,
+      "estimate": 110,
+      "required": 196,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 52632,
+      "previousBytes": 65712,
+      "error": 0.12244897959183665,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-6.png"
+    },
+    {
+      "width": 575,
+      "dpr": 1,
+      "display": 66,
+      "displayHeight": 66,
+      "estimate": 80,
+      "required": 66,
+      "selected": 80,
+      "sourceWidth": 200,
+      "bytes": 13250,
+      "previousBytes": 65348,
+      "error": 0.21212121212121215,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-1.png"
+    },
+    {
+      "width": 575,
+      "dpr": 1,
+      "display": 66,
+      "displayHeight": 66,
+      "estimate": 80,
+      "required": 66,
+      "selected": 80,
+      "sourceWidth": 200,
+      "bytes": 10506,
+      "previousBytes": 51260,
+      "error": 0.21212121212121215,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-2.png"
+    },
+    {
+      "width": 575,
+      "dpr": 1,
+      "display": 66,
+      "displayHeight": 66,
+      "estimate": 80,
+      "required": 66,
+      "selected": 80,
+      "sourceWidth": 200,
+      "bytes": 9984,
+      "previousBytes": 48132,
+      "error": 0.21212121212121215,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-3.png"
+    },
+    {
+      "width": 575,
+      "dpr": 1,
+      "display": 66,
+      "displayHeight": 66,
+      "estimate": 80,
+      "required": 66,
+      "selected": 80,
+      "sourceWidth": 200,
+      "bytes": 9446,
+      "previousBytes": 47542,
+      "error": 0.21212121212121215,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-4.png"
+    },
+    {
+      "width": 575,
+      "dpr": 1,
+      "display": 66,
+      "displayHeight": 66,
+      "estimate": 80,
+      "required": 66,
+      "selected": 80,
+      "sourceWidth": 200,
+      "bytes": 10544,
+      "previousBytes": 48996,
+      "error": 0.21212121212121215,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-5.png"
+    },
+    {
+      "width": 575,
+      "dpr": 1,
+      "display": 98,
+      "displayHeight": 98,
+      "estimate": 110,
+      "required": 98,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 74674,
+      "previousBytes": 95226,
+      "error": 0.12244897959183665,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-1.png"
+    },
+    {
+      "width": 575,
+      "dpr": 1,
+      "display": 98,
+      "displayHeight": 98,
+      "estimate": 110,
+      "required": 98,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 47572,
+      "previousBytes": 57394,
+      "error": 0.12244897959183665,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-2.png"
+    },
+    {
+      "width": 575,
+      "dpr": 1,
+      "display": 98,
+      "displayHeight": 98,
+      "estimate": 110,
+      "required": 98,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 62124,
+      "previousBytes": 79726,
+      "error": 0.12244897959183665,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-4.png"
+    },
+    {
+      "width": 575,
+      "dpr": 1,
+      "display": 98,
+      "displayHeight": 98,
+      "estimate": 110,
+      "required": 98,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 43994,
+      "previousBytes": 53226,
+      "error": 0.12244897959183665,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-3.png"
+    },
+    {
+      "width": 575,
+      "dpr": 1,
+      "display": 98,
+      "displayHeight": 98,
+      "estimate": 110,
+      "required": 98,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 41148,
+      "previousBytes": 50472,
+      "error": 0.12244897959183665,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-5.png"
+    },
+    {
+      "width": 575,
+      "dpr": 1,
+      "display": 98,
+      "displayHeight": 98,
+      "estimate": 110,
+      "required": 98,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 52632,
+      "previousBytes": 65712,
+      "error": 0.12244897959183665,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-6.png"
+    },
+    {
+      "width": 576,
+      "dpr": 1,
+      "display": 66,
+      "displayHeight": 66,
+      "estimate": 80,
+      "required": 66,
+      "selected": 80,
+      "sourceWidth": 200,
+      "bytes": 13250,
+      "previousBytes": 65348,
+      "error": 0.21212121212121215,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-1.png"
+    },
+    {
+      "width": 576,
+      "dpr": 1,
+      "display": 66,
+      "displayHeight": 66,
+      "estimate": 80,
+      "required": 66,
+      "selected": 80,
+      "sourceWidth": 200,
+      "bytes": 10506,
+      "previousBytes": 51260,
+      "error": 0.21212121212121215,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-2.png"
+    },
+    {
+      "width": 576,
+      "dpr": 1,
+      "display": 66,
+      "displayHeight": 66,
+      "estimate": 80,
+      "required": 66,
+      "selected": 80,
+      "sourceWidth": 200,
+      "bytes": 9984,
+      "previousBytes": 48132,
+      "error": 0.21212121212121215,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-3.png"
+    },
+    {
+      "width": 576,
+      "dpr": 1,
+      "display": 66,
+      "displayHeight": 66,
+      "estimate": 80,
+      "required": 66,
+      "selected": 80,
+      "sourceWidth": 200,
+      "bytes": 9446,
+      "previousBytes": 47542,
+      "error": 0.21212121212121215,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-4.png"
+    },
+    {
+      "width": 576,
+      "dpr": 1,
+      "display": 66,
+      "displayHeight": 66,
+      "estimate": 80,
+      "required": 66,
+      "selected": 80,
+      "sourceWidth": 200,
+      "bytes": 10544,
+      "previousBytes": 48996,
+      "error": 0.21212121212121215,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-5.png"
+    },
+    {
+      "width": 576,
+      "dpr": 1,
+      "display": 118,
+      "displayHeight": 118,
+      "estimate": 130,
+      "required": 118,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 74674,
+      "previousBytes": 95226,
+      "error": 0.10169491525423724,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-1.png"
+    },
+    {
+      "width": 576,
+      "dpr": 1,
+      "display": 118,
+      "displayHeight": 118,
+      "estimate": 130,
+      "required": 118,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 47572,
+      "previousBytes": 57394,
+      "error": 0.10169491525423724,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-2.png"
+    },
+    {
+      "width": 576,
+      "dpr": 1,
+      "display": 118,
+      "displayHeight": 118,
+      "estimate": 130,
+      "required": 118,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 62124,
+      "previousBytes": 79726,
+      "error": 0.10169491525423724,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-4.png"
+    },
+    {
+      "width": 576,
+      "dpr": 1,
+      "display": 118,
+      "displayHeight": 118,
+      "estimate": 130,
+      "required": 118,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 43994,
+      "previousBytes": 53226,
+      "error": 0.10169491525423724,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-3.png"
+    },
+    {
+      "width": 576,
+      "dpr": 1,
+      "display": 118,
+      "displayHeight": 118,
+      "estimate": 130,
+      "required": 118,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 41148,
+      "previousBytes": 50472,
+      "error": 0.10169491525423724,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-5.png"
+    },
+    {
+      "width": 576,
+      "dpr": 1,
+      "display": 118,
+      "displayHeight": 118,
+      "estimate": 130,
+      "required": 118,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 52632,
+      "previousBytes": 65712,
+      "error": 0.10169491525423724,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-6.png"
+    },
+    {
+      "width": 767,
+      "dpr": 1,
+      "display": 66,
+      "displayHeight": 66,
+      "estimate": 80,
+      "required": 66,
+      "selected": 80,
+      "sourceWidth": 200,
+      "bytes": 13250,
+      "previousBytes": 65348,
+      "error": 0.21212121212121215,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-1.png"
+    },
+    {
+      "width": 767,
+      "dpr": 1,
+      "display": 66,
+      "displayHeight": 66,
+      "estimate": 80,
+      "required": 66,
+      "selected": 80,
+      "sourceWidth": 200,
+      "bytes": 10506,
+      "previousBytes": 51260,
+      "error": 0.21212121212121215,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-2.png"
+    },
+    {
+      "width": 767,
+      "dpr": 1,
+      "display": 66,
+      "displayHeight": 66,
+      "estimate": 80,
+      "required": 66,
+      "selected": 80,
+      "sourceWidth": 200,
+      "bytes": 9984,
+      "previousBytes": 48132,
+      "error": 0.21212121212121215,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-3.png"
+    },
+    {
+      "width": 767,
+      "dpr": 1,
+      "display": 66,
+      "displayHeight": 66,
+      "estimate": 80,
+      "required": 66,
+      "selected": 80,
+      "sourceWidth": 200,
+      "bytes": 9446,
+      "previousBytes": 47542,
+      "error": 0.21212121212121215,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-4.png"
+    },
+    {
+      "width": 767,
+      "dpr": 1,
+      "display": 66,
+      "displayHeight": 66,
+      "estimate": 80,
+      "required": 66,
+      "selected": 80,
+      "sourceWidth": 200,
+      "bytes": 10544,
+      "previousBytes": 48996,
+      "error": 0.21212121212121215,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-5.png"
+    },
+    {
+      "width": 767,
+      "dpr": 1,
+      "display": 118,
+      "displayHeight": 118,
+      "estimate": 130,
+      "required": 118,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 74674,
+      "previousBytes": 95226,
+      "error": 0.10169491525423724,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-1.png"
+    },
+    {
+      "width": 767,
+      "dpr": 1,
+      "display": 118,
+      "displayHeight": 118,
+      "estimate": 130,
+      "required": 118,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 47572,
+      "previousBytes": 57394,
+      "error": 0.10169491525423724,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-2.png"
+    },
+    {
+      "width": 767,
+      "dpr": 1,
+      "display": 118,
+      "displayHeight": 118,
+      "estimate": 130,
+      "required": 118,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 62124,
+      "previousBytes": 79726,
+      "error": 0.10169491525423724,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-4.png"
+    },
+    {
+      "width": 767,
+      "dpr": 1,
+      "display": 118,
+      "displayHeight": 118,
+      "estimate": 130,
+      "required": 118,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 43994,
+      "previousBytes": 53226,
+      "error": 0.10169491525423724,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-3.png"
+    },
+    {
+      "width": 767,
+      "dpr": 1,
+      "display": 118,
+      "displayHeight": 118,
+      "estimate": 130,
+      "required": 118,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 41148,
+      "previousBytes": 50472,
+      "error": 0.10169491525423724,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-5.png"
+    },
+    {
+      "width": 767,
+      "dpr": 1,
+      "display": 118,
+      "displayHeight": 118,
+      "estimate": 130,
+      "required": 118,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 52632,
+      "previousBytes": 65712,
+      "error": 0.10169491525423724,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-6.png"
+    },
+    {
+      "width": 768,
+      "dpr": 1,
+      "display": 106,
+      "displayHeight": 106,
+      "estimate": 120,
+      "required": 106,
+      "selected": 160,
+      "sourceWidth": 200,
+      "bytes": 44822,
+      "previousBytes": 65348,
+      "error": 0.13207547169811318,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-1.png"
+    },
+    {
+      "width": 768,
+      "dpr": 1,
+      "display": 106,
+      "displayHeight": 106,
+      "estimate": 120,
+      "required": 106,
+      "selected": 160,
+      "sourceWidth": 200,
+      "bytes": 35362,
+      "previousBytes": 51260,
+      "error": 0.13207547169811318,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-2.png"
+    },
+    {
+      "width": 768,
+      "dpr": 1,
+      "display": 106,
+      "displayHeight": 106,
+      "estimate": 120,
+      "required": 106,
+      "selected": 160,
+      "sourceWidth": 200,
+      "bytes": 33902,
+      "previousBytes": 48132,
+      "error": 0.13207547169811318,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-3.png"
+    },
+    {
+      "width": 768,
+      "dpr": 1,
+      "display": 106,
+      "displayHeight": 106,
+      "estimate": 120,
+      "required": 106,
+      "selected": 160,
+      "sourceWidth": 200,
+      "bytes": 32890,
+      "previousBytes": 47542,
+      "error": 0.13207547169811318,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-4.png"
+    },
+    {
+      "width": 768,
+      "dpr": 1,
+      "display": 106,
+      "displayHeight": 106,
+      "estimate": 120,
+      "required": 106,
+      "selected": 160,
+      "sourceWidth": 200,
+      "bytes": 34098,
+      "previousBytes": 48996,
+      "error": 0.13207547169811318,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-5.png"
+    },
+    {
+      "width": 768,
+      "dpr": 1,
+      "display": 128,
+      "displayHeight": 128,
+      "estimate": 140,
+      "required": 128,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 74674,
+      "previousBytes": 95226,
+      "error": 0.09375,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-1.png"
+    },
+    {
+      "width": 768,
+      "dpr": 1,
+      "display": 128,
+      "displayHeight": 128,
+      "estimate": 140,
+      "required": 128,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 47572,
+      "previousBytes": 57394,
+      "error": 0.09375,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-2.png"
+    },
+    {
+      "width": 768,
+      "dpr": 1,
+      "display": 128,
+      "displayHeight": 128,
+      "estimate": 140,
+      "required": 128,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 62124,
+      "previousBytes": 79726,
+      "error": 0.09375,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-4.png"
+    },
+    {
+      "width": 768,
+      "dpr": 1,
+      "display": 128,
+      "displayHeight": 128,
+      "estimate": 140,
+      "required": 128,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 43994,
+      "previousBytes": 53226,
+      "error": 0.09375,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-3.png"
+    },
+    {
+      "width": 768,
+      "dpr": 1,
+      "display": 128,
+      "displayHeight": 128,
+      "estimate": 140,
+      "required": 128,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 41148,
+      "previousBytes": 50472,
+      "error": 0.09375,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-5.png"
+    },
+    {
+      "width": 768,
+      "dpr": 1,
+      "display": 128,
+      "displayHeight": 128,
+      "estimate": 140,
+      "required": 128,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 52632,
+      "previousBytes": 65712,
+      "error": 0.09375,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-6.png"
+    },
+    {
+      "width": 991,
+      "dpr": 1,
+      "display": 106,
+      "displayHeight": 106,
+      "estimate": 120,
+      "required": 106,
+      "selected": 160,
+      "sourceWidth": 200,
+      "bytes": 44822,
+      "previousBytes": 65348,
+      "error": 0.13207547169811318,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-1.png"
+    },
+    {
+      "width": 991,
+      "dpr": 1,
+      "display": 106,
+      "displayHeight": 106,
+      "estimate": 120,
+      "required": 106,
+      "selected": 160,
+      "sourceWidth": 200,
+      "bytes": 35362,
+      "previousBytes": 51260,
+      "error": 0.13207547169811318,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-2.png"
+    },
+    {
+      "width": 991,
+      "dpr": 1,
+      "display": 106,
+      "displayHeight": 106,
+      "estimate": 120,
+      "required": 106,
+      "selected": 160,
+      "sourceWidth": 200,
+      "bytes": 33902,
+      "previousBytes": 48132,
+      "error": 0.13207547169811318,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-3.png"
+    },
+    {
+      "width": 991,
+      "dpr": 1,
+      "display": 106,
+      "displayHeight": 106,
+      "estimate": 120,
+      "required": 106,
+      "selected": 160,
+      "sourceWidth": 200,
+      "bytes": 32890,
+      "previousBytes": 47542,
+      "error": 0.13207547169811318,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-4.png"
+    },
+    {
+      "width": 991,
+      "dpr": 1,
+      "display": 106,
+      "displayHeight": 106,
+      "estimate": 120,
+      "required": 106,
+      "selected": 160,
+      "sourceWidth": 200,
+      "bytes": 34098,
+      "previousBytes": 48996,
+      "error": 0.13207547169811318,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-5.png"
+    },
+    {
+      "width": 991,
+      "dpr": 1,
+      "display": 128,
+      "displayHeight": 128,
+      "estimate": 140,
+      "required": 128,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 74674,
+      "previousBytes": 95226,
+      "error": 0.09375,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-1.png"
+    },
+    {
+      "width": 991,
+      "dpr": 1,
+      "display": 128,
+      "displayHeight": 128,
+      "estimate": 140,
+      "required": 128,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 47572,
+      "previousBytes": 57394,
+      "error": 0.09375,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-2.png"
+    },
+    {
+      "width": 991,
+      "dpr": 1,
+      "display": 128,
+      "displayHeight": 128,
+      "estimate": 140,
+      "required": 128,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 62124,
+      "previousBytes": 79726,
+      "error": 0.09375,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-4.png"
+    },
+    {
+      "width": 991,
+      "dpr": 1,
+      "display": 128,
+      "displayHeight": 128,
+      "estimate": 140,
+      "required": 128,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 43994,
+      "previousBytes": 53226,
+      "error": 0.09375,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-3.png"
+    },
+    {
+      "width": 991,
+      "dpr": 1,
+      "display": 128,
+      "displayHeight": 128,
+      "estimate": 140,
+      "required": 128,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 41148,
+      "previousBytes": 50472,
+      "error": 0.09375,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-5.png"
+    },
+    {
+      "width": 991,
+      "dpr": 1,
+      "display": 128,
+      "displayHeight": 128,
+      "estimate": 140,
+      "required": 128,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 52632,
+      "previousBytes": 65712,
+      "error": 0.09375,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-6.png"
+    },
+    {
+      "width": 992,
+      "dpr": 1,
+      "display": 136,
+      "displayHeight": 136,
+      "estimate": 150,
+      "required": 136,
+      "selected": 160,
+      "sourceWidth": 200,
+      "bytes": 44822,
+      "previousBytes": 65348,
+      "error": 0.10294117647058831,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-1.png"
+    },
+    {
+      "width": 992,
+      "dpr": 1,
+      "display": 136,
+      "displayHeight": 136,
+      "estimate": 150,
+      "required": 136,
+      "selected": 160,
+      "sourceWidth": 200,
+      "bytes": 35362,
+      "previousBytes": 51260,
+      "error": 0.10294117647058831,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-2.png"
+    },
+    {
+      "width": 992,
+      "dpr": 1,
+      "display": 136,
+      "displayHeight": 136,
+      "estimate": 150,
+      "required": 136,
+      "selected": 160,
+      "sourceWidth": 200,
+      "bytes": 33902,
+      "previousBytes": 48132,
+      "error": 0.10294117647058831,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-3.png"
+    },
+    {
+      "width": 992,
+      "dpr": 1,
+      "display": 136,
+      "displayHeight": 136,
+      "estimate": 150,
+      "required": 136,
+      "selected": 160,
+      "sourceWidth": 200,
+      "bytes": 32890,
+      "previousBytes": 47542,
+      "error": 0.10294117647058831,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-4.png"
+    },
+    {
+      "width": 992,
+      "dpr": 1,
+      "display": 136,
+      "displayHeight": 136,
+      "estimate": 150,
+      "required": 136,
+      "selected": 160,
+      "sourceWidth": 200,
+      "bytes": 34098,
+      "previousBytes": 48996,
+      "error": 0.10294117647058831,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-5.png"
+    },
+    {
+      "width": 992,
+      "dpr": 1,
+      "display": 133,
+      "displayHeight": 133,
+      "estimate": 145,
+      "required": 133,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 74674,
+      "previousBytes": 95226,
+      "error": 0.09022556390977443,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-1.png"
+    },
+    {
+      "width": 992,
+      "dpr": 1,
+      "display": 133,
+      "displayHeight": 133,
+      "estimate": 145,
+      "required": 133,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 47572,
+      "previousBytes": 57394,
+      "error": 0.09022556390977443,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-2.png"
+    },
+    {
+      "width": 992,
+      "dpr": 1,
+      "display": 133,
+      "displayHeight": 133,
+      "estimate": 145,
+      "required": 133,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 62124,
+      "previousBytes": 79726,
+      "error": 0.09022556390977443,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-4.png"
+    },
+    {
+      "width": 992,
+      "dpr": 1,
+      "display": 133,
+      "displayHeight": 133,
+      "estimate": 145,
+      "required": 133,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 43994,
+      "previousBytes": 53226,
+      "error": 0.09022556390977443,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-3.png"
+    },
+    {
+      "width": 992,
+      "dpr": 1,
+      "display": 133,
+      "displayHeight": 133,
+      "estimate": 145,
+      "required": 133,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 41148,
+      "previousBytes": 50472,
+      "error": 0.09022556390977443,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-5.png"
+    },
+    {
+      "width": 992,
+      "dpr": 1,
+      "display": 133,
+      "displayHeight": 133,
+      "estimate": 145,
+      "required": 133,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 52632,
+      "previousBytes": 65712,
+      "error": 0.09022556390977443,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-6.png"
+    },
+    {
+      "width": 1199,
+      "dpr": 1,
+      "display": 136,
+      "displayHeight": 136,
+      "estimate": 150,
+      "required": 136,
+      "selected": 160,
+      "sourceWidth": 200,
+      "bytes": 44822,
+      "previousBytes": 65348,
+      "error": 0.10294117647058831,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-1.png"
+    },
+    {
+      "width": 1199,
+      "dpr": 1,
+      "display": 136,
+      "displayHeight": 136,
+      "estimate": 150,
+      "required": 136,
+      "selected": 160,
+      "sourceWidth": 200,
+      "bytes": 35362,
+      "previousBytes": 51260,
+      "error": 0.10294117647058831,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-2.png"
+    },
+    {
+      "width": 1199,
+      "dpr": 1,
+      "display": 136,
+      "displayHeight": 136,
+      "estimate": 150,
+      "required": 136,
+      "selected": 160,
+      "sourceWidth": 200,
+      "bytes": 33902,
+      "previousBytes": 48132,
+      "error": 0.10294117647058831,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-3.png"
+    },
+    {
+      "width": 1199,
+      "dpr": 1,
+      "display": 136,
+      "displayHeight": 136,
+      "estimate": 150,
+      "required": 136,
+      "selected": 160,
+      "sourceWidth": 200,
+      "bytes": 32890,
+      "previousBytes": 47542,
+      "error": 0.10294117647058831,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-4.png"
+    },
+    {
+      "width": 1199,
+      "dpr": 1,
+      "display": 136,
+      "displayHeight": 136,
+      "estimate": 150,
+      "required": 136,
+      "selected": 160,
+      "sourceWidth": 200,
+      "bytes": 34098,
+      "previousBytes": 48996,
+      "error": 0.10294117647058831,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-5.png"
+    },
+    {
+      "width": 1199,
+      "dpr": 1,
+      "display": 133,
+      "displayHeight": 133,
+      "estimate": 145,
+      "required": 133,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 74674,
+      "previousBytes": 95226,
+      "error": 0.09022556390977443,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-1.png"
+    },
+    {
+      "width": 1199,
+      "dpr": 1,
+      "display": 133,
+      "displayHeight": 133,
+      "estimate": 145,
+      "required": 133,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 47572,
+      "previousBytes": 57394,
+      "error": 0.09022556390977443,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-2.png"
+    },
+    {
+      "width": 1199,
+      "dpr": 1,
+      "display": 133,
+      "displayHeight": 133,
+      "estimate": 145,
+      "required": 133,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 62124,
+      "previousBytes": 79726,
+      "error": 0.09022556390977443,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-4.png"
+    },
+    {
+      "width": 1199,
+      "dpr": 1,
+      "display": 133,
+      "displayHeight": 133,
+      "estimate": 145,
+      "required": 133,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 43994,
+      "previousBytes": 53226,
+      "error": 0.09022556390977443,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-3.png"
+    },
+    {
+      "width": 1199,
+      "dpr": 1,
+      "display": 133,
+      "displayHeight": 133,
+      "estimate": 145,
+      "required": 133,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 41148,
+      "previousBytes": 50472,
+      "error": 0.09022556390977443,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-5.png"
+    },
+    {
+      "width": 1199,
+      "dpr": 1,
+      "display": 133,
+      "displayHeight": 133,
+      "estimate": 145,
+      "required": 133,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 52632,
+      "previousBytes": 65712,
+      "error": 0.09022556390977443,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-6.png"
+    },
+    {
+      "width": 1200,
+      "dpr": 1,
+      "display": 166,
+      "displayHeight": 166,
+      "estimate": 180,
+      "required": 166,
+      "selected": 200,
+      "sourceWidth": 200,
+      "bytes": 65348,
+      "previousBytes": 65348,
+      "error": 0.0843373493975903,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-1.png"
+    },
+    {
+      "width": 1200,
+      "dpr": 1,
+      "display": 166,
+      "displayHeight": 166,
+      "estimate": 180,
+      "required": 166,
+      "selected": 200,
+      "sourceWidth": 200,
+      "bytes": 51260,
+      "previousBytes": 51260,
+      "error": 0.0843373493975903,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-2.png"
+    },
+    {
+      "width": 1200,
+      "dpr": 1,
+      "display": 166,
+      "displayHeight": 166,
+      "estimate": 180,
+      "required": 166,
+      "selected": 200,
+      "sourceWidth": 200,
+      "bytes": 48132,
+      "previousBytes": 48132,
+      "error": 0.0843373493975903,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-3.png"
+    },
+    {
+      "width": 1200,
+      "dpr": 1,
+      "display": 166,
+      "displayHeight": 166,
+      "estimate": 180,
+      "required": 166,
+      "selected": 200,
+      "sourceWidth": 200,
+      "bytes": 47542,
+      "previousBytes": 47542,
+      "error": 0.0843373493975903,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-4.png"
+    },
+    {
+      "width": 1200,
+      "dpr": 1,
+      "display": 166,
+      "displayHeight": 166,
+      "estimate": 180,
+      "required": 166,
+      "selected": 200,
+      "sourceWidth": 200,
+      "bytes": 48996,
+      "previousBytes": 48996,
+      "error": 0.0843373493975903,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-5.png"
+    },
+    {
+      "width": 1200,
+      "dpr": 1,
+      "display": 138,
+      "displayHeight": 138,
+      "estimate": 150,
+      "required": 138,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 74674,
+      "previousBytes": 95226,
+      "error": 0.08695652173913038,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-1.png"
+    },
+    {
+      "width": 1200,
+      "dpr": 1,
+      "display": 138,
+      "displayHeight": 138,
+      "estimate": 150,
+      "required": 138,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 47572,
+      "previousBytes": 57394,
+      "error": 0.08695652173913038,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-2.png"
+    },
+    {
+      "width": 1200,
+      "dpr": 1,
+      "display": 138,
+      "displayHeight": 138,
+      "estimate": 150,
+      "required": 138,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 62124,
+      "previousBytes": 79726,
+      "error": 0.08695652173913038,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-4.png"
+    },
+    {
+      "width": 1200,
+      "dpr": 1,
+      "display": 138,
+      "displayHeight": 138,
+      "estimate": 150,
+      "required": 138,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 43994,
+      "previousBytes": 53226,
+      "error": 0.08695652173913038,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-3.png"
+    },
+    {
+      "width": 1200,
+      "dpr": 1,
+      "display": 138,
+      "displayHeight": 138,
+      "estimate": 150,
+      "required": 138,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 41148,
+      "previousBytes": 50472,
+      "error": 0.08695652173913038,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-5.png"
+    },
+    {
+      "width": 1200,
+      "dpr": 1,
+      "display": 138,
+      "displayHeight": 138,
+      "estimate": 150,
+      "required": 138,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 52632,
+      "previousBytes": 65712,
+      "error": 0.08695652173913038,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-6.png"
+    },
+    {
+      "width": 1399,
+      "dpr": 1,
+      "display": 166,
+      "displayHeight": 166,
+      "estimate": 180,
+      "required": 166,
+      "selected": 200,
+      "sourceWidth": 200,
+      "bytes": 65348,
+      "previousBytes": 65348,
+      "error": 0.0843373493975903,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-1.png"
+    },
+    {
+      "width": 1399,
+      "dpr": 1,
+      "display": 166,
+      "displayHeight": 166,
+      "estimate": 180,
+      "required": 166,
+      "selected": 200,
+      "sourceWidth": 200,
+      "bytes": 51260,
+      "previousBytes": 51260,
+      "error": 0.0843373493975903,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-2.png"
+    },
+    {
+      "width": 1399,
+      "dpr": 1,
+      "display": 166,
+      "displayHeight": 166,
+      "estimate": 180,
+      "required": 166,
+      "selected": 200,
+      "sourceWidth": 200,
+      "bytes": 48132,
+      "previousBytes": 48132,
+      "error": 0.0843373493975903,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-3.png"
+    },
+    {
+      "width": 1399,
+      "dpr": 1,
+      "display": 166,
+      "displayHeight": 166,
+      "estimate": 180,
+      "required": 166,
+      "selected": 200,
+      "sourceWidth": 200,
+      "bytes": 47542,
+      "previousBytes": 47542,
+      "error": 0.0843373493975903,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-4.png"
+    },
+    {
+      "width": 1399,
+      "dpr": 1,
+      "display": 166,
+      "displayHeight": 166,
+      "estimate": 180,
+      "required": 166,
+      "selected": 200,
+      "sourceWidth": 200,
+      "bytes": 48996,
+      "previousBytes": 48996,
+      "error": 0.0843373493975903,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-5.png"
+    },
+    {
+      "width": 1399,
+      "dpr": 1,
+      "display": 138,
+      "displayHeight": 138,
+      "estimate": 150,
+      "required": 138,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 74674,
+      "previousBytes": 95226,
+      "error": 0.08695652173913038,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-1.png"
+    },
+    {
+      "width": 1399,
+      "dpr": 1,
+      "display": 138,
+      "displayHeight": 138,
+      "estimate": 150,
+      "required": 138,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 47572,
+      "previousBytes": 57394,
+      "error": 0.08695652173913038,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-2.png"
+    },
+    {
+      "width": 1399,
+      "dpr": 1,
+      "display": 138,
+      "displayHeight": 138,
+      "estimate": 150,
+      "required": 138,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 62124,
+      "previousBytes": 79726,
+      "error": 0.08695652173913038,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-4.png"
+    },
+    {
+      "width": 1399,
+      "dpr": 1,
+      "display": 138,
+      "displayHeight": 138,
+      "estimate": 150,
+      "required": 138,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 43994,
+      "previousBytes": 53226,
+      "error": 0.08695652173913038,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-3.png"
+    },
+    {
+      "width": 1399,
+      "dpr": 1,
+      "display": 138,
+      "displayHeight": 138,
+      "estimate": 150,
+      "required": 138,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 41148,
+      "previousBytes": 50472,
+      "error": 0.08695652173913038,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-5.png"
+    },
+    {
+      "width": 1399,
+      "dpr": 1,
+      "display": 138,
+      "displayHeight": 138,
+      "estimate": 150,
+      "required": 138,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 52632,
+      "previousBytes": 65712,
+      "error": 0.08695652173913038,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-6.png"
+    },
+    {
+      "width": 1400,
+      "dpr": 1,
+      "display": 166,
+      "displayHeight": 166,
+      "estimate": 180,
+      "required": 166,
+      "selected": 200,
+      "sourceWidth": 200,
+      "bytes": 65348,
+      "previousBytes": 65348,
+      "error": 0.0843373493975903,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-1.png"
+    },
+    {
+      "width": 1400,
+      "dpr": 1,
+      "display": 166,
+      "displayHeight": 166,
+      "estimate": 180,
+      "required": 166,
+      "selected": 200,
+      "sourceWidth": 200,
+      "bytes": 51260,
+      "previousBytes": 51260,
+      "error": 0.0843373493975903,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-2.png"
+    },
+    {
+      "width": 1400,
+      "dpr": 1,
+      "display": 166,
+      "displayHeight": 166,
+      "estimate": 180,
+      "required": 166,
+      "selected": 200,
+      "sourceWidth": 200,
+      "bytes": 48132,
+      "previousBytes": 48132,
+      "error": 0.0843373493975903,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-3.png"
+    },
+    {
+      "width": 1400,
+      "dpr": 1,
+      "display": 166,
+      "displayHeight": 166,
+      "estimate": 180,
+      "required": 166,
+      "selected": 200,
+      "sourceWidth": 200,
+      "bytes": 47542,
+      "previousBytes": 47542,
+      "error": 0.0843373493975903,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-4.png"
+    },
+    {
+      "width": 1400,
+      "dpr": 1,
+      "display": 166,
+      "displayHeight": 166,
+      "estimate": 180,
+      "required": 166,
+      "selected": 200,
+      "sourceWidth": 200,
+      "bytes": 48996,
+      "previousBytes": 48996,
+      "error": 0.0843373493975903,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-5.png"
+    },
+    {
+      "width": 1400,
+      "dpr": 1,
+      "display": 158,
+      "displayHeight": 158,
+      "estimate": 170,
+      "required": 158,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 74674,
+      "previousBytes": 95226,
+      "error": 0.07594936708860756,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-1.png"
+    },
+    {
+      "width": 1400,
+      "dpr": 1,
+      "display": 158,
+      "displayHeight": 158,
+      "estimate": 170,
+      "required": 158,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 47572,
+      "previousBytes": 57394,
+      "error": 0.07594936708860756,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-2.png"
+    },
+    {
+      "width": 1400,
+      "dpr": 1,
+      "display": 158,
+      "displayHeight": 158,
+      "estimate": 170,
+      "required": 158,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 62124,
+      "previousBytes": 79726,
+      "error": 0.07594936708860756,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-4.png"
+    },
+    {
+      "width": 1400,
+      "dpr": 1,
+      "display": 158,
+      "displayHeight": 158,
+      "estimate": 170,
+      "required": 158,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 43994,
+      "previousBytes": 53226,
+      "error": 0.07594936708860756,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-3.png"
+    },
+    {
+      "width": 1400,
+      "dpr": 1,
+      "display": 158,
+      "displayHeight": 158,
+      "estimate": 170,
+      "required": 158,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 41148,
+      "previousBytes": 50472,
+      "error": 0.07594936708860756,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-5.png"
+    },
+    {
+      "width": 1400,
+      "dpr": 1,
+      "display": 158,
+      "displayHeight": 158,
+      "estimate": 170,
+      "required": 158,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 52632,
+      "previousBytes": 65712,
+      "error": 0.07594936708860756,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-6.png"
+    },
+    {
+      "width": 1440,
+      "dpr": 1,
+      "display": 166,
+      "displayHeight": 166,
+      "estimate": 180,
+      "required": 166,
+      "selected": 200,
+      "sourceWidth": 200,
+      "bytes": 65348,
+      "previousBytes": 65348,
+      "error": 0.0843373493975903,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-1.png"
+    },
+    {
+      "width": 1440,
+      "dpr": 1,
+      "display": 166,
+      "displayHeight": 166,
+      "estimate": 180,
+      "required": 166,
+      "selected": 200,
+      "sourceWidth": 200,
+      "bytes": 51260,
+      "previousBytes": 51260,
+      "error": 0.0843373493975903,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-2.png"
+    },
+    {
+      "width": 1440,
+      "dpr": 1,
+      "display": 166,
+      "displayHeight": 166,
+      "estimate": 180,
+      "required": 166,
+      "selected": 200,
+      "sourceWidth": 200,
+      "bytes": 48132,
+      "previousBytes": 48132,
+      "error": 0.0843373493975903,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-3.png"
+    },
+    {
+      "width": 1440,
+      "dpr": 1,
+      "display": 166,
+      "displayHeight": 166,
+      "estimate": 180,
+      "required": 166,
+      "selected": 200,
+      "sourceWidth": 200,
+      "bytes": 47542,
+      "previousBytes": 47542,
+      "error": 0.0843373493975903,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-4.png"
+    },
+    {
+      "width": 1440,
+      "dpr": 1,
+      "display": 166,
+      "displayHeight": 166,
+      "estimate": 180,
+      "required": 166,
+      "selected": 200,
+      "sourceWidth": 200,
+      "bytes": 48996,
+      "previousBytes": 48996,
+      "error": 0.0843373493975903,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-5.png"
+    },
+    {
+      "width": 1440,
+      "dpr": 1,
+      "display": 158,
+      "displayHeight": 158,
+      "estimate": 170,
+      "required": 158,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 74674,
+      "previousBytes": 95226,
+      "error": 0.07594936708860756,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-1.png"
+    },
+    {
+      "width": 1440,
+      "dpr": 1,
+      "display": 158,
+      "displayHeight": 158,
+      "estimate": 170,
+      "required": 158,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 47572,
+      "previousBytes": 57394,
+      "error": 0.07594936708860756,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-2.png"
+    },
+    {
+      "width": 1440,
+      "dpr": 1,
+      "display": 158,
+      "displayHeight": 158,
+      "estimate": 170,
+      "required": 158,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 62124,
+      "previousBytes": 79726,
+      "error": 0.07594936708860756,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-4.png"
+    },
+    {
+      "width": 1440,
+      "dpr": 1,
+      "display": 158,
+      "displayHeight": 158,
+      "estimate": 170,
+      "required": 158,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 43994,
+      "previousBytes": 53226,
+      "error": 0.07594936708860756,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-3.png"
+    },
+    {
+      "width": 1440,
+      "dpr": 1,
+      "display": 158,
+      "displayHeight": 158,
+      "estimate": 170,
+      "required": 158,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 41148,
+      "previousBytes": 50472,
+      "error": 0.07594936708860756,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-5.png"
+    },
+    {
+      "width": 1440,
+      "dpr": 1,
+      "display": 158,
+      "displayHeight": 158,
+      "estimate": 170,
+      "required": 158,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 52632,
+      "previousBytes": 65712,
+      "error": 0.07594936708860756,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-6.png"
+    },
+    {
+      "width": 1920,
+      "dpr": 1,
+      "display": 166,
+      "displayHeight": 166,
+      "estimate": 180,
+      "required": 166,
+      "selected": 200,
+      "sourceWidth": 200,
+      "bytes": 65348,
+      "previousBytes": 65348,
+      "error": 0.0843373493975903,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-1.png"
+    },
+    {
+      "width": 1920,
+      "dpr": 1,
+      "display": 166,
+      "displayHeight": 166,
+      "estimate": 180,
+      "required": 166,
+      "selected": 200,
+      "sourceWidth": 200,
+      "bytes": 51260,
+      "previousBytes": 51260,
+      "error": 0.0843373493975903,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-2.png"
+    },
+    {
+      "width": 1920,
+      "dpr": 1,
+      "display": 166,
+      "displayHeight": 166,
+      "estimate": 180,
+      "required": 166,
+      "selected": 200,
+      "sourceWidth": 200,
+      "bytes": 48132,
+      "previousBytes": 48132,
+      "error": 0.0843373493975903,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-3.png"
+    },
+    {
+      "width": 1920,
+      "dpr": 1,
+      "display": 166,
+      "displayHeight": 166,
+      "estimate": 180,
+      "required": 166,
+      "selected": 200,
+      "sourceWidth": 200,
+      "bytes": 47542,
+      "previousBytes": 47542,
+      "error": 0.0843373493975903,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-4.png"
+    },
+    {
+      "width": 1920,
+      "dpr": 1,
+      "display": 166,
+      "displayHeight": 166,
+      "estimate": 180,
+      "required": 166,
+      "selected": 200,
+      "sourceWidth": 200,
+      "bytes": 48996,
+      "previousBytes": 48996,
+      "error": 0.0843373493975903,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-5.png"
+    },
+    {
+      "width": 1920,
+      "dpr": 1,
+      "display": 158,
+      "displayHeight": 158,
+      "estimate": 170,
+      "required": 158,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 74674,
+      "previousBytes": 95226,
+      "error": 0.07594936708860756,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-1.png"
+    },
+    {
+      "width": 1920,
+      "dpr": 1,
+      "display": 158,
+      "displayHeight": 158,
+      "estimate": 170,
+      "required": 158,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 47572,
+      "previousBytes": 57394,
+      "error": 0.07594936708860756,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-2.png"
+    },
+    {
+      "width": 1920,
+      "dpr": 1,
+      "display": 158,
+      "displayHeight": 158,
+      "estimate": 170,
+      "required": 158,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 62124,
+      "previousBytes": 79726,
+      "error": 0.07594936708860756,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-4.png"
+    },
+    {
+      "width": 1920,
+      "dpr": 1,
+      "display": 158,
+      "displayHeight": 158,
+      "estimate": 170,
+      "required": 158,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 43994,
+      "previousBytes": 53226,
+      "error": 0.07594936708860756,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-3.png"
+    },
+    {
+      "width": 1920,
+      "dpr": 1,
+      "display": 158,
+      "displayHeight": 158,
+      "estimate": 170,
+      "required": 158,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 41148,
+      "previousBytes": 50472,
+      "error": 0.07594936708860756,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-5.png"
+    },
+    {
+      "width": 1920,
+      "dpr": 1,
+      "display": 158,
+      "displayHeight": 158,
+      "estimate": 170,
+      "required": 158,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 52632,
+      "previousBytes": 65712,
+      "error": 0.07594936708860756,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-6.png"
+    }
+  ],
+  "webkit": [
+    {
+      "width": 412,
+      "dpr": 1.75,
+      "display": 66.3125,
+      "displayHeight": 66.3125,
+      "estimate": 80,
+      "required": 116.046875,
+      "selected": 160,
+      "sourceWidth": 200,
+      "bytes": 44822,
+      "previousBytes": 65348,
+      "error": 0.20640904806786042,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-1.png"
+    },
+    {
+      "width": 412,
+      "dpr": 1.75,
+      "display": 66.3125,
+      "displayHeight": 66.3125,
+      "estimate": 80,
+      "required": 116.046875,
+      "selected": 160,
+      "sourceWidth": 200,
+      "bytes": 35362,
+      "previousBytes": 51260,
+      "error": 0.20640904806786042,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-2.png"
+    },
+    {
+      "width": 412,
+      "dpr": 1.75,
+      "display": 66.3125,
+      "displayHeight": 66.3125,
+      "estimate": 80,
+      "required": 116.046875,
+      "selected": 160,
+      "sourceWidth": 200,
+      "bytes": 33902,
+      "previousBytes": 48132,
+      "error": 0.20640904806786042,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-3.png"
+    },
+    {
+      "width": 412,
+      "dpr": 1.75,
+      "display": 66.3125,
+      "displayHeight": 66.3125,
+      "estimate": 80,
+      "required": 116.046875,
+      "selected": 160,
+      "sourceWidth": 200,
+      "bytes": 32890,
+      "previousBytes": 47542,
+      "error": 0.20640904806786042,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-4.png"
+    },
+    {
+      "width": 412,
+      "dpr": 1.75,
+      "display": 66.3125,
+      "displayHeight": 66.3125,
+      "estimate": 80,
+      "required": 116.046875,
+      "selected": 160,
+      "sourceWidth": 200,
+      "bytes": 34098,
+      "previousBytes": 48996,
+      "error": 0.20640904806786042,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-5.png"
+    },
+    {
+      "width": 412,
+      "dpr": 1.75,
+      "display": 98.59375,
+      "displayHeight": 98.59375,
+      "estimate": 110,
+      "required": 172.5390625,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 74674,
+      "previousBytes": 95226,
+      "error": 0.11568938193343903,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-1.png"
+    },
+    {
+      "width": 412,
+      "dpr": 1.75,
+      "display": 98.59375,
+      "displayHeight": 98.59375,
+      "estimate": 110,
+      "required": 172.5390625,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 47572,
+      "previousBytes": 57394,
+      "error": 0.11568938193343903,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-2.png"
+    },
+    {
+      "width": 412,
+      "dpr": 1.75,
+      "display": 98.59375,
+      "displayHeight": 98.59375,
+      "estimate": 110,
+      "required": 172.5390625,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 62124,
+      "previousBytes": 79726,
+      "error": 0.11568938193343903,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-4.png"
+    },
+    {
+      "width": 412,
+      "dpr": 1.75,
+      "display": 98.59375,
+      "displayHeight": 98.59375,
+      "estimate": 110,
+      "required": 172.5390625,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 43994,
+      "previousBytes": 53226,
+      "error": 0.11568938193343903,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-3.png"
+    },
+    {
+      "width": 412,
+      "dpr": 1.75,
+      "display": 98.59375,
+      "displayHeight": 98.59375,
+      "estimate": 110,
+      "required": 172.5390625,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 41148,
+      "previousBytes": 50472,
+      "error": 0.11568938193343903,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-5.png"
+    },
+    {
+      "width": 412,
+      "dpr": 1.75,
+      "display": 98.59375,
+      "displayHeight": 98.59375,
+      "estimate": 110,
+      "required": 172.5390625,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 52632,
+      "previousBytes": 65712,
+      "error": 0.11568938193343903,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-6.png"
+    },
+    {
+      "width": 1440,
+      "dpr": 1,
+      "display": 166,
+      "displayHeight": 166,
+      "estimate": 180,
+      "required": 166,
+      "selected": 200,
+      "sourceWidth": 200,
+      "bytes": 65348,
+      "previousBytes": 65348,
+      "error": 0.0843373493975903,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-1.png"
+    },
+    {
+      "width": 1440,
+      "dpr": 1,
+      "display": 166,
+      "displayHeight": 166,
+      "estimate": 180,
+      "required": 166,
+      "selected": 200,
+      "sourceWidth": 200,
+      "bytes": 51260,
+      "previousBytes": 51260,
+      "error": 0.0843373493975903,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-2.png"
+    },
+    {
+      "width": 1440,
+      "dpr": 1,
+      "display": 166,
+      "displayHeight": 166,
+      "estimate": 180,
+      "required": 166,
+      "selected": 200,
+      "sourceWidth": 200,
+      "bytes": 48132,
+      "previousBytes": 48132,
+      "error": 0.0843373493975903,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-3.png"
+    },
+    {
+      "width": 1440,
+      "dpr": 1,
+      "display": 166,
+      "displayHeight": 166,
+      "estimate": 180,
+      "required": 166,
+      "selected": 200,
+      "sourceWidth": 200,
+      "bytes": 47542,
+      "previousBytes": 47542,
+      "error": 0.0843373493975903,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-4.png"
+    },
+    {
+      "width": 1440,
+      "dpr": 1,
+      "display": 166,
+      "displayHeight": 166,
+      "estimate": 180,
+      "required": 166,
+      "selected": 200,
+      "sourceWidth": 200,
+      "bytes": 48996,
+      "previousBytes": 48996,
+      "error": 0.0843373493975903,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/history/history-5.png"
+    },
+    {
+      "width": 1440,
+      "dpr": 1,
+      "display": 158,
+      "displayHeight": 158,
+      "estimate": 170,
+      "required": 158,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 74674,
+      "previousBytes": 95226,
+      "error": 0.07594936708860756,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-1.png"
+    },
+    {
+      "width": 1440,
+      "dpr": 1,
+      "display": 158,
+      "displayHeight": 158,
+      "estimate": 170,
+      "required": 158,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 47572,
+      "previousBytes": 57394,
+      "error": 0.07594936708860756,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-2.png"
+    },
+    {
+      "width": 1440,
+      "dpr": 1,
+      "display": 158,
+      "displayHeight": 158,
+      "estimate": 170,
+      "required": 158,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 62124,
+      "previousBytes": 79726,
+      "error": 0.07594936708860756,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-4.png"
+    },
+    {
+      "width": 1440,
+      "dpr": 1,
+      "display": 158,
+      "displayHeight": 158,
+      "estimate": 170,
+      "required": 158,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 43994,
+      "previousBytes": 53226,
+      "error": 0.07594936708860756,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-3.png"
+    },
+    {
+      "width": 1440,
+      "dpr": 1,
+      "display": 158,
+      "displayHeight": 158,
+      "estimate": 170,
+      "required": 158,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 41148,
+      "previousBytes": 50472,
+      "error": 0.07594936708860756,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-5.png"
+    },
+    {
+      "width": 1440,
+      "dpr": 1,
+      "display": 158,
+      "displayHeight": 158,
+      "estimate": 170,
+      "required": 158,
+      "selected": 220,
+      "sourceWidth": 256,
+      "bytes": 52632,
+      "previousBytes": 65712,
+      "error": 0.07594936708860756,
+      "shift": 0,
+      "requests": 1,
+      "loaded": "loaded",
+      "asset": "public/images/avatars/person-6.png"
+    }
+  ]
+}

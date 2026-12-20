@@ -1,0 +1,5385 @@
+{
+  "platform": "macOS arm64",
+  "node": "v22.22.2",
+  "vite": "8.4.4",
+  "react": "19.3.1",
+  "vue": "3.5.48",
+  "sharp": "0.35.6",
+  "modes": [
+    "before",
+    "final"
+  ],
+  "sites": [
+    {
+      "name": "HooBank",
+      "repo": "adrianhajdin/project_hoobank",
+      "ref": "54887f678438f5196d692de2a42727c2332e8e38",
+      "builds": [
+        {
+          "mode": "before",
+          "status": "passed",
+          "environment": {
+            "browser": "159.0.8154.6",
+            "platform": "darwin",
+            "arch": "arm64",
+            "base": "/",
+            "viewports": [
+              {
+                "width": 412,
+                "height": 823,
+                "dpr": 1.75
+              },
+              {
+                "width": 1440,
+                "height": 900,
+                "dpr": 1
+              }
+            ],
+            "endpoints": [
+              "/"
+            ],
+            "spa": false,
+            "network": "local-gzip-v1",
+            "mobile": {
+              "untilWidth": 600,
+              "downBytesSec": 500000,
+              "upBytesSec": 125000,
+              "latencyMs": 80,
+              "cpu": 4
+            }
+          },
+          "hints": {
+            "entryBoosted": false,
+            "criticalFont": null,
+            "priorityImages": 1,
+            "deferredImages": 0,
+            "images": [
+              {
+                "asset": "src/assets/robot.png",
+                "importer": "src/components/Hero.jsx",
+                "priority": "preload"
+              }
+            ]
+          },
+          "media": {
+            "files": 29,
+            "sha256": "2546e73493593f6b7140ec654316dda9a0a73ca345a86271ba67f694a1f516d4"
+          },
+          "normalizedHash": "2f23e1afbe6a0c5f578f6301e416f2b347151de2462f66127ac765280948e8a0",
+          "total": 3315224,
+          "img": 2973886,
+          "batches": [
+            [
+              {
+                "ms": 4956,
+                "encoded": 24,
+                "cached": 0,
+                "reused": 0,
+                "cachedRejections": 0,
+                "elapsedMs": 4703,
+                "buildId": "6c87983633336c6d9d5608bdaaa37622bc87f162e73443e350f9e7b569c9cb7e"
+              },
+              {
+                "ms": 537,
+                "encoded": 0,
+                "cached": 24,
+                "reused": 0,
+                "cachedRejections": 0,
+                "elapsedMs": 280,
+                "buildId": "6c87983633336c6d9d5608bdaaa37622bc87f162e73443e350f9e7b569c9cb7e"
+              },
+              {
+                "ms": 512,
+                "encoded": 0,
+                "cached": 24,
+                "reused": 0,
+                "cachedRejections": 0,
+                "elapsedMs": 215,
+                "buildId": "6c87983633336c6d9d5608bdaaa37622bc87f162e73443e350f9e7b569c9cb7e"
+              },
+              {
+                "ms": 538,
+                "encoded": 0,
+                "cached": 24,
+                "reused": 0,
+                "cachedRejections": 0,
+                "elapsedMs": 234,
+                "buildId": "6c87983633336c6d9d5608bdaaa37622bc87f162e73443e350f9e7b569c9cb7e"
+              }
+            ],
+            [
+              {
+                "ms": 6491,
+                "encoded": 24,
+                "cached": 0,
+                "reused": 0,
+                "cachedRejections": 0,
+                "elapsedMs": 6087,
+                "buildId": "6c87983633336c6d9d5608bdaaa37622bc87f162e73443e350f9e7b569c9cb7e"
+              },
+              {
+                "ms": 877,
+                "encoded": 0,
+                "cached": 24,
+                "reused": 0,
+                "cachedRejections": 0,
+                "elapsedMs": 451,
+                "buildId": "6c87983633336c6d9d5608bdaaa37622bc87f162e73443e350f9e7b569c9cb7e"
+              },
+              {
+                "ms": 625,
+                "encoded": 0,
+                "cached": 24,
+                "reused": 0,
+                "cachedRejections": 0,
+                "elapsedMs": 246,
+                "buildId": "6c87983633336c6d9d5608bdaaa37622bc87f162e73443e350f9e7b569c9cb7e"
+              },
+              {
+                "ms": 608,
+                "encoded": 0,
+                "cached": 24,
+                "reused": 0,
+                "cachedRejections": 0,
+                "elapsedMs": 321,
+                "buildId": "6c87983633336c6d9d5608bdaaa37622bc87f162e73443e350f9e7b569c9cb7e"
+              }
+            ]
+          ],
+          "samples": [
+            {
+              "route": "/",
+              "viewport": {
+                "width": 412,
+                "height": 823,
+                "dpr": 1.75
+              },
+              "initial": {
+                "bytes": 978516,
+                "imageBytes": 870849,
+                "afterBytes": 978516,
+                "lcp": 1596,
+                "cls": 0.20454767092846435,
+                "fcp": 656
+              },
+              "metrics": {
+                "bytes": 978516,
+                "imageBytes": 870849,
+                "fcp": 664,
+                "lcp": 1576,
+                "cls": 0.20454767092846435,
+                "afterBytes": 978516,
+                "afterImageBytes": 870849,
+                "broken": 0,
+                "regularMs": 593,
+                "entryMs": 96,
+                "heroMs": 96
+              },
+              "runs": [
+                {
+                  "bytes": 978516,
+                  "imageBytes": 870849,
+                  "fcp": 664,
+                  "lcp": 1576,
+                  "cls": 0.20454767092846435,
+                  "element": "IMG",
+                  "afterBytes": 978516,
+                  "afterImageBytes": 870849,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [],
+                  "issues": [],
+                  "regularMs": 593,
+                  "entryMs": 94,
+                  "heroMs": 93,
+                  "webp": [
+                    {
+                      "top": 669,
+                      "bytes": 268796,
+                      "ms": 93,
+                      "before": true
+                    },
+                    {
+                      "top": 3131,
+                      "bytes": 282182,
+                      "ms": 580,
+                      "before": true
+                    },
+                    {
+                      "top": 3999,
+                      "bytes": 239176,
+                      "ms": 581,
+                      "before": true
+                    }
+                  ]
+                },
+                {
+                  "bytes": 978516,
+                  "imageBytes": 870849,
+                  "fcp": 656,
+                  "lcp": 1596,
+                  "cls": 0.20454767092846435,
+                  "element": "IMG",
+                  "afterBytes": 978516,
+                  "afterImageBytes": 870849,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [],
+                  "issues": [],
+                  "regularMs": 589,
+                  "entryMs": 96,
+                  "heroMs": 96,
+                  "webp": [
+                    {
+                      "top": 669,
+                      "bytes": 268796,
+                      "ms": 96,
+                      "before": true
+                    },
+                    {
+                      "top": 3131,
+                      "bytes": 282182,
+                      "ms": 576,
+                      "before": true
+                    },
+                    {
+                      "top": 3999,
+                      "bytes": 239176,
+                      "ms": 577,
+                      "before": true
+                    }
+                  ]
+                },
+                {
+                  "bytes": 978516,
+                  "imageBytes": 870849,
+                  "fcp": 648,
+                  "lcp": 1608,
+                  "cls": 0.20454767092846435,
+                  "element": "IMG",
+                  "afterBytes": 978516,
+                  "afterImageBytes": 870849,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [],
+                  "issues": [],
+                  "regularMs": 581,
+                  "entryMs": 94,
+                  "heroMs": 93,
+                  "webp": [
+                    {
+                      "top": 669,
+                      "bytes": 268796,
+                      "ms": 93,
+                      "before": true
+                    },
+                    {
+                      "top": 3131,
+                      "bytes": 282182,
+                      "ms": 571,
+                      "before": true
+                    },
+                    {
+                      "top": 3999,
+                      "bytes": 239176,
+                      "ms": 572,
+                      "before": true
+                    }
+                  ]
+                },
+                {
+                  "bytes": 978516,
+                  "imageBytes": 870849,
+                  "fcp": 688,
+                  "lcp": 1572,
+                  "cls": 0.20454767092846435,
+                  "element": "IMG",
+                  "afterBytes": 978516,
+                  "afterImageBytes": 870849,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [],
+                  "issues": [],
+                  "regularMs": 605,
+                  "entryMs": 98,
+                  "heroMs": 97,
+                  "webp": [
+                    {
+                      "top": 669,
+                      "bytes": 268796,
+                      "ms": 97,
+                      "before": true
+                    },
+                    {
+                      "top": 3131,
+                      "bytes": 282182,
+                      "ms": 588,
+                      "before": true
+                    },
+                    {
+                      "top": 3999,
+                      "bytes": 239176,
+                      "ms": 588,
+                      "before": true
+                    }
+                  ]
+                },
+                {
+                  "bytes": 978516,
+                  "imageBytes": 870849,
+                  "fcp": 644,
+                  "lcp": 1604,
+                  "cls": 0.20454767092846435,
+                  "element": "IMG",
+                  "afterBytes": 978516,
+                  "afterImageBytes": 870849,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [],
+                  "issues": [],
+                  "regularMs": 584,
+                  "entryMs": 96,
+                  "heroMs": 96,
+                  "webp": [
+                    {
+                      "top": 669,
+                      "bytes": 268796,
+                      "ms": 96,
+                      "before": true
+                    },
+                    {
+                      "top": 3131,
+                      "bytes": 282182,
+                      "ms": 574,
+                      "before": true
+                    },
+                    {
+                      "top": 3999,
+                      "bytes": 239176,
+                      "ms": 574,
+                      "before": true
+                    }
+                  ]
+                },
+                {
+                  "bytes": 978516,
+                  "imageBytes": 870849,
+                  "fcp": 684,
+                  "lcp": 1556,
+                  "cls": 0.20454767092846435,
+                  "element": "IMG",
+                  "afterBytes": 978516,
+                  "afterImageBytes": 870849,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [],
+                  "issues": [],
+                  "regularMs": 609,
+                  "entryMs": 96,
+                  "heroMs": 96,
+                  "webp": [
+                    {
+                      "top": 669,
+                      "bytes": 268796,
+                      "ms": 96,
+                      "before": true
+                    },
+                    {
+                      "top": 3131,
+                      "bytes": 282182,
+                      "ms": 590,
+                      "before": true
+                    },
+                    {
+                      "top": 3999,
+                      "bytes": 239176,
+                      "ms": 591,
+                      "before": true
+                    }
+                  ]
+                },
+                {
+                  "bytes": 978516,
+                  "imageBytes": 870849,
+                  "fcp": 716,
+                  "lcp": 1544,
+                  "cls": 0.20454767092846435,
+                  "element": "IMG",
+                  "afterBytes": 978516,
+                  "afterImageBytes": 870849,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [],
+                  "issues": [],
+                  "regularMs": 631,
+                  "entryMs": 102,
+                  "heroMs": 102,
+                  "webp": [
+                    {
+                      "top": 669,
+                      "bytes": 268796,
+                      "ms": 102,
+                      "before": true
+                    },
+                    {
+                      "top": 3131,
+                      "bytes": 282182,
+                      "ms": 609,
+                      "before": true
+                    },
+                    {
+                      "top": 3999,
+                      "bytes": 239176,
+                      "ms": 609,
+                      "before": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "route": "/",
+              "viewport": {
+                "width": 1440,
+                "height": 900,
+                "dpr": 1
+              },
+              "initial": {
+                "bytes": 978516,
+                "imageBytes": 870849,
+                "afterBytes": 978516,
+                "lcp": 108,
+                "cls": 0.002516115458086848,
+                "fcp": 108
+              },
+              "metrics": {
+                "bytes": 978516,
+                "imageBytes": 870849,
+                "fcp": 108,
+                "lcp": 108,
+                "cls": 0.002516115458086848,
+                "afterBytes": 978516,
+                "afterImageBytes": 870849,
+                "broken": 0,
+                "regularMs": 57,
+                "entryMs": 6,
+                "heroMs": 6
+              },
+              "runs": [
+                {
+                  "bytes": 978516,
+                  "imageBytes": 870849,
+                  "fcp": 112,
+                  "lcp": 112,
+                  "cls": 0.002516115458086848,
+                  "element": "IMG",
+                  "afterBytes": 978516,
+                  "afterImageBytes": 870849,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [],
+                  "issues": [],
+                  "regularMs": 59,
+                  "entryMs": 8,
+                  "heroMs": 7,
+                  "webp": [
+                    {
+                      "top": 144,
+                      "bytes": 268796,
+                      "ms": 7,
+                      "before": true
+                    },
+                    {
+                      "top": 1637,
+                      "bytes": 282182,
+                      "ms": 56,
+                      "before": true
+                    },
+                    {
+                      "top": 2354,
+                      "bytes": 239176,
+                      "ms": 56,
+                      "before": true
+                    }
+                  ]
+                },
+                {
+                  "bytes": 978516,
+                  "imageBytes": 870849,
+                  "fcp": 108,
+                  "lcp": 108,
+                  "cls": 0.002516115458086848,
+                  "element": "IMG",
+                  "afterBytes": 978516,
+                  "afterImageBytes": 870849,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [],
+                  "issues": [],
+                  "regularMs": 57,
+                  "entryMs": 5,
+                  "heroMs": 5,
+                  "webp": [
+                    {
+                      "top": 144,
+                      "bytes": 268796,
+                      "ms": 5,
+                      "before": true
+                    },
+                    {
+                      "top": 1637,
+                      "bytes": 282182,
+                      "ms": 47,
+                      "before": true
+                    },
+                    {
+                      "top": 2354,
+                      "bytes": 239176,
+                      "ms": 47,
+                      "before": true
+                    }
+                  ]
+                },
+                {
+                  "bytes": 978516,
+                  "imageBytes": 870849,
+                  "fcp": 100,
+                  "lcp": 100,
+                  "cls": 0.002516115458086848,
+                  "element": "IMG",
+                  "afterBytes": 978516,
+                  "afterImageBytes": 870849,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [],
+                  "issues": [],
+                  "regularMs": 52,
+                  "entryMs": 6,
+                  "heroMs": 6,
+                  "webp": [
+                    {
+                      "top": 144,
+                      "bytes": 268796,
+                      "ms": 6,
+                      "before": true
+                    },
+                    {
+                      "top": 1637,
+                      "bytes": 282182,
+                      "ms": 47,
+                      "before": true
+                    },
+                    {
+                      "top": 2354,
+                      "bytes": 239176,
+                      "ms": 48,
+                      "before": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "timing": {
+            "coldMs": 5584,
+            "hotMs": 743.5,
+            "paired": [
+              {
+                "ms": 5584,
+                "elapsedMs": 5162,
+                "encoded": 24,
+                "cached": 0,
+                "reused": 0,
+                "cachedRejections": 0,
+                "buildId": "6c87983633336c6d9d5608bdaaa37622bc87f162e73443e350f9e7b569c9cb7e"
+              },
+              {
+                "ms": 747,
+                "elapsedMs": 411,
+                "encoded": 0,
+                "cached": 24,
+                "reused": 0,
+                "cachedRejections": 0,
+                "buildId": "6c87983633336c6d9d5608bdaaa37622bc87f162e73443e350f9e7b569c9cb7e"
+              },
+              {
+                "ms": 724,
+                "elapsedMs": 401,
+                "encoded": 0,
+                "cached": 24,
+                "reused": 0,
+                "cachedRejections": 0,
+                "buildId": "6c87983633336c6d9d5608bdaaa37622bc87f162e73443e350f9e7b569c9cb7e"
+              },
+              {
+                "ms": 740,
+                "elapsedMs": 314,
+                "encoded": 0,
+                "cached": 24,
+                "reused": 0,
+                "cachedRejections": 0,
+                "buildId": "6c87983633336c6d9d5608bdaaa37622bc87f162e73443e350f9e7b569c9cb7e"
+              },
+              {
+                "ms": 764,
+                "elapsedMs": 438,
+                "encoded": 0,
+                "cached": 24,
+                "reused": 0,
+                "cachedRejections": 0,
+                "buildId": "6c87983633336c6d9d5608bdaaa37622bc87f162e73443e350f9e7b569c9cb7e"
+              }
+            ]
+          }
+        },
+        {
+          "mode": "final",
+          "status": "passed",
+          "environment": {
+            "browser": "159.0.8154.6",
+            "platform": "darwin",
+            "arch": "arm64",
+            "base": "/",
+            "viewports": [
+              {
+                "width": 412,
+                "height": 823,
+                "dpr": 1.75
+              },
+              {
+                "width": 1440,
+                "height": 900,
+                "dpr": 1
+              }
+            ],
+            "endpoints": [
+              "/"
+            ],
+            "spa": false,
+            "network": "local-gzip-v1",
+            "mobile": {
+              "untilWidth": 600,
+              "downBytesSec": 500000,
+              "upBytesSec": 125000,
+              "latencyMs": 80,
+              "cpu": 4
+            }
+          },
+          "hints": {
+            "entryBoosted": true,
+            "criticalFont": {
+              "href": "/assets/poppins-latin-400-normal-cpxAROuN.woff2",
+              "family": "Poppins",
+              "weight": 400,
+              "bytes": 7884
+            },
+            "priorityImages": 1,
+            "deferredImages": 2,
+            "images": [
+              {
+                "asset": "src/assets/bill.png",
+                "importer": "src/components/Billing.jsx",
+                "deferred": true
+              },
+              {
+                "asset": "src/assets/card.png",
+                "importer": "src/components/CardDeal.jsx",
+                "deferred": true
+              },
+              {
+                "asset": "src/assets/robot.png",
+                "importer": "src/components/Hero.jsx",
+                "priority": "high"
+              }
+            ]
+          },
+          "media": {
+            "files": 29,
+            "sha256": "2546e73493593f6b7140ec654316dda9a0a73ca345a86271ba67f694a1f516d4"
+          },
+          "normalizedHash": "cab37f868d0a5d7b6adca070eeae2280fd96160b8519bd8a117f482644de755c",
+          "total": 3314866,
+          "img": 2973886,
+          "batches": [
+            [
+              {
+                "ms": 5067,
+                "encoded": 24,
+                "cached": 0,
+                "reused": 0,
+                "cachedRejections": 0,
+                "elapsedMs": 4733,
+                "buildId": "0aad3b800707956b6cdb1d051d67c57107a675327a023fe96db940ea202ba2b3"
+              },
+              {
+                "ms": 581,
+                "encoded": 0,
+                "cached": 24,
+                "reused": 0,
+                "cachedRejections": 0,
+                "elapsedMs": 257,
+                "buildId": "0aad3b800707956b6cdb1d051d67c57107a675327a023fe96db940ea202ba2b3"
+              },
+              {
+                "ms": 597,
+                "encoded": 0,
+                "cached": 24,
+                "reused": 0,
+                "cachedRejections": 0,
+                "elapsedMs": 257,
+                "buildId": "0aad3b800707956b6cdb1d051d67c57107a675327a023fe96db940ea202ba2b3"
+              },
+              {
+                "ms": 634,
+                "encoded": 0,
+                "cached": 24,
+                "reused": 0,
+                "cachedRejections": 0,
+                "elapsedMs": 259,
+                "buildId": "0aad3b800707956b6cdb1d051d67c57107a675327a023fe96db940ea202ba2b3"
+              }
+            ],
+            [
+              {
+                "ms": 5917,
+                "encoded": 24,
+                "cached": 0,
+                "reused": 0,
+                "cachedRejections": 0,
+                "elapsedMs": 5393,
+                "buildId": "0aad3b800707956b6cdb1d051d67c57107a675327a023fe96db940ea202ba2b3"
+              },
+              {
+                "ms": 782,
+                "encoded": 0,
+                "cached": 24,
+                "reused": 0,
+                "cachedRejections": 0,
+                "elapsedMs": 314,
+                "buildId": "0aad3b800707956b6cdb1d051d67c57107a675327a023fe96db940ea202ba2b3"
+              },
+              {
+                "ms": 746,
+                "encoded": 0,
+                "cached": 24,
+                "reused": 0,
+                "cachedRejections": 0,
+                "elapsedMs": 425,
+                "buildId": "0aad3b800707956b6cdb1d051d67c57107a675327a023fe96db940ea202ba2b3"
+              },
+              {
+                "ms": 908,
+                "encoded": 0,
+                "cached": 24,
+                "reused": 0,
+                "cachedRejections": 0,
+                "elapsedMs": 503,
+                "buildId": "0aad3b800707956b6cdb1d051d67c57107a675327a023fe96db940ea202ba2b3"
+              }
+            ]
+          ],
+          "samples": [
+            {
+              "route": "/",
+              "viewport": {
+                "width": 412,
+                "height": 823,
+                "dpr": 1.75
+              },
+              "initial": {
+                "bytes": 456921,
+                "imageBytes": 349491,
+                "afterBytes": 978279,
+                "lcp": 1324,
+                "cls": 0,
+                "fcp": 556
+              },
+              "metrics": {
+                "bytes": 456921,
+                "imageBytes": 349491,
+                "fcp": 556,
+                "lcp": 1324,
+                "cls": 0,
+                "afterBytes": 978279,
+                "afterImageBytes": 870849,
+                "broken": 0,
+                "regularMs": 98,
+                "entryMs": 98,
+                "heroMs": 446
+              },
+              "runs": [
+                {
+                  "bytes": 456921,
+                  "imageBytes": 349491,
+                  "fcp": 536,
+                  "lcp": 1320,
+                  "cls": 0,
+                  "element": "IMG",
+                  "afterBytes": 978279,
+                  "afterImageBytes": 870849,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [],
+                  "issues": [],
+                  "regularMs": 96,
+                  "entryMs": 97,
+                  "heroMs": 443,
+                  "webp": [
+                    {
+                      "top": 669,
+                      "bytes": 268796,
+                      "ms": 443,
+                      "before": true
+                    },
+                    {
+                      "top": 3131,
+                      "bytes": 282182,
+                      "ms": 2167,
+                      "before": false
+                    },
+                    {
+                      "top": 3999,
+                      "bytes": 239176,
+                      "ms": 2283,
+                      "before": false
+                    }
+                  ]
+                },
+                {
+                  "bytes": 456921,
+                  "imageBytes": 349491,
+                  "fcp": 556,
+                  "lcp": 1324,
+                  "cls": 0,
+                  "element": "IMG",
+                  "afterBytes": 978279,
+                  "afterImageBytes": 870849,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [],
+                  "issues": [],
+                  "regularMs": 99,
+                  "entryMs": 99,
+                  "heroMs": 446,
+                  "webp": [
+                    {
+                      "top": 669,
+                      "bytes": 268796,
+                      "ms": 446,
+                      "before": true
+                    },
+                    {
+                      "top": 3131,
+                      "bytes": 282182,
+                      "ms": 2137,
+                      "before": false
+                    },
+                    {
+                      "top": 3999,
+                      "bytes": 239176,
+                      "ms": 2248,
+                      "before": false
+                    }
+                  ]
+                },
+                {
+                  "bytes": 456921,
+                  "imageBytes": 349491,
+                  "fcp": 556,
+                  "lcp": 1336,
+                  "cls": 0,
+                  "element": "IMG",
+                  "afterBytes": 978279,
+                  "afterImageBytes": 870849,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [],
+                  "issues": [],
+                  "regularMs": 99,
+                  "entryMs": 100,
+                  "heroMs": 454,
+                  "webp": [
+                    {
+                      "top": 669,
+                      "bytes": 268796,
+                      "ms": 454,
+                      "before": true
+                    },
+                    {
+                      "top": 3131,
+                      "bytes": 282182,
+                      "ms": 2153,
+                      "before": false
+                    },
+                    {
+                      "top": 3999,
+                      "bytes": 239176,
+                      "ms": 2270,
+                      "before": false
+                    }
+                  ]
+                },
+                {
+                  "bytes": 456921,
+                  "imageBytes": 349491,
+                  "fcp": 556,
+                  "lcp": 1336,
+                  "cls": 0,
+                  "element": "IMG",
+                  "afterBytes": 978279,
+                  "afterImageBytes": 870849,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [],
+                  "issues": [],
+                  "regularMs": 103,
+                  "entryMs": 104,
+                  "heroMs": 457,
+                  "webp": [
+                    {
+                      "top": 669,
+                      "bytes": 268796,
+                      "ms": 457,
+                      "before": true
+                    },
+                    {
+                      "top": 3131,
+                      "bytes": 282182,
+                      "ms": 2188,
+                      "before": false
+                    },
+                    {
+                      "top": 3999,
+                      "bytes": 239176,
+                      "ms": 2304,
+                      "before": false
+                    }
+                  ]
+                },
+                {
+                  "bytes": 456921,
+                  "imageBytes": 349491,
+                  "fcp": 524,
+                  "lcp": 1308,
+                  "cls": 0,
+                  "element": "IMG",
+                  "afterBytes": 978279,
+                  "afterImageBytes": 870849,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [],
+                  "issues": [],
+                  "regularMs": 96,
+                  "entryMs": 96,
+                  "heroMs": 437,
+                  "webp": [
+                    {
+                      "top": 669,
+                      "bytes": 268796,
+                      "ms": 437,
+                      "before": true
+                    },
+                    {
+                      "top": 3131,
+                      "bytes": 282182,
+                      "ms": 2150,
+                      "before": false
+                    },
+                    {
+                      "top": 3999,
+                      "bytes": 239176,
+                      "ms": 2266,
+                      "before": false
+                    }
+                  ]
+                },
+                {
+                  "bytes": 456921,
+                  "imageBytes": 349491,
+                  "fcp": 528,
+                  "lcp": 1316,
+                  "cls": 0,
+                  "element": "IMG",
+                  "afterBytes": 978279,
+                  "afterImageBytes": 870849,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [],
+                  "issues": [],
+                  "regularMs": 95,
+                  "entryMs": 96,
+                  "heroMs": 440,
+                  "webp": [
+                    {
+                      "top": 669,
+                      "bytes": 268796,
+                      "ms": 440,
+                      "before": true
+                    },
+                    {
+                      "top": 3131,
+                      "bytes": 282182,
+                      "ms": 2165,
+                      "before": false
+                    },
+                    {
+                      "top": 3999,
+                      "bytes": 239176,
+                      "ms": 2281,
+                      "before": false
+                    }
+                  ]
+                },
+                {
+                  "bytes": 456921,
+                  "imageBytes": 349491,
+                  "fcp": 560,
+                  "lcp": 1328,
+                  "cls": 0,
+                  "element": "IMG",
+                  "afterBytes": 978279,
+                  "afterImageBytes": 870849,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [],
+                  "issues": [],
+                  "regularMs": 98,
+                  "entryMs": 98,
+                  "heroMs": 454,
+                  "webp": [
+                    {
+                      "top": 669,
+                      "bytes": 268796,
+                      "ms": 454,
+                      "before": true
+                    },
+                    {
+                      "top": 3131,
+                      "bytes": 282182,
+                      "ms": 2185,
+                      "before": false
+                    },
+                    {
+                      "top": 3999,
+                      "bytes": 239176,
+                      "ms": 2302,
+                      "before": false
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "route": "/",
+              "viewport": {
+                "width": 1440,
+                "height": 900,
+                "dpr": 1
+              },
+              "initial": {
+                "bytes": 978279,
+                "imageBytes": 870849,
+                "afterBytes": 978279,
+                "lcp": 116,
+                "cls": 0.0016311382780349794,
+                "fcp": 92
+              },
+              "metrics": {
+                "bytes": 978279,
+                "imageBytes": 870849,
+                "fcp": 92,
+                "lcp": 116,
+                "cls": 0.0016311382780349794,
+                "afterBytes": 978279,
+                "afterImageBytes": 870849,
+                "broken": 0,
+                "regularMs": 8,
+                "entryMs": 8,
+                "heroMs": 38
+              },
+              "runs": [
+                {
+                  "bytes": 978279,
+                  "imageBytes": 870849,
+                  "fcp": 84,
+                  "lcp": 108,
+                  "cls": 0.0016311382780349794,
+                  "element": "IMG",
+                  "afterBytes": 978279,
+                  "afterImageBytes": 870849,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [],
+                  "issues": [],
+                  "regularMs": 4,
+                  "entryMs": 4,
+                  "heroMs": 34,
+                  "webp": [
+                    {
+                      "top": 144,
+                      "bytes": 268796,
+                      "ms": 34,
+                      "before": true
+                    },
+                    {
+                      "top": 1637,
+                      "bytes": 282182,
+                      "ms": 53,
+                      "before": true
+                    },
+                    {
+                      "top": 2354,
+                      "bytes": 239176,
+                      "ms": 53,
+                      "before": true
+                    }
+                  ]
+                },
+                {
+                  "bytes": 978279,
+                  "imageBytes": 870849,
+                  "fcp": 104,
+                  "lcp": 132,
+                  "cls": 0.0016311382780349794,
+                  "element": "IMG",
+                  "afterBytes": 978279,
+                  "afterImageBytes": 870849,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [],
+                  "issues": [],
+                  "regularMs": 8,
+                  "entryMs": 8,
+                  "heroMs": 43,
+                  "webp": [
+                    {
+                      "top": 144,
+                      "bytes": 268796,
+                      "ms": 43,
+                      "before": true
+                    },
+                    {
+                      "top": 1637,
+                      "bytes": 282182,
+                      "ms": 70,
+                      "before": true
+                    },
+                    {
+                      "top": 2354,
+                      "bytes": 239176,
+                      "ms": 70,
+                      "before": true
+                    }
+                  ]
+                },
+                {
+                  "bytes": 978279,
+                  "imageBytes": 870849,
+                  "fcp": 92,
+                  "lcp": 116,
+                  "cls": 0.0016311382780349794,
+                  "element": "IMG",
+                  "afterBytes": 978279,
+                  "afterImageBytes": 870849,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [],
+                  "issues": [],
+                  "regularMs": 8,
+                  "entryMs": 8,
+                  "heroMs": 38,
+                  "webp": [
+                    {
+                      "top": 144,
+                      "bytes": 268796,
+                      "ms": 38,
+                      "before": true
+                    },
+                    {
+                      "top": 1637,
+                      "bytes": 282182,
+                      "ms": 58,
+                      "before": true
+                    },
+                    {
+                      "top": 2354,
+                      "bytes": 239176,
+                      "ms": 58,
+                      "before": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "timing": {
+            "coldMs": 5988,
+            "hotMs": 769.5,
+            "paired": [
+              {
+                "ms": 5988,
+                "elapsedMs": 5594,
+                "encoded": 24,
+                "cached": 0,
+                "reused": 0,
+                "cachedRejections": 0,
+                "buildId": "0aad3b800707956b6cdb1d051d67c57107a675327a023fe96db940ea202ba2b3"
+              },
+              {
+                "ms": 825,
+                "elapsedMs": 452,
+                "encoded": 0,
+                "cached": 24,
+                "reused": 0,
+                "cachedRejections": 0,
+                "buildId": "0aad3b800707956b6cdb1d051d67c57107a675327a023fe96db940ea202ba2b3"
+              },
+              {
+                "ms": 773,
+                "elapsedMs": 442,
+                "encoded": 0,
+                "cached": 24,
+                "reused": 0,
+                "cachedRejections": 0,
+                "buildId": "0aad3b800707956b6cdb1d051d67c57107a675327a023fe96db940ea202ba2b3"
+              },
+              {
+                "ms": 766,
+                "elapsedMs": 427,
+                "encoded": 0,
+                "cached": 24,
+                "reused": 0,
+                "cachedRejections": 0,
+                "buildId": "0aad3b800707956b6cdb1d051d67c57107a675327a023fe96db940ea202ba2b3"
+              },
+              {
+                "ms": 739,
+                "elapsedMs": 407,
+                "encoded": 0,
+                "cached": 24,
+                "reused": 0,
+                "cachedRejections": 0,
+                "buildId": "0aad3b800707956b6cdb1d051d67c57107a675327a023fe96db940ea202ba2b3"
+              }
+            ]
+          }
+        },
+        {
+          "mode": "entry",
+          "status": "passed",
+          "environment": {
+            "browser": "159.0.8154.6",
+            "platform": "darwin",
+            "arch": "arm64",
+            "base": "/",
+            "viewports": [
+              {
+                "width": 412,
+                "height": 823,
+                "dpr": 1.75
+              },
+              {
+                "width": 1440,
+                "height": 900,
+                "dpr": 1
+              }
+            ],
+            "endpoints": [
+              "/"
+            ],
+            "spa": false,
+            "network": "local-gzip-v1",
+            "mobile": {
+              "untilWidth": 600,
+              "downBytesSec": 500000,
+              "upBytesSec": 125000,
+              "latencyMs": 80,
+              "cpu": 4
+            }
+          },
+          "hints": {
+            "entryBoosted": true,
+            "criticalFont": null,
+            "priorityImages": 1,
+            "deferredImages": 2,
+            "images": [
+              {
+                "asset": "src/assets/bill.png",
+                "importer": "src/components/Billing.jsx",
+                "deferred": true
+              },
+              {
+                "asset": "src/assets/card.png",
+                "importer": "src/components/CardDeal.jsx",
+                "deferred": true
+              },
+              {
+                "asset": "src/assets/robot.png",
+                "importer": "src/components/Hero.jsx",
+                "priority": "high"
+              }
+            ]
+          },
+          "media": {
+            "files": 29,
+            "sha256": "2546e73493593f6b7140ec654316dda9a0a73ca345a86271ba67f694a1f516d4"
+          },
+          "normalizedHash": "1bbd1c9c33f8fd3c388f0b116c124e7735085882e7cf24aac5486cd823f81336",
+          "total": 3314751,
+          "img": 2973886,
+          "batches": [
+            [
+              {
+                "ms": 5016,
+                "encoded": 24,
+                "cached": 0,
+                "reused": 0,
+                "cachedRejections": 0,
+                "elapsedMs": 4735,
+                "buildId": "7f2c0f5269f6347748218fd7bbf1d6a9697e94268959309ea5b5eca2a640e116"
+              },
+              {
+                "ms": 620,
+                "encoded": 0,
+                "cached": 24,
+                "reused": 0,
+                "cachedRejections": 0,
+                "elapsedMs": 276,
+                "buildId": "7f2c0f5269f6347748218fd7bbf1d6a9697e94268959309ea5b5eca2a640e116"
+              },
+              {
+                "ms": 589,
+                "encoded": 0,
+                "cached": 24,
+                "reused": 0,
+                "cachedRejections": 0,
+                "elapsedMs": 311,
+                "buildId": "7f2c0f5269f6347748218fd7bbf1d6a9697e94268959309ea5b5eca2a640e116"
+              },
+              {
+                "ms": 578,
+                "encoded": 0,
+                "cached": 24,
+                "reused": 0,
+                "cachedRejections": 0,
+                "elapsedMs": 243,
+                "buildId": "7f2c0f5269f6347748218fd7bbf1d6a9697e94268959309ea5b5eca2a640e116"
+              }
+            ]
+          ],
+          "samples": [
+            {
+              "route": "/",
+              "viewport": {
+                "width": 412,
+                "height": 823,
+                "dpr": 1.75
+              },
+              "initial": {
+                "bytes": 456862,
+                "imageBytes": 349491,
+                "afterBytes": 978220,
+                "lcp": 1296,
+                "cls": 0.0023791911251859403,
+                "fcp": 492
+              },
+              "metrics": {
+                "bytes": 456862,
+                "imageBytes": 349491,
+                "fcp": 508,
+                "lcp": 1308,
+                "cls": 0.0023791911251859403,
+                "afterBytes": 978220,
+                "afterImageBytes": 870849,
+                "broken": 0,
+                "regularMs": 436,
+                "entryMs": 97,
+                "heroMs": 420
+              },
+              "runs": [
+                {
+                  "bytes": 456862,
+                  "imageBytes": 349491,
+                  "fcp": 508,
+                  "lcp": 1308,
+                  "cls": 0.0023791911251859403,
+                  "element": "IMG",
+                  "afterBytes": 978220,
+                  "afterImageBytes": 870849,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [],
+                  "issues": [],
+                  "regularMs": 435,
+                  "entryMs": 97,
+                  "heroMs": 420,
+                  "webp": [
+                    {
+                      "top": 669,
+                      "bytes": 268796,
+                      "ms": 420,
+                      "before": true
+                    },
+                    {
+                      "top": 3131,
+                      "bytes": 282182,
+                      "ms": 2165,
+                      "before": false
+                    },
+                    {
+                      "top": 3999,
+                      "bytes": 239176,
+                      "ms": 2281,
+                      "before": false
+                    }
+                  ]
+                },
+                {
+                  "bytes": 456862,
+                  "imageBytes": 349491,
+                  "fcp": 492,
+                  "lcp": 1296,
+                  "cls": 0.0023791911251859403,
+                  "element": "IMG",
+                  "afterBytes": 978220,
+                  "afterImageBytes": 870849,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [],
+                  "issues": [],
+                  "regularMs": 427,
+                  "entryMs": 94,
+                  "heroMs": 411,
+                  "webp": [
+                    {
+                      "top": 669,
+                      "bytes": 268796,
+                      "ms": 411,
+                      "before": true
+                    },
+                    {
+                      "top": 3131,
+                      "bytes": 282182,
+                      "ms": 2111,
+                      "before": false
+                    },
+                    {
+                      "top": 3999,
+                      "bytes": 239176,
+                      "ms": 2229,
+                      "before": false
+                    }
+                  ]
+                },
+                {
+                  "bytes": 456862,
+                  "imageBytes": 349491,
+                  "fcp": 480,
+                  "lcp": 1292,
+                  "cls": 0.0023791911251859403,
+                  "element": "IMG",
+                  "afterBytes": 978220,
+                  "afterImageBytes": 870849,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [],
+                  "issues": [],
+                  "regularMs": 421,
+                  "entryMs": 95,
+                  "heroMs": 408,
+                  "webp": [
+                    {
+                      "top": 669,
+                      "bytes": 268796,
+                      "ms": 408,
+                      "before": true
+                    },
+                    {
+                      "top": 3131,
+                      "bytes": 282182,
+                      "ms": 2101,
+                      "before": false
+                    },
+                    {
+                      "top": 3999,
+                      "bytes": 239176,
+                      "ms": 2229,
+                      "before": false
+                    }
+                  ]
+                },
+                {
+                  "bytes": 456862,
+                  "imageBytes": 349491,
+                  "fcp": 548,
+                  "lcp": 1324,
+                  "cls": 0.0023791911251859403,
+                  "element": "IMG",
+                  "afterBytes": 978220,
+                  "afterImageBytes": 870849,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [],
+                  "issues": [],
+                  "regularMs": 456,
+                  "entryMs": 100,
+                  "heroMs": 429,
+                  "webp": [
+                    {
+                      "top": 669,
+                      "bytes": 268796,
+                      "ms": 429,
+                      "before": true
+                    },
+                    {
+                      "top": 3131,
+                      "bytes": 282182,
+                      "ms": 2185,
+                      "before": false
+                    },
+                    {
+                      "top": 3999,
+                      "bytes": 239176,
+                      "ms": 2300,
+                      "before": false
+                    }
+                  ]
+                },
+                {
+                  "bytes": 456862,
+                  "imageBytes": 349491,
+                  "fcp": 508,
+                  "lcp": 1308,
+                  "cls": 0.0023791911251859403,
+                  "element": "IMG",
+                  "afterBytes": 978220,
+                  "afterImageBytes": 870849,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [],
+                  "issues": [],
+                  "regularMs": 436,
+                  "entryMs": 97,
+                  "heroMs": 421,
+                  "webp": [
+                    {
+                      "top": 669,
+                      "bytes": 268796,
+                      "ms": 421,
+                      "before": true
+                    },
+                    {
+                      "top": 3131,
+                      "bytes": 282182,
+                      "ms": 2151,
+                      "before": false
+                    },
+                    {
+                      "top": 3999,
+                      "bytes": 239176,
+                      "ms": 2268,
+                      "before": false
+                    }
+                  ]
+                },
+                {
+                  "bytes": 456862,
+                  "imageBytes": 349491,
+                  "fcp": 532,
+                  "lcp": 1304,
+                  "cls": 0.0023791911251859403,
+                  "element": "IMG",
+                  "afterBytes": 978220,
+                  "afterImageBytes": 870849,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [],
+                  "issues": [],
+                  "regularMs": 437,
+                  "entryMs": 97,
+                  "heroMs": 420,
+                  "webp": [
+                    {
+                      "top": 669,
+                      "bytes": 268796,
+                      "ms": 420,
+                      "before": true
+                    },
+                    {
+                      "top": 3131,
+                      "bytes": 282182,
+                      "ms": 2149,
+                      "before": false
+                    },
+                    {
+                      "top": 3999,
+                      "bytes": 239176,
+                      "ms": 2264,
+                      "before": false
+                    }
+                  ]
+                },
+                {
+                  "bytes": 456862,
+                  "imageBytes": 349491,
+                  "fcp": 516,
+                  "lcp": 1316,
+                  "cls": 0.0023791911251859403,
+                  "element": "IMG",
+                  "afterBytes": 978220,
+                  "afterImageBytes": 870849,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [],
+                  "issues": [],
+                  "regularMs": 445,
+                  "entryMs": 101,
+                  "heroMs": 424,
+                  "webp": [
+                    {
+                      "top": 669,
+                      "bytes": 268796,
+                      "ms": 424,
+                      "before": true
+                    },
+                    {
+                      "top": 3131,
+                      "bytes": 282182,
+                      "ms": 2168,
+                      "before": false
+                    },
+                    {
+                      "top": 3999,
+                      "bytes": 239176,
+                      "ms": 2284,
+                      "before": false
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "route": "/",
+              "viewport": {
+                "width": 1440,
+                "height": 900,
+                "dpr": 1
+              },
+              "initial": {
+                "bytes": 978220,
+                "imageBytes": 870849,
+                "afterBytes": 978220,
+                "lcp": 84,
+                "cls": 0.002516115458086848,
+                "fcp": 64
+              },
+              "metrics": {
+                "bytes": 978220,
+                "imageBytes": 870849,
+                "fcp": 64,
+                "lcp": 84,
+                "cls": 0.002516115458086848,
+                "afterBytes": 978220,
+                "afterImageBytes": 870849,
+                "broken": 0,
+                "regularMs": 29,
+                "entryMs": 3,
+                "heroMs": 27
+              },
+              "runs": [
+                {
+                  "bytes": 978220,
+                  "imageBytes": 870849,
+                  "fcp": 64,
+                  "lcp": 88,
+                  "cls": 0.002516115458086848,
+                  "element": "IMG",
+                  "afterBytes": 978220,
+                  "afterImageBytes": 870849,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [],
+                  "issues": [],
+                  "regularMs": 29,
+                  "entryMs": 3,
+                  "heroMs": 27,
+                  "webp": [
+                    {
+                      "top": 144,
+                      "bytes": 268796,
+                      "ms": 27,
+                      "before": true
+                    },
+                    {
+                      "top": 1637,
+                      "bytes": 282182,
+                      "ms": 41,
+                      "before": true
+                    },
+                    {
+                      "top": 2354,
+                      "bytes": 239176,
+                      "ms": 41,
+                      "before": true
+                    }
+                  ]
+                },
+                {
+                  "bytes": 978220,
+                  "imageBytes": 870849,
+                  "fcp": 72,
+                  "lcp": 72,
+                  "cls": 0.002516115458086848,
+                  "element": "IMG",
+                  "afterBytes": 978220,
+                  "afterImageBytes": 870849,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [],
+                  "issues": [],
+                  "regularMs": 39,
+                  "entryMs": 4,
+                  "heroMs": 27,
+                  "webp": [
+                    {
+                      "top": 144,
+                      "bytes": 268796,
+                      "ms": 27,
+                      "before": true
+                    },
+                    {
+                      "top": 1637,
+                      "bytes": 282182,
+                      "ms": 50,
+                      "before": true
+                    },
+                    {
+                      "top": 2354,
+                      "bytes": 239176,
+                      "ms": 51,
+                      "before": true
+                    }
+                  ]
+                },
+                {
+                  "bytes": 978220,
+                  "imageBytes": 870849,
+                  "fcp": 64,
+                  "lcp": 84,
+                  "cls": 0.002516115458086848,
+                  "element": "IMG",
+                  "afterBytes": 978220,
+                  "afterImageBytes": 870849,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [],
+                  "issues": [],
+                  "regularMs": 27,
+                  "entryMs": 3,
+                  "heroMs": 25,
+                  "webp": [
+                    {
+                      "top": 144,
+                      "bytes": 268796,
+                      "ms": 25,
+                      "before": true
+                    },
+                    {
+                      "top": 1637,
+                      "bytes": 282182,
+                      "ms": 40,
+                      "before": true
+                    },
+                    {
+                      "top": 2354,
+                      "bytes": 239176,
+                      "ms": 40,
+                      "before": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "mode": "font",
+          "status": "passed",
+          "environment": {
+            "browser": "159.0.8154.6",
+            "platform": "darwin",
+            "arch": "arm64",
+            "base": "/",
+            "viewports": [
+              {
+                "width": 412,
+                "height": 823,
+                "dpr": 1.75
+              },
+              {
+                "width": 1440,
+                "height": 900,
+                "dpr": 1
+              }
+            ],
+            "endpoints": [
+              "/"
+            ],
+            "spa": false,
+            "network": "local-gzip-v1",
+            "mobile": {
+              "untilWidth": 600,
+              "downBytesSec": 500000,
+              "upBytesSec": 125000,
+              "latencyMs": 80,
+              "cpu": 4
+            }
+          },
+          "hints": {
+            "entryBoosted": false,
+            "criticalFont": {
+              "href": "/assets/poppins-latin-400-normal-cpxAROuN.woff2",
+              "family": "Poppins",
+              "weight": 400,
+              "bytes": 7884
+            },
+            "priorityImages": 1,
+            "deferredImages": 0,
+            "images": [
+              {
+                "asset": "src/assets/robot.png",
+                "importer": "src/components/Hero.jsx",
+                "priority": "preload"
+              }
+            ]
+          },
+          "media": {
+            "files": 29,
+            "sha256": "2546e73493593f6b7140ec654316dda9a0a73ca345a86271ba67f694a1f516d4"
+          },
+          "normalizedHash": "c1577bf91cccdfadff894ddc8182bfda4cd5ad078331cb829df6a794325fe6fd",
+          "total": 3315339,
+          "img": 2973886,
+          "batches": [
+            [
+              {
+                "ms": 5211,
+                "encoded": 24,
+                "cached": 0,
+                "reused": 0,
+                "cachedRejections": 0,
+                "elapsedMs": 4843,
+                "buildId": "0bcf52f0942a06cb5fa7668270f9a398f9efe8116a1021cbe0e01b8fc1f11130"
+              },
+              {
+                "ms": 698,
+                "encoded": 0,
+                "cached": 24,
+                "reused": 0,
+                "cachedRejections": 0,
+                "elapsedMs": 325,
+                "buildId": "0bcf52f0942a06cb5fa7668270f9a398f9efe8116a1021cbe0e01b8fc1f11130"
+              },
+              {
+                "ms": 798,
+                "encoded": 0,
+                "cached": 24,
+                "reused": 0,
+                "cachedRejections": 0,
+                "elapsedMs": 449,
+                "buildId": "0bcf52f0942a06cb5fa7668270f9a398f9efe8116a1021cbe0e01b8fc1f11130"
+              },
+              {
+                "ms": 851,
+                "encoded": 0,
+                "cached": 24,
+                "reused": 0,
+                "cachedRejections": 0,
+                "elapsedMs": 490,
+                "buildId": "0bcf52f0942a06cb5fa7668270f9a398f9efe8116a1021cbe0e01b8fc1f11130"
+              }
+            ]
+          ],
+          "samples": [
+            {
+              "route": "/",
+              "viewport": {
+                "width": 412,
+                "height": 823,
+                "dpr": 1.75
+              },
+              "initial": {
+                "bytes": 978567,
+                "imageBytes": 870849,
+                "afterBytes": 978567,
+                "lcp": 1608,
+                "cls": 0.0023791911251859403,
+                "fcp": 656
+              },
+              "metrics": {
+                "bytes": 978567,
+                "imageBytes": 870849,
+                "fcp": 696,
+                "lcp": 1584,
+                "cls": 0.0023791911251859403,
+                "afterBytes": 978567,
+                "afterImageBytes": 870849,
+                "broken": 0,
+                "regularMs": 97,
+                "entryMs": 98,
+                "heroMs": 97
+              },
+              "runs": [
+                {
+                  "bytes": 978567,
+                  "imageBytes": 870849,
+                  "fcp": 652,
+                  "lcp": 1608,
+                  "cls": 0.0023791911251859403,
+                  "element": "IMG",
+                  "afterBytes": 978567,
+                  "afterImageBytes": 870849,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [],
+                  "issues": [],
+                  "regularMs": 94,
+                  "entryMs": 95,
+                  "heroMs": 94,
+                  "webp": [
+                    {
+                      "top": 669,
+                      "bytes": 268796,
+                      "ms": 94,
+                      "before": true
+                    },
+                    {
+                      "top": 3131,
+                      "bytes": 282182,
+                      "ms": 591,
+                      "before": true
+                    },
+                    {
+                      "top": 3999,
+                      "bytes": 239176,
+                      "ms": 591,
+                      "before": true
+                    }
+                  ]
+                },
+                {
+                  "bytes": 978567,
+                  "imageBytes": 870849,
+                  "fcp": 656,
+                  "lcp": 1612,
+                  "cls": 0.0023791911251859403,
+                  "element": "IMG",
+                  "afterBytes": 978567,
+                  "afterImageBytes": 870849,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [],
+                  "issues": [],
+                  "regularMs": 93,
+                  "entryMs": 94,
+                  "heroMs": 94,
+                  "webp": [
+                    {
+                      "top": 669,
+                      "bytes": 268796,
+                      "ms": 94,
+                      "before": true
+                    },
+                    {
+                      "top": 3131,
+                      "bytes": 282182,
+                      "ms": 589,
+                      "before": true
+                    },
+                    {
+                      "top": 3999,
+                      "bytes": 239176,
+                      "ms": 589,
+                      "before": true
+                    }
+                  ]
+                },
+                {
+                  "bytes": 978567,
+                  "imageBytes": 870849,
+                  "fcp": 688,
+                  "lcp": 1592,
+                  "cls": 0.0023791911251859403,
+                  "element": "IMG",
+                  "afterBytes": 978567,
+                  "afterImageBytes": 870849,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [],
+                  "issues": [],
+                  "regularMs": 100,
+                  "entryMs": 100,
+                  "heroMs": 100,
+                  "webp": [
+                    {
+                      "top": 669,
+                      "bytes": 268796,
+                      "ms": 100,
+                      "before": true
+                    },
+                    {
+                      "top": 3131,
+                      "bytes": 282182,
+                      "ms": 605,
+                      "before": true
+                    },
+                    {
+                      "top": 3999,
+                      "bytes": 239176,
+                      "ms": 605,
+                      "before": true
+                    }
+                  ]
+                },
+                {
+                  "bytes": 978567,
+                  "imageBytes": 870849,
+                  "fcp": 708,
+                  "lcp": 1564,
+                  "cls": 0.0023791911251859403,
+                  "element": "IMG",
+                  "afterBytes": 978567,
+                  "afterImageBytes": 870849,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [],
+                  "issues": [],
+                  "regularMs": 96,
+                  "entryMs": 96,
+                  "heroMs": 96,
+                  "webp": [
+                    {
+                      "top": 669,
+                      "bytes": 268796,
+                      "ms": 96,
+                      "before": true
+                    },
+                    {
+                      "top": 3131,
+                      "bytes": 282182,
+                      "ms": 609,
+                      "before": true
+                    },
+                    {
+                      "top": 3999,
+                      "bytes": 239176,
+                      "ms": 609,
+                      "before": true
+                    }
+                  ]
+                },
+                {
+                  "bytes": 978567,
+                  "imageBytes": 870849,
+                  "fcp": 712,
+                  "lcp": 1572,
+                  "cls": 0.0023791911251859403,
+                  "element": "IMG",
+                  "afterBytes": 978567,
+                  "afterImageBytes": 870849,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [],
+                  "issues": [],
+                  "regularMs": 97,
+                  "entryMs": 98,
+                  "heroMs": 97,
+                  "webp": [
+                    {
+                      "top": 669,
+                      "bytes": 268796,
+                      "ms": 97,
+                      "before": true
+                    },
+                    {
+                      "top": 3131,
+                      "bytes": 282182,
+                      "ms": 608,
+                      "before": true
+                    },
+                    {
+                      "top": 3999,
+                      "bytes": 239176,
+                      "ms": 608,
+                      "before": true
+                    }
+                  ]
+                },
+                {
+                  "bytes": 978567,
+                  "imageBytes": 870849,
+                  "fcp": 696,
+                  "lcp": 1584,
+                  "cls": 0.0023791911251859403,
+                  "element": "IMG",
+                  "afterBytes": 978567,
+                  "afterImageBytes": 870849,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [],
+                  "issues": [],
+                  "regularMs": 103,
+                  "entryMs": 104,
+                  "heroMs": 104,
+                  "webp": [
+                    {
+                      "top": 669,
+                      "bytes": 268796,
+                      "ms": 104,
+                      "before": true
+                    },
+                    {
+                      "top": 3131,
+                      "bytes": 282182,
+                      "ms": 609,
+                      "before": true
+                    },
+                    {
+                      "top": 3999,
+                      "bytes": 239176,
+                      "ms": 609,
+                      "before": true
+                    }
+                  ]
+                },
+                {
+                  "bytes": 978567,
+                  "imageBytes": 870849,
+                  "fcp": 696,
+                  "lcp": 1584,
+                  "cls": 0.0023791911251859403,
+                  "element": "IMG",
+                  "afterBytes": 978567,
+                  "afterImageBytes": 870849,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [],
+                  "issues": [],
+                  "regularMs": 98,
+                  "entryMs": 98,
+                  "heroMs": 98,
+                  "webp": [
+                    {
+                      "top": 669,
+                      "bytes": 268796,
+                      "ms": 98,
+                      "before": true
+                    },
+                    {
+                      "top": 3131,
+                      "bytes": 282182,
+                      "ms": 603,
+                      "before": true
+                    },
+                    {
+                      "top": 3999,
+                      "bytes": 239176,
+                      "ms": 604,
+                      "before": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "route": "/",
+              "viewport": {
+                "width": 1440,
+                "height": 900,
+                "dpr": 1
+              },
+              "initial": {
+                "bytes": 978567,
+                "imageBytes": 870849,
+                "afterBytes": 978567,
+                "lcp": 80,
+                "cls": 0.0016311382780349794,
+                "fcp": 80
+              },
+              "metrics": {
+                "bytes": 978567,
+                "imageBytes": 870849,
+                "fcp": 80,
+                "lcp": 80,
+                "cls": 0.0016311382780349794,
+                "afterBytes": 978567,
+                "afterImageBytes": 870849,
+                "broken": 0,
+                "regularMs": 4,
+                "entryMs": 4,
+                "heroMs": 4
+              },
+              "runs": [
+                {
+                  "bytes": 978567,
+                  "imageBytes": 870849,
+                  "fcp": 80,
+                  "lcp": 80,
+                  "cls": 0.0016311382780349794,
+                  "element": "IMG",
+                  "afterBytes": 978567,
+                  "afterImageBytes": 870849,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [],
+                  "issues": [],
+                  "regularMs": 4,
+                  "entryMs": 4,
+                  "heroMs": 4,
+                  "webp": [
+                    {
+                      "top": 144,
+                      "bytes": 268796,
+                      "ms": 4,
+                      "before": true
+                    },
+                    {
+                      "top": 1637,
+                      "bytes": 282182,
+                      "ms": 31,
+                      "before": true
+                    },
+                    {
+                      "top": 2354,
+                      "bytes": 239176,
+                      "ms": 31,
+                      "before": true
+                    }
+                  ]
+                },
+                {
+                  "bytes": 978567,
+                  "imageBytes": 870849,
+                  "fcp": 84,
+                  "lcp": 84,
+                  "cls": 0.0016311382780349794,
+                  "element": "IMG",
+                  "afterBytes": 978567,
+                  "afterImageBytes": 870849,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [],
+                  "issues": [],
+                  "regularMs": 4,
+                  "entryMs": 4,
+                  "heroMs": 4,
+                  "webp": [
+                    {
+                      "top": 144,
+                      "bytes": 268796,
+                      "ms": 4,
+                      "before": true
+                    },
+                    {
+                      "top": 1637,
+                      "bytes": 282182,
+                      "ms": 30,
+                      "before": true
+                    },
+                    {
+                      "top": 2354,
+                      "bytes": 239176,
+                      "ms": 30,
+                      "before": true
+                    }
+                  ]
+                },
+                {
+                  "bytes": 978567,
+                  "imageBytes": 870849,
+                  "fcp": 76,
+                  "lcp": 76,
+                  "cls": 0.0016311382780349794,
+                  "element": "IMG",
+                  "afterBytes": 978567,
+                  "afterImageBytes": 870849,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [],
+                  "issues": [],
+                  "regularMs": 4,
+                  "entryMs": 4,
+                  "heroMs": 4,
+                  "webp": [
+                    {
+                      "top": 144,
+                      "bytes": 268796,
+                      "ms": 4,
+                      "before": true
+                    },
+                    {
+                      "top": 1637,
+                      "bytes": 282182,
+                      "ms": 30,
+                      "before": true
+                    },
+                    {
+                      "top": 2354,
+                      "bytes": 239176,
+                      "ms": 30,
+                      "before": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Agency",
+      "repo": "StartBootstrap/startbootstrap-agency",
+      "ref": "b2d5d5c6b1396bc5b0e8dd92c693b106cfb7cee1",
+      "builds": [
+        {
+          "mode": "before",
+          "status": "failed",
+          "environment": {
+            "browser": "159.0.8154.6",
+            "platform": "darwin",
+            "arch": "arm64",
+            "base": "/",
+            "viewports": [
+              {
+                "width": 412,
+                "height": 823,
+                "dpr": 1.75
+              },
+              {
+                "width": 1440,
+                "height": 900,
+                "dpr": 1
+              }
+            ],
+            "endpoints": [
+              "/"
+            ],
+            "spa": false,
+            "network": "local-gzip-v1",
+            "mobile": {
+              "untilWidth": 600,
+              "downBytesSec": 500000,
+              "upBytesSec": 125000,
+              "latencyMs": 80,
+              "cpu": 4
+            }
+          },
+          "hints": {
+            "entryBoosted": false,
+            "criticalFont": null,
+            "priorityImages": 1,
+            "deferredImages": 0,
+            "images": [
+              {
+                "asset": "assets/img/header-bg.jpg",
+                "importer": "css/styles.css",
+                "priority": "preload"
+              }
+            ]
+          },
+          "media": {
+            "files": 19,
+            "sha256": "f8515626a904b28f68196dec2984ec6239fc9367c3d45cb1e06cdd53997523df"
+          },
+          "normalizedHash": "dcea4a6b2c4387d88b0882e25ebff14105e78d84a19cfc2760b83a46b9f2afff",
+          "total": 1167828,
+          "img": 913897,
+          "batches": [
+            [
+              {
+                "ms": 1168,
+                "encoded": 10,
+                "cached": 0,
+                "reused": 2,
+                "cachedRejections": 0,
+                "elapsedMs": 906,
+                "buildId": "349a82f5b64c33c3e8a6611d6f2f766842ba2166611c2dcdfa10b0466b7f5dea"
+              },
+              {
+                "ms": 413,
+                "encoded": 0,
+                "cached": 8,
+                "reused": 2,
+                "cachedRejections": 2,
+                "elapsedMs": 172,
+                "buildId": "349a82f5b64c33c3e8a6611d6f2f766842ba2166611c2dcdfa10b0466b7f5dea"
+              },
+              {
+                "ms": 431,
+                "encoded": 0,
+                "cached": 8,
+                "reused": 2,
+                "cachedRejections": 2,
+                "elapsedMs": 179,
+                "buildId": "349a82f5b64c33c3e8a6611d6f2f766842ba2166611c2dcdfa10b0466b7f5dea"
+              },
+              {
+                "ms": 435,
+                "encoded": 0,
+                "cached": 8,
+                "reused": 2,
+                "cachedRejections": 2,
+                "elapsedMs": 187,
+                "buildId": "349a82f5b64c33c3e8a6611d6f2f766842ba2166611c2dcdfa10b0466b7f5dea"
+              }
+            ],
+            [
+              {
+                "ms": 1410,
+                "encoded": 10,
+                "cached": 0,
+                "reused": 2,
+                "cachedRejections": 0,
+                "elapsedMs": 1116,
+                "buildId": "349a82f5b64c33c3e8a6611d6f2f766842ba2166611c2dcdfa10b0466b7f5dea"
+              },
+              {
+                "ms": 506,
+                "encoded": 0,
+                "cached": 8,
+                "reused": 2,
+                "cachedRejections": 2,
+                "elapsedMs": 223,
+                "buildId": "349a82f5b64c33c3e8a6611d6f2f766842ba2166611c2dcdfa10b0466b7f5dea"
+              },
+              {
+                "ms": 527,
+                "encoded": 0,
+                "cached": 8,
+                "reused": 2,
+                "cachedRejections": 2,
+                "elapsedMs": 227,
+                "buildId": "349a82f5b64c33c3e8a6611d6f2f766842ba2166611c2dcdfa10b0466b7f5dea"
+              },
+              {
+                "ms": 501,
+                "encoded": 0,
+                "cached": 8,
+                "reused": 2,
+                "cachedRejections": 2,
+                "elapsedMs": 249,
+                "buildId": "349a82f5b64c33c3e8a6611d6f2f766842ba2166611c2dcdfa10b0466b7f5dea"
+              }
+            ]
+          ],
+          "samples": [
+            {
+              "route": "/",
+              "viewport": {
+                "width": 412,
+                "height": 823,
+                "dpr": 1.75
+              },
+              "initial": {
+                "bytes": 701219,
+                "imageBytes": 663128,
+                "afterBytes": 701219,
+                "lcp": 1612,
+                "cls": 0,
+                "fcp": 532
+              },
+              "metrics": {
+                "bytes": 701219,
+                "imageBytes": 663128,
+                "fcp": 532,
+                "lcp": 1612,
+                "cls": 0,
+                "afterBytes": 701219,
+                "afterImageBytes": 663128,
+                "broken": 0
+              },
+              "runs": [
+                {
+                  "bytes": 701219,
+                  "imageBytes": 663128,
+                  "fcp": 536,
+                  "lcp": 1620,
+                  "cls": 0,
+                  "element": "HEADER",
+                  "afterBytes": 701219,
+                  "afterImageBytes": 663128,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [
+                    "use.fontawesome.com",
+                    "fonts.googleapis.com",
+                    "cdn.jsdelivr.net",
+                    "cdn.startbootstrap.com"
+                  ],
+                  "issues": [
+                    "script error"
+                  ]
+                },
+                {
+                  "bytes": 701219,
+                  "imageBytes": 663128,
+                  "fcp": 532,
+                  "lcp": 1608,
+                  "cls": 0,
+                  "element": "HEADER",
+                  "afterBytes": 701219,
+                  "afterImageBytes": 663128,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [
+                    "use.fontawesome.com",
+                    "fonts.googleapis.com",
+                    "cdn.jsdelivr.net",
+                    "cdn.startbootstrap.com"
+                  ],
+                  "issues": [
+                    "script error"
+                  ]
+                },
+                {
+                  "bytes": 701219,
+                  "imageBytes": 663128,
+                  "fcp": 532,
+                  "lcp": 1612,
+                  "cls": 0,
+                  "element": "HEADER",
+                  "afterBytes": 701219,
+                  "afterImageBytes": 663128,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [
+                    "use.fontawesome.com",
+                    "fonts.googleapis.com",
+                    "cdn.jsdelivr.net",
+                    "cdn.startbootstrap.com"
+                  ],
+                  "issues": [
+                    "script error"
+                  ]
+                }
+              ]
+            },
+            {
+              "route": "/",
+              "viewport": {
+                "width": 1440,
+                "height": 900,
+                "dpr": 1
+              },
+              "initial": {
+                "bytes": 838027,
+                "imageBytes": 799936,
+                "afterBytes": 838027,
+                "lcp": 40,
+                "cls": 0,
+                "fcp": 40
+              },
+              "metrics": {
+                "bytes": 838027,
+                "imageBytes": 799936,
+                "fcp": 40,
+                "lcp": 40,
+                "cls": 0,
+                "afterBytes": 838027,
+                "afterImageBytes": 799936,
+                "broken": 0
+              },
+              "runs": [
+                {
+                  "bytes": 838027,
+                  "imageBytes": 799936,
+                  "fcp": 40,
+                  "lcp": 40,
+                  "cls": 0,
+                  "element": "HEADER",
+                  "afterBytes": 838027,
+                  "afterImageBytes": 799936,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [
+                    "use.fontawesome.com",
+                    "fonts.googleapis.com",
+                    "cdn.jsdelivr.net",
+                    "cdn.startbootstrap.com"
+                  ],
+                  "issues": [
+                    "script error"
+                  ]
+                },
+                {
+                  "bytes": 838027,
+                  "imageBytes": 799936,
+                  "fcp": 40,
+                  "lcp": 40,
+                  "cls": 0,
+                  "element": "HEADER",
+                  "afterBytes": 838027,
+                  "afterImageBytes": 799936,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [
+                    "use.fontawesome.com",
+                    "fonts.googleapis.com",
+                    "cdn.jsdelivr.net",
+                    "cdn.startbootstrap.com"
+                  ],
+                  "issues": [
+                    "script error"
+                  ]
+                },
+                {
+                  "bytes": 838027,
+                  "imageBytes": 799936,
+                  "fcp": 44,
+                  "lcp": 44,
+                  "cls": 0,
+                  "element": "HEADER",
+                  "afterBytes": 838027,
+                  "afterImageBytes": 799936,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [
+                    "use.fontawesome.com",
+                    "fonts.googleapis.com",
+                    "cdn.jsdelivr.net",
+                    "cdn.startbootstrap.com"
+                  ],
+                  "issues": [
+                    "script error"
+                  ]
+                }
+              ]
+            }
+          ],
+          "timing": {
+            "coldMs": 1341,
+            "hotMs": 520,
+            "paired": [
+              {
+                "ms": 1341,
+                "elapsedMs": 1025,
+                "encoded": 10,
+                "cached": 0,
+                "reused": 2,
+                "cachedRejections": 0,
+                "buildId": "349a82f5b64c33c3e8a6611d6f2f766842ba2166611c2dcdfa10b0466b7f5dea"
+              },
+              {
+                "ms": 514,
+                "elapsedMs": 216,
+                "encoded": 0,
+                "cached": 8,
+                "reused": 2,
+                "cachedRejections": 2,
+                "buildId": "349a82f5b64c33c3e8a6611d6f2f766842ba2166611c2dcdfa10b0466b7f5dea"
+              },
+              {
+                "ms": 514,
+                "elapsedMs": 215,
+                "encoded": 0,
+                "cached": 8,
+                "reused": 2,
+                "cachedRejections": 2,
+                "buildId": "349a82f5b64c33c3e8a6611d6f2f766842ba2166611c2dcdfa10b0466b7f5dea"
+              },
+              {
+                "ms": 526,
+                "elapsedMs": 222,
+                "encoded": 0,
+                "cached": 8,
+                "reused": 2,
+                "cachedRejections": 2,
+                "buildId": "349a82f5b64c33c3e8a6611d6f2f766842ba2166611c2dcdfa10b0466b7f5dea"
+              },
+              {
+                "ms": 678,
+                "elapsedMs": 230,
+                "encoded": 0,
+                "cached": 8,
+                "reused": 2,
+                "cachedRejections": 2,
+                "buildId": "349a82f5b64c33c3e8a6611d6f2f766842ba2166611c2dcdfa10b0466b7f5dea"
+              }
+            ]
+          }
+        },
+        {
+          "mode": "final",
+          "status": "failed",
+          "environment": {
+            "browser": "159.0.8154.6",
+            "platform": "darwin",
+            "arch": "arm64",
+            "base": "/",
+            "viewports": [
+              {
+                "width": 412,
+                "height": 823,
+                "dpr": 1.75
+              },
+              {
+                "width": 1440,
+                "height": 900,
+                "dpr": 1
+              }
+            ],
+            "endpoints": [
+              "/"
+            ],
+            "spa": false,
+            "network": "local-gzip-v1",
+            "mobile": {
+              "untilWidth": 600,
+              "downBytesSec": 500000,
+              "upBytesSec": 125000,
+              "latencyMs": 80,
+              "cpu": 4
+            }
+          },
+          "hints": {
+            "entryBoosted": false,
+            "criticalFont": null,
+            "priorityImages": 1,
+            "deferredImages": 0,
+            "images": [
+              {
+                "asset": "assets/img/header-bg.jpg",
+                "importer": "css/styles.css",
+                "priority": "preload"
+              }
+            ]
+          },
+          "media": {
+            "files": 19,
+            "sha256": "f8515626a904b28f68196dec2984ec6239fc9367c3d45cb1e06cdd53997523df"
+          },
+          "normalizedHash": "dcea4a6b2c4387d88b0882e25ebff14105e78d84a19cfc2760b83a46b9f2afff",
+          "total": 1167828,
+          "img": 913897,
+          "batches": [
+            [
+              {
+                "ms": 1497,
+                "encoded": 10,
+                "cached": 0,
+                "reused": 2,
+                "cachedRejections": 0,
+                "elapsedMs": 1142,
+                "buildId": "349a82f5b64c33c3e8a6611d6f2f766842ba2166611c2dcdfa10b0466b7f5dea"
+              },
+              {
+                "ms": 604,
+                "encoded": 0,
+                "cached": 8,
+                "reused": 2,
+                "cachedRejections": 2,
+                "elapsedMs": 263,
+                "buildId": "349a82f5b64c33c3e8a6611d6f2f766842ba2166611c2dcdfa10b0466b7f5dea"
+              },
+              {
+                "ms": 584,
+                "encoded": 0,
+                "cached": 8,
+                "reused": 2,
+                "cachedRejections": 2,
+                "elapsedMs": 239,
+                "buildId": "349a82f5b64c33c3e8a6611d6f2f766842ba2166611c2dcdfa10b0466b7f5dea"
+              },
+              {
+                "ms": 572,
+                "encoded": 0,
+                "cached": 8,
+                "reused": 2,
+                "cachedRejections": 2,
+                "elapsedMs": 242,
+                "buildId": "349a82f5b64c33c3e8a6611d6f2f766842ba2166611c2dcdfa10b0466b7f5dea"
+              }
+            ],
+            [
+              {
+                "ms": 1272,
+                "encoded": 10,
+                "cached": 0,
+                "reused": 2,
+                "cachedRejections": 0,
+                "elapsedMs": 969,
+                "buildId": "349a82f5b64c33c3e8a6611d6f2f766842ba2166611c2dcdfa10b0466b7f5dea"
+              },
+              {
+                "ms": 529,
+                "encoded": 0,
+                "cached": 8,
+                "reused": 2,
+                "cachedRejections": 2,
+                "elapsedMs": 240,
+                "buildId": "349a82f5b64c33c3e8a6611d6f2f766842ba2166611c2dcdfa10b0466b7f5dea"
+              },
+              {
+                "ms": 572,
+                "encoded": 0,
+                "cached": 8,
+                "reused": 2,
+                "cachedRejections": 2,
+                "elapsedMs": 228,
+                "buildId": "349a82f5b64c33c3e8a6611d6f2f766842ba2166611c2dcdfa10b0466b7f5dea"
+              },
+              {
+                "ms": 604,
+                "encoded": 0,
+                "cached": 8,
+                "reused": 2,
+                "cachedRejections": 2,
+                "elapsedMs": 209,
+                "buildId": "349a82f5b64c33c3e8a6611d6f2f766842ba2166611c2dcdfa10b0466b7f5dea"
+              }
+            ]
+          ],
+          "samples": [
+            {
+              "route": "/",
+              "viewport": {
+                "width": 412,
+                "height": 823,
+                "dpr": 1.75
+              },
+              "initial": {
+                "bytes": 701219,
+                "imageBytes": 663128,
+                "afterBytes": 701219,
+                "lcp": 1612,
+                "cls": 0,
+                "fcp": 536
+              },
+              "metrics": {
+                "bytes": 701219,
+                "imageBytes": 663128,
+                "fcp": 536,
+                "lcp": 1612,
+                "cls": 0,
+                "afterBytes": 701219,
+                "afterImageBytes": 663128,
+                "broken": 0
+              },
+              "runs": [
+                {
+                  "bytes": 701219,
+                  "imageBytes": 663128,
+                  "fcp": 528,
+                  "lcp": 1612,
+                  "cls": 0,
+                  "element": "HEADER",
+                  "afterBytes": 701219,
+                  "afterImageBytes": 663128,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [
+                    "use.fontawesome.com",
+                    "fonts.googleapis.com",
+                    "cdn.jsdelivr.net",
+                    "cdn.startbootstrap.com"
+                  ],
+                  "issues": [
+                    "script error"
+                  ]
+                },
+                {
+                  "bytes": 701219,
+                  "imageBytes": 663128,
+                  "fcp": 540,
+                  "lcp": 1612,
+                  "cls": 0,
+                  "element": "HEADER",
+                  "afterBytes": 701219,
+                  "afterImageBytes": 663128,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [
+                    "use.fontawesome.com",
+                    "fonts.googleapis.com",
+                    "cdn.jsdelivr.net",
+                    "cdn.startbootstrap.com"
+                  ],
+                  "issues": [
+                    "script error"
+                  ]
+                },
+                {
+                  "bytes": 701219,
+                  "imageBytes": 663128,
+                  "fcp": 536,
+                  "lcp": 1616,
+                  "cls": 0,
+                  "element": "HEADER",
+                  "afterBytes": 701219,
+                  "afterImageBytes": 663128,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [
+                    "use.fontawesome.com",
+                    "fonts.googleapis.com",
+                    "cdn.jsdelivr.net",
+                    "cdn.startbootstrap.com"
+                  ],
+                  "issues": [
+                    "script error"
+                  ]
+                }
+              ]
+            },
+            {
+              "route": "/",
+              "viewport": {
+                "width": 1440,
+                "height": 900,
+                "dpr": 1
+              },
+              "initial": {
+                "bytes": 838027,
+                "imageBytes": 799936,
+                "afterBytes": 838027,
+                "lcp": 40,
+                "cls": 0,
+                "fcp": 40
+              },
+              "metrics": {
+                "bytes": 838027,
+                "imageBytes": 799936,
+                "fcp": 40,
+                "lcp": 40,
+                "cls": 0,
+                "afterBytes": 838027,
+                "afterImageBytes": 799936,
+                "broken": 0
+              },
+              "runs": [
+                {
+                  "bytes": 838027,
+                  "imageBytes": 799936,
+                  "fcp": 40,
+                  "lcp": 40,
+                  "cls": 0,
+                  "element": "HEADER",
+                  "afterBytes": 838027,
+                  "afterImageBytes": 799936,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [
+                    "use.fontawesome.com",
+                    "fonts.googleapis.com",
+                    "cdn.jsdelivr.net",
+                    "cdn.startbootstrap.com"
+                  ],
+                  "issues": [
+                    "script error"
+                  ]
+                },
+                {
+                  "bytes": 838027,
+                  "imageBytes": 799936,
+                  "fcp": 44,
+                  "lcp": 44,
+                  "cls": 0,
+                  "element": "HEADER",
+                  "afterBytes": 838027,
+                  "afterImageBytes": 799936,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [
+                    "use.fontawesome.com",
+                    "fonts.googleapis.com",
+                    "cdn.jsdelivr.net",
+                    "cdn.startbootstrap.com"
+                  ],
+                  "issues": [
+                    "script error"
+                  ]
+                },
+                {
+                  "bytes": 838027,
+                  "imageBytes": 799936,
+                  "fcp": 40,
+                  "lcp": 40,
+                  "cls": 0,
+                  "element": "HEADER",
+                  "afterBytes": 838027,
+                  "afterImageBytes": 799936,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [
+                    "use.fontawesome.com",
+                    "fonts.googleapis.com",
+                    "cdn.jsdelivr.net",
+                    "cdn.startbootstrap.com"
+                  ],
+                  "issues": [
+                    "script error"
+                  ]
+                }
+              ]
+            }
+          ],
+          "timing": {
+            "coldMs": 1352,
+            "hotMs": 585,
+            "paired": [
+              {
+                "ms": 1352,
+                "elapsedMs": 1048,
+                "encoded": 10,
+                "cached": 0,
+                "reused": 2,
+                "cachedRejections": 0,
+                "buildId": "349a82f5b64c33c3e8a6611d6f2f766842ba2166611c2dcdfa10b0466b7f5dea"
+              },
+              {
+                "ms": 569,
+                "elapsedMs": 260,
+                "encoded": 0,
+                "cached": 8,
+                "reused": 2,
+                "cachedRejections": 2,
+                "buildId": "349a82f5b64c33c3e8a6611d6f2f766842ba2166611c2dcdfa10b0466b7f5dea"
+              },
+              {
+                "ms": 539,
+                "elapsedMs": 226,
+                "encoded": 0,
+                "cached": 8,
+                "reused": 2,
+                "cachedRejections": 2,
+                "buildId": "349a82f5b64c33c3e8a6611d6f2f766842ba2166611c2dcdfa10b0466b7f5dea"
+              },
+              {
+                "ms": 601,
+                "elapsedMs": 283,
+                "encoded": 0,
+                "cached": 8,
+                "reused": 2,
+                "cachedRejections": 2,
+                "buildId": "349a82f5b64c33c3e8a6611d6f2f766842ba2166611c2dcdfa10b0466b7f5dea"
+              },
+              {
+                "ms": 645,
+                "elapsedMs": 273,
+                "encoded": 0,
+                "cached": 8,
+                "reused": 2,
+                "cachedRejections": 2,
+                "buildId": "349a82f5b64c33c3e8a6611d6f2f766842ba2166611c2dcdfa10b0466b7f5dea"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Foxy Agency",
+      "repo": "ryanbalieiro/vue-agency-landing-page-template",
+      "ref": "1d8faf77ed723d764ff9492f941d8e524dc59f37",
+      "builds": [
+        {
+          "mode": "before",
+          "status": "failed",
+          "environment": {
+            "browser": "159.0.8154.6",
+            "platform": "darwin",
+            "arch": "arm64",
+            "base": "/vue-agency-landing-page-template/",
+            "viewports": [
+              {
+                "width": 412,
+                "height": 823,
+                "dpr": 1.75
+              },
+              {
+                "width": 1440,
+                "height": 900,
+                "dpr": 1
+              }
+            ],
+            "endpoints": [
+              "/"
+            ],
+            "spa": false,
+            "readySelector": "body:not(:has(#foxy-loader)) .foxy-quote-avatar img",
+            "network": "local-gzip-v1",
+            "mobile": {
+              "untilWidth": 600,
+              "downBytesSec": 500000,
+              "upBytesSec": 125000,
+              "latencyMs": 80,
+              "cpu": 4
+            }
+          },
+          "hints": {
+            "entryBoosted": false,
+            "criticalFont": null,
+            "priorityImages": 0,
+            "deferredImages": 0,
+            "images": []
+          },
+          "media": {
+            "files": 83,
+            "sha256": "3119b878beeea898de7e795cfcb4659edb7095e7a716fbd772e87e5bcce7d5ec"
+          },
+          "normalizedHash": "5847257f6bd7a73c877e1c3ee21d40aea5660b4b1bffac783dc45cf92c1b3889",
+          "total": 5376354,
+          "img": 3422808,
+          "batches": [
+            [
+              {
+                "ms": 6659,
+                "encoded": 112,
+                "cached": 0,
+                "reused": 2,
+                "cachedRejections": 0,
+                "elapsedMs": 6370,
+                "buildId": "ca16bd3d74837a7744c3943d820325d40e8a7b94f4a132152f5b69b3a2790a08"
+              },
+              {
+                "ms": 3551,
+                "encoded": 0,
+                "cached": 112,
+                "reused": 2,
+                "cachedRejections": 0,
+                "elapsedMs": 3291,
+                "buildId": "ca16bd3d74837a7744c3943d820325d40e8a7b94f4a132152f5b69b3a2790a08"
+              },
+              {
+                "ms": 3579,
+                "encoded": 0,
+                "cached": 112,
+                "reused": 2,
+                "cachedRejections": 0,
+                "elapsedMs": 3309,
+                "buildId": "ca16bd3d74837a7744c3943d820325d40e8a7b94f4a132152f5b69b3a2790a08"
+              },
+              {
+                "ms": 3576,
+                "encoded": 0,
+                "cached": 112,
+                "reused": 2,
+                "cachedRejections": 0,
+                "elapsedMs": 3294,
+                "buildId": "ca16bd3d74837a7744c3943d820325d40e8a7b94f4a132152f5b69b3a2790a08"
+              }
+            ],
+            [
+              {
+                "ms": 7225,
+                "encoded": 112,
+                "cached": 0,
+                "reused": 2,
+                "cachedRejections": 0,
+                "elapsedMs": 6945,
+                "buildId": "9f8f2475e866704bb7f0fb63aaf0a5c34304f4a1a53a4297d0bc731393ab06b0"
+              },
+              {
+                "ms": 3849,
+                "encoded": 0,
+                "cached": 112,
+                "reused": 2,
+                "cachedRejections": 0,
+                "elapsedMs": 3572,
+                "buildId": "9f8f2475e866704bb7f0fb63aaf0a5c34304f4a1a53a4297d0bc731393ab06b0"
+              },
+              {
+                "ms": 3669,
+                "encoded": 0,
+                "cached": 112,
+                "reused": 2,
+                "cachedRejections": 0,
+                "elapsedMs": 3388,
+                "buildId": "9f8f2475e866704bb7f0fb63aaf0a5c34304f4a1a53a4297d0bc731393ab06b0"
+              },
+              {
+                "ms": 3719,
+                "encoded": 0,
+                "cached": 112,
+                "reused": 2,
+                "cachedRejections": 0,
+                "elapsedMs": 3419,
+                "buildId": "9f8f2475e866704bb7f0fb63aaf0a5c34304f4a1a53a4297d0bc731393ab06b0"
+              }
+            ]
+          ],
+          "samples": [
+            {
+              "route": "/",
+              "viewport": {
+                "width": 412,
+                "height": 823,
+                "dpr": 1.75
+              },
+              "initial": {
+                "bytes": 1204670,
+                "imageBytes": 703442,
+                "afterBytes": 1204670,
+                "lcp": 2252,
+                "cls": 0.8596797125178458,
+                "fcp": 1516
+              },
+              "metrics": {
+                "bytes": 1204670,
+                "imageBytes": 703442,
+                "fcp": 1516,
+                "lcp": 2252,
+                "cls": 0.8596797125178458,
+                "afterBytes": 1204670,
+                "afterImageBytes": 703442,
+                "broken": 0
+              },
+              "runs": [
+                {
+                  "bytes": 1204670,
+                  "imageBytes": 703442,
+                  "fcp": 1516,
+                  "lcp": 2288,
+                  "cls": 0.8595999875983458,
+                  "element": "IMG",
+                  "afterBytes": 1204670,
+                  "afterImageBytes": 703442,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [
+                    "fonts.googleapis.com",
+                    "admin.ryanbalieiro.com"
+                  ],
+                  "issues": [
+                    "script error"
+                  ]
+                },
+                {
+                  "bytes": 1204670,
+                  "imageBytes": 703442,
+                  "fcp": 1516,
+                  "lcp": 2220,
+                  "cls": 0.8597151458154014,
+                  "element": "IMG",
+                  "afterBytes": 1204670,
+                  "afterImageBytes": 703442,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [
+                    "fonts.googleapis.com",
+                    "admin.ryanbalieiro.com"
+                  ],
+                  "issues": [
+                    "script error"
+                  ]
+                },
+                {
+                  "bytes": 1204670,
+                  "imageBytes": 703442,
+                  "fcp": 1516,
+                  "lcp": 2252,
+                  "cls": 0.8596797125178458,
+                  "element": "IMG",
+                  "afterBytes": 1204670,
+                  "afterImageBytes": 703442,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [
+                    "fonts.googleapis.com",
+                    "admin.ryanbalieiro.com"
+                  ],
+                  "issues": [
+                    "script error"
+                  ]
+                }
+              ]
+            },
+            {
+              "route": "/",
+              "viewport": {
+                "width": 1440,
+                "height": 900,
+                "dpr": 1
+              },
+              "initial": {
+                "bytes": 1336906,
+                "imageBytes": 835678,
+                "afterBytes": 1336906,
+                "lcp": 1328,
+                "cls": 0.5365547839506172,
+                "fcp": 992
+              },
+              "metrics": {
+                "bytes": 1336906,
+                "imageBytes": 835678,
+                "fcp": 992,
+                "lcp": 1328,
+                "cls": 0.5365547839506172,
+                "afterBytes": 1336906,
+                "afterImageBytes": 835678,
+                "broken": 0
+              },
+              "runs": [
+                {
+                  "bytes": 1336906,
+                  "imageBytes": 835678,
+                  "fcp": 992,
+                  "lcp": 1328,
+                  "cls": 0.5365586419753086,
+                  "element": "IMG",
+                  "afterBytes": 1336906,
+                  "afterImageBytes": 835678,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [
+                    "fonts.googleapis.com",
+                    "admin.ryanbalieiro.com"
+                  ],
+                  "issues": [
+                    "script error"
+                  ]
+                },
+                {
+                  "bytes": 1336906,
+                  "imageBytes": 835678,
+                  "fcp": 992,
+                  "lcp": 1312,
+                  "cls": 0.5365547839506172,
+                  "element": "IMG",
+                  "afterBytes": 1336906,
+                  "afterImageBytes": 835678,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [
+                    "fonts.googleapis.com",
+                    "admin.ryanbalieiro.com"
+                  ],
+                  "issues": [
+                    "script error"
+                  ]
+                },
+                {
+                  "bytes": 1336906,
+                  "imageBytes": 835678,
+                  "fcp": 1012,
+                  "lcp": 1344,
+                  "cls": 0.536554012345679,
+                  "element": "IMG",
+                  "afterBytes": 1336906,
+                  "afterImageBytes": 835678,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [
+                    "fonts.googleapis.com",
+                    "admin.ryanbalieiro.com"
+                  ],
+                  "issues": [
+                    "script error"
+                  ]
+                }
+              ]
+            }
+          ],
+          "timing": {
+            "coldMs": 8573,
+            "hotMs": 4943,
+            "paired": [
+              {
+                "ms": 8573,
+                "elapsedMs": 8223,
+                "encoded": 112,
+                "cached": 0,
+                "reused": 2,
+                "cachedRejections": 0,
+                "buildId": "0abdf4ae0de844c322a2f4f879d9eaa2323ecf2bdc9ff9a9860689e062410ad9"
+              },
+              {
+                "ms": 4873,
+                "elapsedMs": 4505,
+                "encoded": 0,
+                "cached": 112,
+                "reused": 2,
+                "cachedRejections": 0,
+                "buildId": "0abdf4ae0de844c322a2f4f879d9eaa2323ecf2bdc9ff9a9860689e062410ad9"
+              },
+              {
+                "ms": 5013,
+                "elapsedMs": 4650,
+                "encoded": 0,
+                "cached": 112,
+                "reused": 2,
+                "cachedRejections": 0,
+                "buildId": "0abdf4ae0de844c322a2f4f879d9eaa2323ecf2bdc9ff9a9860689e062410ad9"
+              },
+              {
+                "ms": 4099,
+                "elapsedMs": 3794,
+                "encoded": 0,
+                "cached": 112,
+                "reused": 2,
+                "cachedRejections": 0,
+                "buildId": "0abdf4ae0de844c322a2f4f879d9eaa2323ecf2bdc9ff9a9860689e062410ad9"
+              },
+              {
+                "ms": 5053,
+                "elapsedMs": 4740,
+                "encoded": 0,
+                "cached": 112,
+                "reused": 2,
+                "cachedRejections": 0,
+                "buildId": "0abdf4ae0de844c322a2f4f879d9eaa2323ecf2bdc9ff9a9860689e062410ad9"
+              }
+            ]
+          }
+        },
+        {
+          "mode": "final",
+          "status": "failed",
+          "environment": {
+            "browser": "159.0.8154.6",
+            "platform": "darwin",
+            "arch": "arm64",
+            "base": "/vue-agency-landing-page-template/",
+            "viewports": [
+              {
+                "width": 412,
+                "height": 823,
+                "dpr": 1.75
+              },
+              {
+                "width": 1440,
+                "height": 900,
+                "dpr": 1
+              }
+            ],
+            "endpoints": [
+              "/"
+            ],
+            "spa": false,
+            "readySelector": "body:not(:has(#foxy-loader)) .foxy-quote-avatar img",
+            "network": "local-gzip-v1",
+            "mobile": {
+              "untilWidth": 600,
+              "downBytesSec": 500000,
+              "upBytesSec": 125000,
+              "latencyMs": 80,
+              "cpu": 4
+            }
+          },
+          "hints": {
+            "entryBoosted": false,
+            "criticalFont": null,
+            "priorityImages": 0,
+            "deferredImages": 0,
+            "images": []
+          },
+          "media": {
+            "files": 83,
+            "sha256": "3119b878beeea898de7e795cfcb4659edb7095e7a716fbd772e87e5bcce7d5ec"
+          },
+          "normalizedHash": "5847257f6bd7a73c877e1c3ee21d40aea5660b4b1bffac783dc45cf92c1b3889",
+          "total": 5376354,
+          "img": 3422808,
+          "batches": [
+            [
+              {
+                "ms": 8763,
+                "encoded": 112,
+                "cached": 0,
+                "reused": 2,
+                "cachedRejections": 0,
+                "elapsedMs": 8414,
+                "buildId": "a7327914d20664c585ea1f6d8045992f7e07bedb758f981c27458a1d52d3eae4"
+              },
+              {
+                "ms": 4698,
+                "encoded": 0,
+                "cached": 112,
+                "reused": 2,
+                "cachedRejections": 0,
+                "elapsedMs": 4336,
+                "buildId": "a7327914d20664c585ea1f6d8045992f7e07bedb758f981c27458a1d52d3eae4"
+              },
+              {
+                "ms": 3903,
+                "encoded": 0,
+                "cached": 112,
+                "reused": 2,
+                "cachedRejections": 0,
+                "elapsedMs": 3595,
+                "buildId": "a7327914d20664c585ea1f6d8045992f7e07bedb758f981c27458a1d52d3eae4"
+              },
+              {
+                "ms": 3650,
+                "encoded": 0,
+                "cached": 112,
+                "reused": 2,
+                "cachedRejections": 0,
+                "elapsedMs": 3370,
+                "buildId": "a7327914d20664c585ea1f6d8045992f7e07bedb758f981c27458a1d52d3eae4"
+              }
+            ],
+            [
+              {
+                "ms": 8147,
+                "encoded": 112,
+                "cached": 0,
+                "reused": 2,
+                "cachedRejections": 0,
+                "elapsedMs": 7776,
+                "buildId": "e12f05ac64ec44a61a15d6908f3d29b1d6b0b377d416fb516ea0201e4b4f4dc0"
+              },
+              {
+                "ms": 4155,
+                "encoded": 0,
+                "cached": 112,
+                "reused": 2,
+                "cachedRejections": 0,
+                "elapsedMs": 3842,
+                "buildId": "e12f05ac64ec44a61a15d6908f3d29b1d6b0b377d416fb516ea0201e4b4f4dc0"
+              },
+              {
+                "ms": 4072,
+                "encoded": 0,
+                "cached": 112,
+                "reused": 2,
+                "cachedRejections": 0,
+                "elapsedMs": 3699,
+                "buildId": "e12f05ac64ec44a61a15d6908f3d29b1d6b0b377d416fb516ea0201e4b4f4dc0"
+              },
+              {
+                "ms": 3811,
+                "encoded": 0,
+                "cached": 112,
+                "reused": 2,
+                "cachedRejections": 0,
+                "elapsedMs": 3531,
+                "buildId": "e12f05ac64ec44a61a15d6908f3d29b1d6b0b377d416fb516ea0201e4b4f4dc0"
+              }
+            ]
+          ],
+          "samples": [
+            {
+              "route": "/",
+              "viewport": {
+                "width": 412,
+                "height": 823,
+                "dpr": 1.75
+              },
+              "initial": {
+                "bytes": 1204674,
+                "imageBytes": 703442,
+                "afterBytes": 1204674,
+                "lcp": 2268,
+                "cls": 0.8596206570219199,
+                "fcp": 1512
+              },
+              "metrics": {
+                "bytes": 1204674,
+                "imageBytes": 703442,
+                "fcp": 1512,
+                "lcp": 2268,
+                "cls": 0.8596206570219199,
+                "afterBytes": 1204674,
+                "afterImageBytes": 703442,
+                "broken": 0
+              },
+              "runs": [
+                {
+                  "bytes": 1204674,
+                  "imageBytes": 703442,
+                  "fcp": 1524,
+                  "lcp": 2260,
+                  "cls": 0.8596206570219199,
+                  "element": "IMG",
+                  "afterBytes": 1204674,
+                  "afterImageBytes": 703442,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [
+                    "fonts.googleapis.com",
+                    "admin.ryanbalieiro.com"
+                  ],
+                  "issues": [
+                    "script error"
+                  ]
+                },
+                {
+                  "bytes": 1204674,
+                  "imageBytes": 703442,
+                  "fcp": 1512,
+                  "lcp": 2268,
+                  "cls": 0.8594877821560867,
+                  "element": "IMG",
+                  "afterBytes": 1204674,
+                  "afterImageBytes": 703442,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [
+                    "fonts.googleapis.com",
+                    "admin.ryanbalieiro.com"
+                  ],
+                  "issues": [
+                    "script error"
+                  ]
+                },
+                {
+                  "bytes": 1204674,
+                  "imageBytes": 703442,
+                  "fcp": 1500,
+                  "lcp": 2288,
+                  "cls": 0.8598037290592904,
+                  "element": "IMG",
+                  "afterBytes": 1204674,
+                  "afterImageBytes": 703442,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [
+                    "fonts.googleapis.com",
+                    "admin.ryanbalieiro.com"
+                  ],
+                  "issues": [
+                    "script error"
+                  ]
+                }
+              ]
+            },
+            {
+              "route": "/",
+              "viewport": {
+                "width": 1440,
+                "height": 900,
+                "dpr": 1
+              },
+              "initial": {
+                "bytes": 1336910,
+                "imageBytes": 835678,
+                "afterBytes": 1336910,
+                "lcp": 1308,
+                "cls": 0.5365578703703703,
+                "fcp": 1008
+              },
+              "metrics": {
+                "bytes": 1336910,
+                "imageBytes": 835678,
+                "fcp": 1008,
+                "lcp": 1308,
+                "cls": 0.5365578703703703,
+                "afterBytes": 1336910,
+                "afterImageBytes": 835678,
+                "broken": 0
+              },
+              "runs": [
+                {
+                  "bytes": 1336910,
+                  "imageBytes": 835678,
+                  "fcp": 1008,
+                  "lcp": 1308,
+                  "cls": 0.5365609567901234,
+                  "element": "IMG",
+                  "afterBytes": 1336910,
+                  "afterImageBytes": 835678,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [
+                    "fonts.googleapis.com",
+                    "admin.ryanbalieiro.com"
+                  ],
+                  "issues": [
+                    "script error"
+                  ]
+                },
+                {
+                  "bytes": 1336910,
+                  "imageBytes": 835678,
+                  "fcp": 996,
+                  "lcp": 1344,
+                  "cls": 0.5365578703703703,
+                  "element": "IMG",
+                  "afterBytes": 1336910,
+                  "afterImageBytes": 835678,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [
+                    "fonts.googleapis.com",
+                    "admin.ryanbalieiro.com"
+                  ],
+                  "issues": [
+                    "script error"
+                  ]
+                },
+                {
+                  "bytes": 1336910,
+                  "imageBytes": 835678,
+                  "fcp": 1008,
+                  "lcp": 1308,
+                  "cls": 0.5365540123456789,
+                  "element": "IMG",
+                  "afterBytes": 1336910,
+                  "afterImageBytes": 835678,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [
+                    "fonts.googleapis.com",
+                    "admin.ryanbalieiro.com"
+                  ],
+                  "issues": [
+                    "script error"
+                  ]
+                }
+              ]
+            }
+          ],
+          "timing": {
+            "coldMs": 8751,
+            "hotMs": 5023.5,
+            "paired": [
+              {
+                "ms": 8751,
+                "elapsedMs": 8403,
+                "encoded": 112,
+                "cached": 0,
+                "reused": 2,
+                "cachedRejections": 0,
+                "buildId": "1bf0f4634b775879e052100e117cd8272b34413bbbeb6730d177f7d8e13222bb"
+              },
+              {
+                "ms": 5549,
+                "elapsedMs": 5165,
+                "encoded": 0,
+                "cached": 112,
+                "reused": 2,
+                "cachedRejections": 0,
+                "buildId": "1bf0f4634b775879e052100e117cd8272b34413bbbeb6730d177f7d8e13222bb"
+              },
+              {
+                "ms": 5189,
+                "elapsedMs": 4793,
+                "encoded": 0,
+                "cached": 112,
+                "reused": 2,
+                "cachedRejections": 0,
+                "buildId": "1bf0f4634b775879e052100e117cd8272b34413bbbeb6730d177f7d8e13222bb"
+              },
+              {
+                "ms": 4400,
+                "elapsedMs": 4088,
+                "encoded": 0,
+                "cached": 112,
+                "reused": 2,
+                "cachedRejections": 0,
+                "buildId": "1bf0f4634b775879e052100e117cd8272b34413bbbeb6730d177f7d8e13222bb"
+              },
+              {
+                "ms": 4858,
+                "elapsedMs": 4523,
+                "encoded": 0,
+                "cached": 112,
+                "reused": 2,
+                "cachedRejections": 0,
+                "buildId": "1bf0f4634b775879e052100e117cd8272b34413bbbeb6730d177f7d8e13222bb"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sakai",
+      "repo": "primefaces/sakai-vue",
+      "ref": "ec6b6ef53ad4fa7f2861277f50f2d9e236c40372",
+      "builds": [
+        {
+          "mode": "before",
+          "status": "inconclusive",
+          "environment": {
+            "browser": "159.0.8154.6",
+            "platform": "darwin",
+            "arch": "arm64",
+            "base": "/",
+            "viewports": [
+              {
+                "width": 412,
+                "height": 823,
+                "dpr": 1.75
+              },
+              {
+                "width": 1440,
+                "height": 900,
+                "dpr": 1
+              }
+            ],
+            "endpoints": [
+              "/landing"
+            ],
+            "spa": true,
+            "readySelector": "img[alt=\"Hero Image\"]",
+            "network": "local-gzip-v1",
+            "mobile": {
+              "untilWidth": 600,
+              "downBytesSec": 500000,
+              "upBytesSec": 125000,
+              "latencyMs": 80,
+              "cpu": 4
+            }
+          },
+          "hints": {
+            "entryBoosted": false,
+            "criticalFont": null,
+            "priorityImages": 1,
+            "deferredImages": 0,
+            "images": [
+              {
+                "asset": "public/demo/images/landing/screen-1.png",
+                "importer": "src/components/landing/HeroWidget.vue",
+                "priority": "high"
+              }
+            ]
+          },
+          "media": {
+            "files": 23,
+            "sha256": "495dd5f79a75f441ce79f83afc7e38402dc16aeee864bc4c5acf43fa3dc82969"
+          },
+          "normalizedHash": "4eba11645fac6db5d09ac666ecaf8f8f39f0398d516c66df1c9e42bb0185521b",
+          "total": 5923893,
+          "img": 2446452,
+          "batches": [
+            [
+              {
+                "ms": 1530,
+                "encoded": 6,
+                "cached": 0,
+                "reused": 0,
+                "cachedRejections": 0,
+                "elapsedMs": 1111,
+                "buildId": "f907de6e07bca9ca75750ddbf0bbba12ef35305ed867d665150256a96bacc002"
+              },
+              {
+                "ms": 1420,
+                "encoded": 0,
+                "cached": 5,
+                "reused": 0,
+                "cachedRejections": 1,
+                "elapsedMs": 722,
+                "buildId": "f907de6e07bca9ca75750ddbf0bbba12ef35305ed867d665150256a96bacc002"
+              },
+              {
+                "ms": 1478,
+                "encoded": 0,
+                "cached": 5,
+                "reused": 0,
+                "cachedRejections": 1,
+                "elapsedMs": 735,
+                "buildId": "f907de6e07bca9ca75750ddbf0bbba12ef35305ed867d665150256a96bacc002"
+              },
+              {
+                "ms": 1460,
+                "encoded": 0,
+                "cached": 5,
+                "reused": 0,
+                "cachedRejections": 1,
+                "elapsedMs": 752,
+                "buildId": "f907de6e07bca9ca75750ddbf0bbba12ef35305ed867d665150256a96bacc002"
+              }
+            ],
+            [
+              {
+                "ms": 1601,
+                "encoded": 6,
+                "cached": 0,
+                "reused": 0,
+                "cachedRejections": 0,
+                "elapsedMs": 1244,
+                "buildId": "f907de6e07bca9ca75750ddbf0bbba12ef35305ed867d665150256a96bacc002"
+              },
+              {
+                "ms": 1536,
+                "encoded": 0,
+                "cached": 5,
+                "reused": 0,
+                "cachedRejections": 1,
+                "elapsedMs": 873,
+                "buildId": "f907de6e07bca9ca75750ddbf0bbba12ef35305ed867d665150256a96bacc002"
+              },
+              {
+                "ms": 1542,
+                "encoded": 0,
+                "cached": 5,
+                "reused": 0,
+                "cachedRejections": 1,
+                "elapsedMs": 860,
+                "buildId": "f907de6e07bca9ca75750ddbf0bbba12ef35305ed867d665150256a96bacc002"
+              },
+              {
+                "ms": 1501,
+                "encoded": 0,
+                "cached": 5,
+                "reused": 0,
+                "cachedRejections": 1,
+                "elapsedMs": 888,
+                "buildId": "f907de6e07bca9ca75750ddbf0bbba12ef35305ed867d665150256a96bacc002"
+              }
+            ]
+          ],
+          "samples": [
+            {
+              "route": "/landing",
+              "viewport": {
+                "width": 412,
+                "height": 823,
+                "dpr": 1.75
+              },
+              "initial": {
+                "bytes": 1388363,
+                "imageBytes": 1196081,
+                "afterBytes": 1388363,
+                "lcp": 1152,
+                "cls": 0.000040433126480947356,
+                "fcp": 752
+              },
+              "metrics": {
+                "bytes": 1388363,
+                "imageBytes": 1196081,
+                "fcp": 752,
+                "lcp": 1152,
+                "cls": 0.000040433126480947356,
+                "afterBytes": 1388363,
+                "afterImageBytes": 1196081,
+                "broken": 0
+              },
+              "runs": [
+                {
+                  "bytes": 1388363,
+                  "imageBytes": 1196081,
+                  "fcp": 756,
+                  "lcp": 1152,
+                  "cls": 0.000040433126480947356,
+                  "element": "IMG",
+                  "afterBytes": 1388363,
+                  "afterImageBytes": 1196081,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [
+                    "fonts.cdnfonts.com"
+                  ],
+                  "issues": []
+                },
+                {
+                  "bytes": 1388363,
+                  "imageBytes": 1196081,
+                  "fcp": 748,
+                  "lcp": 1144,
+                  "cls": 0.000040433126480947356,
+                  "element": "IMG",
+                  "afterBytes": 1388363,
+                  "afterImageBytes": 1196081,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [
+                    "fonts.cdnfonts.com"
+                  ],
+                  "issues": []
+                },
+                {
+                  "bytes": 1388363,
+                  "imageBytes": 1196081,
+                  "fcp": 752,
+                  "lcp": 1164,
+                  "cls": 0.000040433126480947356,
+                  "element": "IMG",
+                  "afterBytes": 1388363,
+                  "afterImageBytes": 1196081,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [
+                    "fonts.cdnfonts.com"
+                  ],
+                  "issues": []
+                }
+              ]
+            },
+            {
+              "route": "/landing",
+              "viewport": {
+                "width": 1440,
+                "height": 900,
+                "dpr": 1
+              },
+              "initial": {
+                "bytes": 1388363,
+                "imageBytes": 1196081,
+                "afterBytes": 1388363,
+                "lcp": 112,
+                "cls": 0.15008680555555556,
+                "fcp": 100
+              },
+              "metrics": {
+                "bytes": 1388363,
+                "imageBytes": 1196081,
+                "fcp": 100,
+                "lcp": 112,
+                "cls": 0.15008680555555556,
+                "afterBytes": 1388363,
+                "afterImageBytes": 1196081,
+                "broken": 0
+              },
+              "runs": [
+                {
+                  "bytes": 1388363,
+                  "imageBytes": 1196081,
+                  "fcp": 100,
+                  "lcp": 100,
+                  "cls": 0,
+                  "element": "IMG",
+                  "afterBytes": 1388363,
+                  "afterImageBytes": 1196081,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [
+                    "fonts.cdnfonts.com"
+                  ],
+                  "issues": []
+                },
+                {
+                  "bytes": 1388363,
+                  "imageBytes": 1196081,
+                  "fcp": 100,
+                  "lcp": 112,
+                  "cls": 0.15008680555555556,
+                  "element": "IMG",
+                  "afterBytes": 1388363,
+                  "afterImageBytes": 1196081,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [
+                    "fonts.cdnfonts.com"
+                  ],
+                  "issues": []
+                },
+                {
+                  "bytes": 1388363,
+                  "imageBytes": 1196081,
+                  "fcp": 108,
+                  "lcp": 112,
+                  "cls": 0.15008680555555556,
+                  "element": "IMG",
+                  "afterBytes": 1388363,
+                  "afterImageBytes": 1196081,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [
+                    "fonts.cdnfonts.com"
+                  ],
+                  "issues": []
+                }
+              ]
+            }
+          ],
+          "timing": {
+            "coldMs": 1676,
+            "hotMs": 1659,
+            "paired": [
+              {
+                "ms": 1676,
+                "elapsedMs": 1311,
+                "encoded": 6,
+                "cached": 0,
+                "reused": 0,
+                "cachedRejections": 0,
+                "buildId": "f907de6e07bca9ca75750ddbf0bbba12ef35305ed867d665150256a96bacc002"
+              },
+              {
+                "ms": 1741,
+                "elapsedMs": 1151,
+                "encoded": 0,
+                "cached": 5,
+                "reused": 0,
+                "cachedRejections": 1,
+                "buildId": "f907de6e07bca9ca75750ddbf0bbba12ef35305ed867d665150256a96bacc002"
+              },
+              {
+                "ms": 1822,
+                "elapsedMs": 1089,
+                "encoded": 0,
+                "cached": 5,
+                "reused": 0,
+                "cachedRejections": 1,
+                "buildId": "f907de6e07bca9ca75750ddbf0bbba12ef35305ed867d665150256a96bacc002"
+              },
+              {
+                "ms": 1577,
+                "elapsedMs": 905,
+                "encoded": 0,
+                "cached": 5,
+                "reused": 0,
+                "cachedRejections": 1,
+                "buildId": "f907de6e07bca9ca75750ddbf0bbba12ef35305ed867d665150256a96bacc002"
+              },
+              {
+                "ms": 1567,
+                "elapsedMs": 951,
+                "encoded": 0,
+                "cached": 5,
+                "reused": 0,
+                "cachedRejections": 1,
+                "buildId": "f907de6e07bca9ca75750ddbf0bbba12ef35305ed867d665150256a96bacc002"
+              }
+            ]
+          }
+        },
+        {
+          "mode": "final",
+          "status": "inconclusive",
+          "environment": {
+            "browser": "159.0.8154.6",
+            "platform": "darwin",
+            "arch": "arm64",
+            "base": "/",
+            "viewports": [
+              {
+                "width": 412,
+                "height": 823,
+                "dpr": 1.75
+              },
+              {
+                "width": 1440,
+                "height": 900,
+                "dpr": 1
+              }
+            ],
+            "endpoints": [
+              "/landing"
+            ],
+            "spa": true,
+            "readySelector": "img[alt=\"Hero Image\"]",
+            "network": "local-gzip-v1",
+            "mobile": {
+              "untilWidth": 600,
+              "downBytesSec": 500000,
+              "upBytesSec": 125000,
+              "latencyMs": 80,
+              "cpu": 4
+            }
+          },
+          "hints": {
+            "entryBoosted": false,
+            "criticalFont": null,
+            "priorityImages": 1,
+            "deferredImages": 0,
+            "images": [
+              {
+                "asset": "public/demo/images/landing/screen-1.png",
+                "importer": "src/components/landing/HeroWidget.vue",
+                "priority": "high"
+              }
+            ]
+          },
+          "media": {
+            "files": 23,
+            "sha256": "495dd5f79a75f441ce79f83afc7e38402dc16aeee864bc4c5acf43fa3dc82969"
+          },
+          "normalizedHash": "4eba11645fac6db5d09ac666ecaf8f8f39f0398d516c66df1c9e42bb0185521b",
+          "total": 5923893,
+          "img": 2446452,
+          "batches": [
+            [
+              {
+                "ms": 1453,
+                "encoded": 6,
+                "cached": 0,
+                "reused": 0,
+                "cachedRejections": 0,
+                "elapsedMs": 1017,
+                "buildId": "f907de6e07bca9ca75750ddbf0bbba12ef35305ed867d665150256a96bacc002"
+              },
+              {
+                "ms": 1435,
+                "encoded": 0,
+                "cached": 5,
+                "reused": 0,
+                "cachedRejections": 1,
+                "elapsedMs": 812,
+                "buildId": "f907de6e07bca9ca75750ddbf0bbba12ef35305ed867d665150256a96bacc002"
+              },
+              {
+                "ms": 1461,
+                "encoded": 0,
+                "cached": 5,
+                "reused": 0,
+                "cachedRejections": 1,
+                "elapsedMs": 753,
+                "buildId": "f907de6e07bca9ca75750ddbf0bbba12ef35305ed867d665150256a96bacc002"
+              },
+              {
+                "ms": 1513,
+                "encoded": 0,
+                "cached": 5,
+                "reused": 0,
+                "cachedRejections": 1,
+                "elapsedMs": 750,
+                "buildId": "f907de6e07bca9ca75750ddbf0bbba12ef35305ed867d665150256a96bacc002"
+              }
+            ],
+            [
+              {
+                "ms": 1580,
+                "encoded": 6,
+                "cached": 0,
+                "reused": 0,
+                "cachedRejections": 0,
+                "elapsedMs": 1177,
+                "buildId": "f907de6e07bca9ca75750ddbf0bbba12ef35305ed867d665150256a96bacc002"
+              },
+              {
+                "ms": 1442,
+                "encoded": 0,
+                "cached": 5,
+                "reused": 0,
+                "cachedRejections": 1,
+                "elapsedMs": 798,
+                "buildId": "f907de6e07bca9ca75750ddbf0bbba12ef35305ed867d665150256a96bacc002"
+              },
+              {
+                "ms": 1498,
+                "encoded": 0,
+                "cached": 5,
+                "reused": 0,
+                "cachedRejections": 1,
+                "elapsedMs": 800,
+                "buildId": "f907de6e07bca9ca75750ddbf0bbba12ef35305ed867d665150256a96bacc002"
+              },
+              {
+                "ms": 1608,
+                "encoded": 0,
+                "cached": 5,
+                "reused": 0,
+                "cachedRejections": 1,
+                "elapsedMs": 997,
+                "buildId": "f907de6e07bca9ca75750ddbf0bbba12ef35305ed867d665150256a96bacc002"
+              }
+            ]
+          ],
+          "samples": [
+            {
+              "route": "/landing",
+              "viewport": {
+                "width": 412,
+                "height": 823,
+                "dpr": 1.75
+              },
+              "initial": {
+                "bytes": 1388363,
+                "imageBytes": 1196081,
+                "afterBytes": 1388363,
+                "lcp": 1192,
+                "cls": 0.000040433126480947356,
+                "fcp": 804
+              },
+              "metrics": {
+                "bytes": 1388363,
+                "imageBytes": 1196081,
+                "fcp": 804,
+                "lcp": 1192,
+                "cls": 0.000040433126480947356,
+                "afterBytes": 1388363,
+                "afterImageBytes": 1196081,
+                "broken": 0
+              },
+              "runs": [
+                {
+                  "bytes": 1388363,
+                  "imageBytes": 1196081,
+                  "fcp": 804,
+                  "lcp": 1192,
+                  "cls": 0.000040433126480947356,
+                  "element": "IMG",
+                  "afterBytes": 1388363,
+                  "afterImageBytes": 1196081,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [
+                    "fonts.cdnfonts.com"
+                  ],
+                  "issues": []
+                },
+                {
+                  "bytes": 1388363,
+                  "imageBytes": 1196081,
+                  "fcp": 800,
+                  "lcp": 1192,
+                  "cls": 0.000040433126480947356,
+                  "element": "IMG",
+                  "afterBytes": 1388363,
+                  "afterImageBytes": 1196081,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [
+                    "fonts.cdnfonts.com"
+                  ],
+                  "issues": []
+                },
+                {
+                  "bytes": 1388363,
+                  "imageBytes": 1196081,
+                  "fcp": 824,
+                  "lcp": 1204,
+                  "cls": 0.000040433126480947356,
+                  "element": "IMG",
+                  "afterBytes": 1388363,
+                  "afterImageBytes": 1196081,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [
+                    "fonts.cdnfonts.com"
+                  ],
+                  "issues": []
+                }
+              ]
+            },
+            {
+              "route": "/landing",
+              "viewport": {
+                "width": 1440,
+                "height": 900,
+                "dpr": 1
+              },
+              "initial": {
+                "bytes": 1388363,
+                "imageBytes": 1196081,
+                "afterBytes": 1388363,
+                "lcp": 112,
+                "cls": 0.15008680555555556,
+                "fcp": 96
+              },
+              "metrics": {
+                "bytes": 1388363,
+                "imageBytes": 1196081,
+                "fcp": 96,
+                "lcp": 112,
+                "cls": 0.15008680555555556,
+                "afterBytes": 1388363,
+                "afterImageBytes": 1196081,
+                "broken": 0
+              },
+              "runs": [
+                {
+                  "bytes": 1388363,
+                  "imageBytes": 1196081,
+                  "fcp": 92,
+                  "lcp": 96,
+                  "cls": 0.15008680555555556,
+                  "element": "IMG",
+                  "afterBytes": 1388363,
+                  "afterImageBytes": 1196081,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [
+                    "fonts.cdnfonts.com"
+                  ],
+                  "issues": []
+                },
+                {
+                  "bytes": 1388363,
+                  "imageBytes": 1196081,
+                  "fcp": 96,
+                  "lcp": 116,
+                  "cls": 0.15008680555555556,
+                  "element": "IMG",
+                  "afterBytes": 1388363,
+                  "afterImageBytes": 1196081,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [
+                    "fonts.cdnfonts.com"
+                  ],
+                  "issues": []
+                },
+                {
+                  "bytes": 1388363,
+                  "imageBytes": 1196081,
+                  "fcp": 100,
+                  "lcp": 112,
+                  "cls": 0.15008680555555556,
+                  "element": "IMG",
+                  "afterBytes": 1388363,
+                  "afterImageBytes": 1196081,
+                  "stable": true,
+                  "broken": 0,
+                  "duplicatePaths": [],
+                  "blocked": [
+                    "fonts.cdnfonts.com"
+                  ],
+                  "issues": []
+                }
+              ]
+            }
+          ],
+          "timing": {
+            "coldMs": 1648,
+            "hotMs": 1658,
+            "paired": [
+              {
+                "ms": 1648,
+                "elapsedMs": 1246,
+                "encoded": 6,
+                "cached": 0,
+                "reused": 0,
+                "cachedRejections": 0,
+                "buildId": "f907de6e07bca9ca75750ddbf0bbba12ef35305ed867d665150256a96bacc002"
+              },
+              {
+                "ms": 1633,
+                "elapsedMs": 993,
+                "encoded": 0,
+                "cached": 5,
+                "reused": 0,
+                "cachedRejections": 1,
+                "buildId": "f907de6e07bca9ca75750ddbf0bbba12ef35305ed867d665150256a96bacc002"
+              },
+              {
+                "ms": 1674,
+                "elapsedMs": 1008,
+                "encoded": 0,
+                "cached": 5,
+                "reused": 0,
+                "cachedRejections": 1,
+                "buildId": "f907de6e07bca9ca75750ddbf0bbba12ef35305ed867d665150256a96bacc002"
+              },
+              {
+                "ms": 1672,
+                "elapsedMs": 1043,
+                "encoded": 0,
+                "cached": 5,
+                "reused": 0,
+                "cachedRejections": 1,
+                "buildId": "f907de6e07bca9ca75750ddbf0bbba12ef35305ed867d665150256a96bacc002"
+              },
+              {
+                "ms": 1644,
+                "elapsedMs": 986,
+                "encoded": 0,
+                "cached": 5,
+                "reused": 0,
+                "cachedRejections": 1,
+                "buildId": "f907de6e07bca9ca75750ddbf0bbba12ef35305ed867d665150256a96bacc002"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "proof": [
+    {
+      "engine": "chromium",
+      "width": 360,
+      "dpr": 2,
+      "script": "high",
+      "priority": "high",
+      "reading": true,
+      "positions": [
+        3243,
+        4062
+      ],
+      "heights": [
+        289,
+        273
+      ],
+      "after": [
+        289,
+        273
+      ],
+      "loaded": [
+        true,
+        false
+      ],
+      "counts": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "imageCount": 3
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "dpr": 3,
+      "script": "high",
+      "priority": "high",
+      "reading": true,
+      "positions": [
+        3163,
+        4011
+      ],
+      "heights": [
+        317,
+        300
+      ],
+      "after": [
+        317,
+        300
+      ],
+      "loaded": [
+        true,
+        false
+      ],
+      "counts": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "imageCount": 3
+    },
+    {
+      "engine": "chromium",
+      "width": 412,
+      "dpr": 1.75,
+      "script": "high",
+      "priority": "high",
+      "reading": true,
+      "positions": [
+        3131,
+        3999
+      ],
+      "heights": [
+        337,
+        319
+      ],
+      "after": [
+        337,
+        319
+      ],
+      "loaded": [
+        true,
+        true
+      ],
+      "counts": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "imageCount": 3
+    },
+    {
+      "engine": "chromium",
+      "width": 480,
+      "dpr": 2,
+      "script": "high",
+      "priority": "high",
+      "reading": true,
+      "positions": [
+        3184,
+        4114
+      ],
+      "heights": [
+        400,
+        379
+      ],
+      "after": [
+        400,
+        379
+      ],
+      "loaded": [
+        true,
+        false
+      ],
+      "counts": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "imageCount": 3
+    },
+    {
+      "engine": "chromium",
+      "width": 481,
+      "dpr": 2,
+      "script": "high",
+      "priority": "high",
+      "reading": true,
+      "positions": [
+        3185,
+        4116
+      ],
+      "heights": [
+        401,
+        379
+      ],
+      "after": [
+        401,
+        379
+      ],
+      "loaded": [
+        true,
+        false
+      ],
+      "counts": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "imageCount": 3
+    },
+    {
+      "engine": "chromium",
+      "width": 768,
+      "dpr": 1,
+      "script": "high",
+      "priority": "high",
+      "reading": true,
+      "positions": [
+        3198,
+        4324
+      ],
+      "heights": [
+        593,
+        561
+      ],
+      "after": [
+        593,
+        561
+      ],
+      "loaded": [
+        true,
+        false
+      ],
+      "counts": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "imageCount": 3
+    },
+    {
+      "engine": "chromium",
+      "width": 1440,
+      "dpr": 1,
+      "script": "high",
+      "priority": "high",
+      "reading": true,
+      "positions": [
+        1637,
+        2354
+      ],
+      "heights": [
+        589,
+        557
+      ],
+      "after": [
+        589,
+        557
+      ],
+      "loaded": [
+        true,
+        true
+      ],
+      "counts": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "imageCount": 3
+    },
+    {
+      "engine": "webkit",
+      "width": 360,
+      "dpr": 2,
+      "script": "high",
+      "priority": "high",
+      "reading": true,
+      "positions": [
+        3243,
+        4062
+      ],
+      "heights": [
+        289,
+        273
+      ],
+      "after": [
+        289,
+        273
+      ],
+      "loaded": [
+        false,
+        false
+      ],
+      "counts": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "imageCount": 3
+    },
+    {
+      "engine": "webkit",
+      "width": 390,
+      "dpr": 3,
+      "script": "high",
+      "priority": "high",
+      "reading": true,
+      "positions": [
+        3163,
+        4011
+      ],
+      "heights": [
+        317,
+        300
+      ],
+      "after": [
+        317,
+        300
+      ],
+      "loaded": [
+        false,
+        false
+      ],
+      "counts": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "imageCount": 3
+    },
+    {
+      "engine": "webkit",
+      "width": 412,
+      "dpr": 1.75,
+      "script": "high",
+      "priority": "high",
+      "reading": true,
+      "positions": [
+        3131,
+        3999
+      ],
+      "heights": [
+        337,
+        319
+      ],
+      "after": [
+        337,
+        319
+      ],
+      "loaded": [
+        false,
+        false
+      ],
+      "counts": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "imageCount": 3
+    },
+    {
+      "engine": "webkit",
+      "width": 480,
+      "dpr": 2,
+      "script": "high",
+      "priority": "high",
+      "reading": true,
+      "positions": [
+        3184,
+        4114
+      ],
+      "heights": [
+        400,
+        379
+      ],
+      "after": [
+        400,
+        379
+      ],
+      "loaded": [
+        false,
+        false
+      ],
+      "counts": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "imageCount": 3
+    },
+    {
+      "engine": "webkit",
+      "width": 481,
+      "dpr": 2,
+      "script": "high",
+      "priority": "high",
+      "reading": true,
+      "positions": [
+        3185,
+        4116
+      ],
+      "heights": [
+        401,
+        379
+      ],
+      "after": [
+        401,
+        379
+      ],
+      "loaded": [
+        false,
+        false
+      ],
+      "counts": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "imageCount": 3
+    },
+    {
+      "engine": "webkit",
+      "width": 768,
+      "dpr": 1,
+      "script": "high",
+      "priority": "high",
+      "reading": true,
+      "positions": [
+        3198,
+        4324
+      ],
+      "heights": [
+        593,
+        561
+      ],
+      "after": [
+        593,
+        561
+      ],
+      "loaded": [
+        false,
+        false
+      ],
+      "counts": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "imageCount": 3
+    },
+    {
+      "engine": "webkit",
+      "width": 1440,
+      "dpr": 1,
+      "script": "high",
+      "priority": "high",
+      "reading": true,
+      "positions": [
+        1637,
+        2354
+      ],
+      "heights": [
+        589,
+        557
+      ],
+      "after": [
+        589,
+        557
+      ],
+      "loaded": [
+        true,
+        false
+      ],
+      "counts": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "imageCount": 3
+    }
+  ],
+  "webkitFonts": [
+    {
+      "mode": "default",
+      "seen": [
+        [
+          "400",
+          "cors",
+          "font",
+          200
+        ],
+        [
+          "600",
+          "no-cors",
+          "font",
+          200
+        ],
+        [
+          "500",
+          "no-cors",
+          "font",
+          200
+        ]
+      ],
+      "requests": [
+        [
+          "link",
+          8184,
+          7884
+        ]
+      ]
+    },
+    {
+      "mode": "default-vary",
+      "seen": [
+        [
+          "400",
+          "cors",
+          "font",
+          200
+        ],
+        [
+          "400",
+          "no-cors",
+          "font",
+          200
+        ],
+        [
+          "600",
+          "no-cors",
+          "font",
+          200
+        ],
+        [
+          "500",
+          "no-cors",
+          "font",
+          200
+        ]
+      ],
+      "requests": [
+        [
+          "link",
+          8184,
+          7884
+        ],
+        [
+          "css",
+          8184,
+          7884
+        ]
+      ]
+    },
+    {
+      "mode": "default-vary-allow",
+      "seen": [
+        [
+          "400",
+          "cors",
+          "font",
+          200
+        ],
+        [
+          "400",
+          "no-cors",
+          "font",
+          200
+        ],
+        [
+          "600",
+          "no-cors",
+          "font",
+          200
+        ],
+        [
+          "500",
+          "no-cors",
+          "font",
+          200
+        ]
+      ],
+      "requests": [
+        [
+          "link",
+          8184,
+          7884
+        ],
+        [
+          "css",
+          8184,
+          7884
+        ]
+      ]
+    },
+    {
+      "mode": "default-allow",
+      "seen": [
+        [
+          "400",
+          "cors",
+          "font",
+          200
+        ],
+        [
+          "600",
+          "no-cors",
+          "font",
+          200
+        ],
+        [
+          "500",
+          "no-cors",
+          "font",
+          200
+        ]
+      ],
+      "requests": [
+        [
+          "link",
+          8184,
+          7884
+        ]
+      ]
+    },
+    {
+      "mode": "default-vary-cached",
+      "seen": [
+        [
+          "400",
+          "cors",
+          "font",
+          200
+        ],
+        [
+          "400",
+          "no-cors",
+          "font",
+          200
+        ],
+        [
+          "600",
+          "no-cors",
+          "font",
+          200
+        ],
+        [
+          "500",
+          "no-cors",
+          "font",
+          200
+        ]
+      ],
+      "requests": [
+        [
+          "link",
+          8184,
+          7884
+        ],
+        [
+          "css",
+          8184,
+          7884
+        ]
+      ]
+    },
+    {
+      "mode": "default-vary-revalidate",
+      "seen": [
+        [
+          "400",
+          "cors",
+          "font",
+          200
+        ],
+        [
+          "400",
+          "no-cors",
+          "font",
+          200
+        ],
+        [
+          "600",
+          "no-cors",
+          "font",
+          200
+        ],
+        [
+          "500",
+          "no-cors",
+          "font",
+          200
+        ]
+      ],
+      "requests": [
+        [
+          "link",
+          8184,
+          7884
+        ],
+        [
+          "css",
+          8184,
+          7884
+        ]
+      ]
+    },
+    {
+      "mode": "attr-vary",
+      "seen": [
+        [
+          "400",
+          "cors",
+          "font",
+          200
+        ],
+        [
+          "400",
+          "no-cors",
+          "font",
+          200
+        ],
+        [
+          "600",
+          "no-cors",
+          "font",
+          200
+        ],
+        [
+          "500",
+          "no-cors",
+          "font",
+          200
+        ]
+      ],
+      "requests": [
+        [
+          "link",
+          8184,
+          7884
+        ],
+        [
+          "css",
+          8184,
+          7884
+        ]
+      ]
+    },
+    {
+      "mode": "nocors-vary",
+      "seen": [
+        [
+          "400",
+          "no-cors",
+          "font",
+          200
+        ],
+        [
+          "600",
+          "no-cors",
+          "font",
+          200
+        ],
+        [
+          "500",
+          "no-cors",
+          "font",
+          200
+        ]
+      ],
+      "requests": [
+        [
+          "link",
+          8184,
+          7884
+        ]
+      ]
+    },
+    {
+      "mode": "none-vary",
+      "seen": [
+        [
+          "400",
+          "no-cors",
+          "font",
+          200
+        ],
+        [
+          "600",
+          "no-cors",
+          "font",
+          200
+        ],
+        [
+          "500",
+          "no-cors",
+          "font",
+          200
+        ]
+      ],
+      "requests": [
+        [
+          "css",
+          8184,
+          7884
+        ]
+      ]
+    }
+  ],
+  "p5Comparison": [
+    {
+      "mode": "P5",
+      "bytes": 978185,
+      "imageBytes": 870849,
+      "fcp": 488,
+      "lcp": 2308,
+      "cls": 0.0023791911251859403,
+      "afterBytes": 978185,
+      "stable": true,
+      "duplicatePaths": [],
+      "broken": 0
+    },
+    {
+      "mode": "P7",
+      "bytes": 456921,
+      "imageBytes": 349491,
+      "fcp": 500,
+      "lcp": 1288,
+      "cls": 0,
+      "afterBytes": 978279,
+      "stable": true,
+      "duplicatePaths": [],
+      "broken": 0
+    },
+    {
+      "mode": "P7",
+      "bytes": 456921,
+      "imageBytes": 349491,
+      "fcp": 504,
+      "lcp": 1292,
+      "cls": 0,
+      "afterBytes": 978279,
+      "stable": true,
+      "duplicatePaths": [],
+      "broken": 0
+    },
+    {
+      "mode": "P5",
+      "bytes": 978185,
+      "imageBytes": 870849,
+      "fcp": 496,
+      "lcp": 2312,
+      "cls": 0.0023791911251859403,
+      "afterBytes": 978185,
+      "stable": true,
+      "duplicatePaths": [],
+      "broken": 0
+    },
+    {
+      "mode": "P5",
+      "bytes": 978185,
+      "imageBytes": 870849,
+      "fcp": 488,
+      "lcp": 2304,
+      "cls": 0.0023791911251859403,
+      "afterBytes": 978185,
+      "stable": true,
+      "duplicatePaths": [],
+      "broken": 0
+    },
+    {
+      "mode": "P7",
+      "bytes": 456921,
+      "imageBytes": 349491,
+      "fcp": 500,
+      "lcp": 1292,
+      "cls": 0,
+      "afterBytes": 978279,
+      "stable": true,
+      "duplicatePaths": [],
+      "broken": 0
+    }
+  ]
+}

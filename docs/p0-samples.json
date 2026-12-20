@@ -1,0 +1,2373 @@
+{
+  "platform": "macOS arm64",
+  "node": "v22.22.2",
+  "vite": "8.4.4",
+  "react": "19.3.1",
+  "vue": "3.5.48",
+  "sharp": "0.35.6",
+  "modes": [
+    "vite",
+    "mvp",
+    "p0"
+  ],
+  "sites": [
+    {
+      "name": "HooBank",
+      "repo": "adrianhajdin/project_hoobank",
+      "ref": "54887f678438f5196d692de2a42727c2332e8e38",
+      "builds": [
+        {
+          "mode": "vite",
+          "outputBytes": 2697708,
+          "imageFilesBytes": 2358426,
+          "buildMs": [
+            420,
+            414,
+            475
+          ],
+          "optimized": 0,
+          "prunedBytes": 0,
+          "forwarded": 0,
+          "status": "passed",
+          "environment": {
+            "browser": "159.0.8154.6",
+            "platform": "darwin",
+            "arch": "arm64",
+            "base": "/",
+            "viewports": [
+              {
+                "width": 412,
+                "height": 823,
+                "dpr": 1.75
+              },
+              {
+                "width": 1440,
+                "height": 900,
+                "dpr": 1
+              }
+            ],
+            "endpoints": [
+              "/"
+            ],
+            "spa": false,
+            "network": "local-gzip-v1",
+            "mobile": {
+              "untilWidth": 600,
+              "downBytesSec": 500000,
+              "upBytesSec": 125000,
+              "latencyMs": 80,
+              "cpu": 4
+            }
+          },
+          "pages": [
+            {
+              "viewport": {
+                "width": 412,
+                "height": 823,
+                "dpr": 1.75
+              },
+              "metrics": {
+                "bytes": 2439930,
+                "imageBytes": 2333383,
+                "afterBytes": 2439930,
+                "lcp": 5248,
+                "cls": 0.0023791911251859403,
+                "fcp": 460
+              },
+              "observed": true,
+              "samples": [
+                {
+                  "bytes": 2439930,
+                  "imageBytes": 2333383,
+                  "afterBytes": 2439930,
+                  "afterImageBytes": 2333383,
+                  "fcp": 472,
+                  "lcp": 5252,
+                  "element": "IMG",
+                  "cls": 0.0023791911251859403,
+                  "images": 28,
+                  "brokenLocal": 0,
+                  "blocked": [],
+                  "issues": [],
+                  "stable": true
+                },
+                {
+                  "bytes": 2439930,
+                  "imageBytes": 2333383,
+                  "afterBytes": 2439930,
+                  "afterImageBytes": 2333383,
+                  "fcp": 456,
+                  "lcp": 5244,
+                  "element": "IMG",
+                  "cls": 0.0023791911251859403,
+                  "images": 28,
+                  "brokenLocal": 0,
+                  "blocked": [],
+                  "issues": [],
+                  "stable": true
+                },
+                {
+                  "bytes": 2439930,
+                  "imageBytes": 2333383,
+                  "afterBytes": 2439930,
+                  "afterImageBytes": 2333383,
+                  "fcp": 460,
+                  "lcp": 5248,
+                  "element": "IMG",
+                  "cls": 0.0023791911251859403,
+                  "images": 28,
+                  "brokenLocal": 0,
+                  "blocked": [],
+                  "issues": [],
+                  "stable": true
+                }
+              ]
+            },
+            {
+              "viewport": {
+                "width": 1440,
+                "height": 900,
+                "dpr": 1
+              },
+              "metrics": {
+                "bytes": 2439930,
+                "imageBytes": 2333383,
+                "afterBytes": 2439930,
+                "lcp": 80,
+                "cls": 0.002522752717362183,
+                "fcp": 76
+              },
+              "observed": true,
+              "samples": [
+                {
+                  "bytes": 2439930,
+                  "imageBytes": 2333383,
+                  "afterBytes": 2439930,
+                  "afterImageBytes": 2333383,
+                  "fcp": 60,
+                  "lcp": 80,
+                  "element": "IMG",
+                  "cls": 0.10076233283567496,
+                  "images": 28,
+                  "brokenLocal": 0,
+                  "blocked": [],
+                  "issues": [],
+                  "stable": true
+                },
+                {
+                  "bytes": 2439930,
+                  "imageBytes": 2333383,
+                  "afterBytes": 2439930,
+                  "afterImageBytes": 2333383,
+                  "fcp": 76,
+                  "lcp": 96,
+                  "element": "IMG",
+                  "cls": 0.002522752717362183,
+                  "images": 28,
+                  "brokenLocal": 0,
+                  "blocked": [],
+                  "issues": [],
+                  "stable": true
+                },
+                {
+                  "bytes": 2439930,
+                  "imageBytes": 2333383,
+                  "afterBytes": 2439930,
+                  "afterImageBytes": 2333383,
+                  "fcp": 76,
+                  "lcp": 76,
+                  "element": "IMG",
+                  "cls": 0.002522752717362183,
+                  "images": 28,
+                  "brokenLocal": 0,
+                  "blocked": [],
+                  "issues": [],
+                  "stable": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "mode": "mvp",
+          "outputBytes": 4193686,
+          "imageFilesBytes": 3854224,
+          "buildMs": [
+            564,
+            592,
+            585
+          ],
+          "optimized": 3,
+          "prunedBytes": 0,
+          "forwarded": 0,
+          "buildId": "79cb9d6449d4d98f85205e45b0b58c0d97f838c39d43442a0b005ed94678f05d",
+          "status": "passed",
+          "environment": {
+            "browser": "159.0.8154.6",
+            "platform": "darwin",
+            "arch": "arm64",
+            "base": "/",
+            "viewports": [
+              {
+                "width": 412,
+                "height": 823,
+                "dpr": 1.75
+              },
+              {
+                "width": 1440,
+                "height": 900,
+                "dpr": 1
+              }
+            ],
+            "endpoints": [
+              "/"
+            ],
+            "spa": false,
+            "network": "local-gzip-v1",
+            "mobile": {
+              "untilWidth": 600,
+              "downBytesSec": 500000,
+              "upBytesSec": 125000,
+              "latencyMs": 80,
+              "cpu": 4
+            }
+          },
+          "pages": [
+            {
+              "viewport": {
+                "width": 412,
+                "height": 823,
+                "dpr": 1.75
+              },
+              "metrics": {
+                "bytes": 1683197,
+                "imageBytes": 1576493,
+                "afterBytes": 1683197,
+                "lcp": 3736,
+                "cls": 0.0023791911251859403,
+                "fcp": 464
+              },
+              "observed": true,
+              "samples": [
+                {
+                  "bytes": 1683197,
+                  "imageBytes": 1576493,
+                  "afterBytes": 1683197,
+                  "afterImageBytes": 1576493,
+                  "fcp": 464,
+                  "lcp": 3736,
+                  "element": "IMG",
+                  "cls": 0.0023791911251859403,
+                  "images": 28,
+                  "brokenLocal": 0,
+                  "blocked": [],
+                  "issues": [],
+                  "stable": true
+                },
+                {
+                  "bytes": 1683197,
+                  "imageBytes": 1576493,
+                  "afterBytes": 1683197,
+                  "afterImageBytes": 1576493,
+                  "fcp": 464,
+                  "lcp": 3740,
+                  "element": "IMG",
+                  "cls": 0.0023791911251859403,
+                  "images": 28,
+                  "brokenLocal": 0,
+                  "blocked": [],
+                  "issues": [],
+                  "stable": true
+                },
+                {
+                  "bytes": 1683197,
+                  "imageBytes": 1576493,
+                  "afterBytes": 1683197,
+                  "afterImageBytes": 1576493,
+                  "fcp": 464,
+                  "lcp": 3736,
+                  "element": "IMG",
+                  "cls": 0.0023791911251859403,
+                  "images": 28,
+                  "brokenLocal": 0,
+                  "blocked": [],
+                  "issues": [],
+                  "stable": true
+                }
+              ]
+            },
+            {
+              "viewport": {
+                "width": 1440,
+                "height": 900,
+                "dpr": 1
+              },
+              "metrics": {
+                "bytes": 1683197,
+                "imageBytes": 1576493,
+                "afterBytes": 1683197,
+                "lcp": 104,
+                "cls": 0.002522752717362183,
+                "fcp": 104
+              },
+              "observed": true,
+              "samples": [
+                {
+                  "bytes": 1683197,
+                  "imageBytes": 1576493,
+                  "afterBytes": 1683197,
+                  "afterImageBytes": 1576493,
+                  "fcp": 56,
+                  "lcp": 84,
+                  "element": "IMG",
+                  "cls": 0.10076233283567496,
+                  "images": 28,
+                  "brokenLocal": 0,
+                  "blocked": [],
+                  "issues": [],
+                  "stable": true
+                },
+                {
+                  "bytes": 1683197,
+                  "imageBytes": 1576493,
+                  "afterBytes": 1683197,
+                  "afterImageBytes": 1576493,
+                  "fcp": 104,
+                  "lcp": 104,
+                  "element": "IMG",
+                  "cls": 0.002522752717362183,
+                  "images": 28,
+                  "brokenLocal": 0,
+                  "blocked": [],
+                  "issues": [],
+                  "stable": true
+                },
+                {
+                  "bytes": 1683197,
+                  "imageBytes": 1576493,
+                  "afterBytes": 1683197,
+                  "afterImageBytes": 1576493,
+                  "fcp": 108,
+                  "lcp": 108,
+                  "element": "IMG",
+                  "cls": 0.002522752717362183,
+                  "images": 28,
+                  "brokenLocal": 0,
+                  "blocked": [],
+                  "issues": [],
+                  "stable": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "mode": "p0",
+          "outputBytes": 1940998,
+          "imageFilesBytes": 1601536,
+          "buildMs": [
+            647,
+            621,
+            637
+          ],
+          "optimized": 3,
+          "prunedBytes": 2252688,
+          "forwarded": 0,
+          "buildId": "7811d79d56a22c412f2863e92b17f361a3a2d257a9478abe20c351743ef45497",
+          "status": "passed",
+          "environment": {
+            "browser": "159.0.8154.6",
+            "platform": "darwin",
+            "arch": "arm64",
+            "base": "/",
+            "viewports": [
+              {
+                "width": 412,
+                "height": 823,
+                "dpr": 1.75
+              },
+              {
+                "width": 1440,
+                "height": 900,
+                "dpr": 1
+              }
+            ],
+            "endpoints": [
+              "/"
+            ],
+            "spa": false,
+            "network": "local-gzip-v1",
+            "mobile": {
+              "untilWidth": 600,
+              "downBytesSec": 500000,
+              "upBytesSec": 125000,
+              "latencyMs": 80,
+              "cpu": 4
+            }
+          },
+          "pages": [
+            {
+              "viewport": {
+                "width": 412,
+                "height": 823,
+                "dpr": 1.75
+              },
+              "metrics": {
+                "bytes": 1683197,
+                "imageBytes": 1576493,
+                "afterBytes": 1683197,
+                "lcp": 3740,
+                "cls": 0.0023791911251859403,
+                "fcp": 468
+              },
+              "observed": true,
+              "samples": [
+                {
+                  "bytes": 1683197,
+                  "imageBytes": 1576493,
+                  "afterBytes": 1683197,
+                  "afterImageBytes": 1576493,
+                  "fcp": 468,
+                  "lcp": 3740,
+                  "element": "IMG",
+                  "cls": 0.0023791911251859403,
+                  "images": 28,
+                  "brokenLocal": 0,
+                  "blocked": [],
+                  "issues": [],
+                  "stable": true
+                },
+                {
+                  "bytes": 1683197,
+                  "imageBytes": 1576493,
+                  "afterBytes": 1683197,
+                  "afterImageBytes": 1576493,
+                  "fcp": 448,
+                  "lcp": 3728,
+                  "element": "IMG",
+                  "cls": 0.0023791911251859403,
+                  "images": 28,
+                  "brokenLocal": 0,
+                  "blocked": [],
+                  "issues": [],
+                  "stable": true
+                },
+                {
+                  "bytes": 1683197,
+                  "imageBytes": 1576493,
+                  "afterBytes": 1683197,
+                  "afterImageBytes": 1576493,
+                  "fcp": 472,
+                  "lcp": 3740,
+                  "element": "IMG",
+                  "cls": 0.0023791911251859403,
+                  "images": 28,
+                  "brokenLocal": 0,
+                  "blocked": [],
+                  "issues": [],
+                  "stable": true
+                }
+              ]
+            },
+            {
+              "viewport": {
+                "width": 1440,
+                "height": 900,
+                "dpr": 1
+              },
+              "metrics": {
+                "bytes": 1683197,
+                "imageBytes": 1576493,
+                "afterBytes": 1683197,
+                "lcp": 100,
+                "cls": 0.10076233283567496,
+                "fcp": 64
+              },
+              "observed": true,
+              "samples": [
+                {
+                  "bytes": 1683197,
+                  "imageBytes": 1576493,
+                  "afterBytes": 1683197,
+                  "afterImageBytes": 1576493,
+                  "fcp": 56,
+                  "lcp": 84,
+                  "element": "IMG",
+                  "cls": 0.10076233283567496,
+                  "images": 28,
+                  "brokenLocal": 0,
+                  "blocked": [],
+                  "issues": [],
+                  "stable": true
+                },
+                {
+                  "bytes": 1683197,
+                  "imageBytes": 1576493,
+                  "afterBytes": 1683197,
+                  "afterImageBytes": 1576493,
+                  "fcp": 108,
+                  "lcp": 108,
+                  "element": "IMG",
+                  "cls": 0.002522752717362183,
+                  "images": 28,
+                  "brokenLocal": 0,
+                  "blocked": [],
+                  "issues": [],
+                  "stable": true
+                },
+                {
+                  "bytes": 1683197,
+                  "imageBytes": 1576493,
+                  "afterBytes": 1683197,
+                  "afterImageBytes": 1576493,
+                  "fcp": 64,
+                  "lcp": 100,
+                  "element": "IMG",
+                  "cls": 0.10076233283567496,
+                  "images": 28,
+                  "brokenLocal": 0,
+                  "blocked": [],
+                  "issues": [],
+                  "stable": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Agency",
+      "repo": "StartBootstrap/startbootstrap-agency",
+      "ref": "b2d5d5c6b1396bc5b0e8dd92c693b106cfb7cee1",
+      "builds": [
+        {
+          "mode": "vite",
+          "outputBytes": 1266442,
+          "imageFilesBytes": 1013061,
+          "buildMs": [
+            230,
+            212,
+            204
+          ],
+          "optimized": 0,
+          "prunedBytes": 0,
+          "forwarded": 0,
+          "status": "failed",
+          "environment": {
+            "browser": "159.0.8154.6",
+            "platform": "darwin",
+            "arch": "arm64",
+            "base": "/",
+            "viewports": [
+              {
+                "width": 412,
+                "height": 823,
+                "dpr": 1.75
+              },
+              {
+                "width": 1440,
+                "height": 900,
+                "dpr": 1
+              }
+            ],
+            "endpoints": [
+              "/"
+            ],
+            "spa": false,
+            "network": "local-gzip-v1",
+            "mobile": {
+              "untilWidth": 600,
+              "downBytesSec": 500000,
+              "upBytesSec": 125000,
+              "latencyMs": 80,
+              "cpu": 4
+            }
+          },
+          "pages": [
+            {
+              "viewport": {
+                "width": 412,
+                "height": 823,
+                "dpr": 1.75
+              },
+              "metrics": {
+                "bytes": 1015219,
+                "imageBytes": 977466,
+                "afterBytes": 1015219,
+                "lcp": 1932,
+                "cls": 0,
+                "fcp": 524
+              },
+              "observed": false,
+              "samples": [
+                {
+                  "bytes": 1015219,
+                  "imageBytes": 977466,
+                  "afterBytes": 1015219,
+                  "afterImageBytes": 977466,
+                  "fcp": 524,
+                  "lcp": 1924,
+                  "element": "HEADER",
+                  "cls": 0,
+                  "images": 30,
+                  "brokenLocal": 0,
+                  "blocked": [
+                    "use.fontawesome.com",
+                    "fonts.googleapis.com",
+                    "cdn.jsdelivr.net",
+                    "cdn.startbootstrap.com"
+                  ],
+                  "issues": [
+                    "script error"
+                  ],
+                  "stable": true
+                },
+                {
+                  "bytes": 1015219,
+                  "imageBytes": 977466,
+                  "afterBytes": 1015219,
+                  "afterImageBytes": 977466,
+                  "fcp": 524,
+                  "lcp": 1932,
+                  "element": "HEADER",
+                  "cls": 0,
+                  "images": 30,
+                  "brokenLocal": 0,
+                  "blocked": [
+                    "use.fontawesome.com",
+                    "fonts.googleapis.com",
+                    "cdn.jsdelivr.net",
+                    "cdn.startbootstrap.com"
+                  ],
+                  "issues": [
+                    "script error"
+                  ],
+                  "stable": true
+                },
+                {
+                  "bytes": 1015219,
+                  "imageBytes": 977466,
+                  "afterBytes": 1015219,
+                  "afterImageBytes": 977466,
+                  "fcp": 520,
+                  "lcp": 1936,
+                  "element": "HEADER",
+                  "cls": 0,
+                  "images": 30,
+                  "brokenLocal": 0,
+                  "blocked": [
+                    "use.fontawesome.com",
+                    "fonts.googleapis.com",
+                    "cdn.jsdelivr.net",
+                    "cdn.startbootstrap.com"
+                  ],
+                  "issues": [
+                    "script error"
+                  ],
+                  "stable": true
+                }
+              ]
+            },
+            {
+              "viewport": {
+                "width": 1440,
+                "height": 900,
+                "dpr": 1
+              },
+              "metrics": {
+                "bytes": 1015219,
+                "imageBytes": 977466,
+                "afterBytes": 1015219,
+                "lcp": 60,
+                "cls": 0,
+                "fcp": 32
+              },
+              "observed": false,
+              "samples": [
+                {
+                  "bytes": 1015219,
+                  "imageBytes": 977466,
+                  "afterBytes": 1015219,
+                  "afterImageBytes": 977466,
+                  "fcp": 32,
+                  "lcp": 60,
+                  "element": "HEADER",
+                  "cls": 0,
+                  "images": 30,
+                  "brokenLocal": 0,
+                  "blocked": [
+                    "use.fontawesome.com",
+                    "fonts.googleapis.com",
+                    "cdn.jsdelivr.net",
+                    "cdn.startbootstrap.com"
+                  ],
+                  "issues": [
+                    "script error"
+                  ],
+                  "stable": true
+                },
+                {
+                  "bytes": 1015219,
+                  "imageBytes": 977466,
+                  "afterBytes": 1015219,
+                  "afterImageBytes": 977466,
+                  "fcp": 32,
+                  "lcp": 60,
+                  "element": "HEADER",
+                  "cls": 0,
+                  "images": 30,
+                  "brokenLocal": 0,
+                  "blocked": [
+                    "use.fontawesome.com",
+                    "fonts.googleapis.com",
+                    "cdn.jsdelivr.net",
+                    "cdn.startbootstrap.com"
+                  ],
+                  "issues": [
+                    "script error"
+                  ],
+                  "stable": true
+                },
+                {
+                  "bytes": 1015219,
+                  "imageBytes": 977466,
+                  "afterBytes": 1015219,
+                  "afterImageBytes": 977466,
+                  "fcp": 32,
+                  "lcp": 60,
+                  "element": "HEADER",
+                  "cls": 0.005008326903292181,
+                  "images": 30,
+                  "brokenLocal": 0,
+                  "blocked": [
+                    "use.fontawesome.com",
+                    "fonts.googleapis.com",
+                    "cdn.jsdelivr.net",
+                    "cdn.startbootstrap.com"
+                  ],
+                  "issues": [
+                    "script error"
+                  ],
+                  "stable": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "mode": "mvp",
+          "outputBytes": 1266442,
+          "imageFilesBytes": 1013061,
+          "buildMs": [
+            377,
+            419,
+            380
+          ],
+          "optimized": 0,
+          "prunedBytes": 0,
+          "forwarded": 0,
+          "buildId": "7999254b08d941971ba5aa7a40e64def6f658b308648674ccebb820a0e8ecc46",
+          "status": "failed",
+          "environment": {
+            "browser": "159.0.8154.6",
+            "platform": "darwin",
+            "arch": "arm64",
+            "base": "/",
+            "viewports": [
+              {
+                "width": 412,
+                "height": 823,
+                "dpr": 1.75
+              },
+              {
+                "width": 1440,
+                "height": 900,
+                "dpr": 1
+              }
+            ],
+            "endpoints": [
+              "/"
+            ],
+            "spa": false,
+            "network": "local-gzip-v1",
+            "mobile": {
+              "untilWidth": 600,
+              "downBytesSec": 500000,
+              "upBytesSec": 125000,
+              "latencyMs": 80,
+              "cpu": 4
+            }
+          },
+          "pages": [
+            {
+              "viewport": {
+                "width": 412,
+                "height": 823,
+                "dpr": 1.75
+              },
+              "metrics": {
+                "bytes": 1015219,
+                "imageBytes": 977466,
+                "afterBytes": 1015219,
+                "lcp": 1928,
+                "cls": 0,
+                "fcp": 512
+              },
+              "observed": false,
+              "samples": [
+                {
+                  "bytes": 1015219,
+                  "imageBytes": 977466,
+                  "afterBytes": 1015219,
+                  "afterImageBytes": 977466,
+                  "fcp": 520,
+                  "lcp": 1932,
+                  "element": "HEADER",
+                  "cls": 0,
+                  "images": 30,
+                  "brokenLocal": 0,
+                  "blocked": [
+                    "use.fontawesome.com",
+                    "fonts.googleapis.com",
+                    "cdn.jsdelivr.net",
+                    "cdn.startbootstrap.com"
+                  ],
+                  "issues": [
+                    "script error"
+                  ],
+                  "stable": true
+                },
+                {
+                  "bytes": 1015219,
+                  "imageBytes": 977466,
+                  "afterBytes": 1015219,
+                  "afterImageBytes": 977466,
+                  "fcp": 512,
+                  "lcp": 1924,
+                  "element": "HEADER",
+                  "cls": 0,
+                  "images": 30,
+                  "brokenLocal": 0,
+                  "blocked": [
+                    "use.fontawesome.com",
+                    "fonts.googleapis.com",
+                    "cdn.jsdelivr.net",
+                    "cdn.startbootstrap.com"
+                  ],
+                  "issues": [
+                    "script error"
+                  ],
+                  "stable": true
+                },
+                {
+                  "bytes": 1015219,
+                  "imageBytes": 977466,
+                  "afterBytes": 1015219,
+                  "afterImageBytes": 977466,
+                  "fcp": 512,
+                  "lcp": 1928,
+                  "element": "HEADER",
+                  "cls": 0,
+                  "images": 30,
+                  "brokenLocal": 0,
+                  "blocked": [
+                    "use.fontawesome.com",
+                    "fonts.googleapis.com",
+                    "cdn.jsdelivr.net",
+                    "cdn.startbootstrap.com"
+                  ],
+                  "issues": [
+                    "script error"
+                  ],
+                  "stable": true
+                }
+              ]
+            },
+            {
+              "viewport": {
+                "width": 1440,
+                "height": 900,
+                "dpr": 1
+              },
+              "metrics": {
+                "bytes": 1015219,
+                "imageBytes": 977466,
+                "afterBytes": 1015219,
+                "lcp": 60,
+                "cls": 0,
+                "fcp": 32
+              },
+              "observed": false,
+              "samples": [
+                {
+                  "bytes": 1015219,
+                  "imageBytes": 977466,
+                  "afterBytes": 1015219,
+                  "afterImageBytes": 977466,
+                  "fcp": 32,
+                  "lcp": 60,
+                  "element": "HEADER",
+                  "cls": 0,
+                  "images": 30,
+                  "brokenLocal": 0,
+                  "blocked": [
+                    "use.fontawesome.com",
+                    "fonts.googleapis.com",
+                    "cdn.jsdelivr.net",
+                    "cdn.startbootstrap.com"
+                  ],
+                  "issues": [
+                    "script error"
+                  ],
+                  "stable": true
+                },
+                {
+                  "bytes": 1015219,
+                  "imageBytes": 977466,
+                  "afterBytes": 1015219,
+                  "afterImageBytes": 977466,
+                  "fcp": 36,
+                  "lcp": 60,
+                  "element": "HEADER",
+                  "cls": 0,
+                  "images": 30,
+                  "brokenLocal": 0,
+                  "blocked": [
+                    "use.fontawesome.com",
+                    "fonts.googleapis.com",
+                    "cdn.jsdelivr.net",
+                    "cdn.startbootstrap.com"
+                  ],
+                  "issues": [
+                    "script error"
+                  ],
+                  "stable": true
+                },
+                {
+                  "bytes": 1015219,
+                  "imageBytes": 977466,
+                  "afterBytes": 1015219,
+                  "afterImageBytes": 977466,
+                  "fcp": 32,
+                  "lcp": 60,
+                  "element": "HEADER",
+                  "cls": 0,
+                  "images": 30,
+                  "brokenLocal": 0,
+                  "blocked": [
+                    "use.fontawesome.com",
+                    "fonts.googleapis.com",
+                    "cdn.jsdelivr.net",
+                    "cdn.startbootstrap.com"
+                  ],
+                  "issues": [
+                    "script error"
+                  ],
+                  "stable": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "mode": "p0",
+          "outputBytes": 1117634,
+          "imageFilesBytes": 864197,
+          "buildMs": [
+            469,
+            433,
+            442
+          ],
+          "optimized": 1,
+          "prunedBytes": 0,
+          "forwarded": 0,
+          "buildId": "cae12080f590477db787dcb1f06fbe661f0547e330b4c3779dad39ff0be217d1",
+          "status": "failed",
+          "environment": {
+            "browser": "159.0.8154.6",
+            "platform": "darwin",
+            "arch": "arm64",
+            "base": "/",
+            "viewports": [
+              {
+                "width": 412,
+                "height": 823,
+                "dpr": 1.75
+              },
+              {
+                "width": 1440,
+                "height": 900,
+                "dpr": 1
+              }
+            ],
+            "endpoints": [
+              "/"
+            ],
+            "spa": false,
+            "network": "local-gzip-v1",
+            "mobile": {
+              "untilWidth": 600,
+              "downBytesSec": 500000,
+              "upBytesSec": 125000,
+              "latencyMs": 80,
+              "cpu": 4
+            }
+          },
+          "pages": [
+            {
+              "viewport": {
+                "width": 412,
+                "height": 823,
+                "dpr": 1.75
+              },
+              "metrics": {
+                "bytes": 866409,
+                "imageBytes": 828602,
+                "afterBytes": 866409,
+                "lcp": 1936,
+                "cls": 0,
+                "fcp": 520
+              },
+              "observed": false,
+              "samples": [
+                {
+                  "bytes": 866409,
+                  "imageBytes": 828602,
+                  "afterBytes": 866409,
+                  "afterImageBytes": 828602,
+                  "fcp": 528,
+                  "lcp": 1936,
+                  "element": "HEADER",
+                  "cls": 0,
+                  "images": 30,
+                  "brokenLocal": 0,
+                  "blocked": [
+                    "use.fontawesome.com",
+                    "fonts.googleapis.com",
+                    "cdn.jsdelivr.net",
+                    "cdn.startbootstrap.com"
+                  ],
+                  "issues": [
+                    "script error"
+                  ],
+                  "stable": true
+                },
+                {
+                  "bytes": 866409,
+                  "imageBytes": 828602,
+                  "afterBytes": 866409,
+                  "afterImageBytes": 828602,
+                  "fcp": 508,
+                  "lcp": 1928,
+                  "element": "HEADER",
+                  "cls": 0,
+                  "images": 30,
+                  "brokenLocal": 0,
+                  "blocked": [
+                    "use.fontawesome.com",
+                    "fonts.googleapis.com",
+                    "cdn.jsdelivr.net",
+                    "cdn.startbootstrap.com"
+                  ],
+                  "issues": [
+                    "script error"
+                  ],
+                  "stable": true
+                },
+                {
+                  "bytes": 866409,
+                  "imageBytes": 828602,
+                  "afterBytes": 866409,
+                  "afterImageBytes": 828602,
+                  "fcp": 520,
+                  "lcp": 1936,
+                  "element": "HEADER",
+                  "cls": 0,
+                  "images": 30,
+                  "brokenLocal": 0,
+                  "blocked": [
+                    "use.fontawesome.com",
+                    "fonts.googleapis.com",
+                    "cdn.jsdelivr.net",
+                    "cdn.startbootstrap.com"
+                  ],
+                  "issues": [
+                    "script error"
+                  ],
+                  "stable": true
+                }
+              ]
+            },
+            {
+              "viewport": {
+                "width": 1440,
+                "height": 900,
+                "dpr": 1
+              },
+              "metrics": {
+                "bytes": 866409,
+                "imageBytes": 828602,
+                "afterBytes": 866409,
+                "lcp": 60,
+                "cls": 0,
+                "fcp": 32
+              },
+              "observed": false,
+              "samples": [
+                {
+                  "bytes": 866409,
+                  "imageBytes": 828602,
+                  "afterBytes": 866409,
+                  "afterImageBytes": 828602,
+                  "fcp": 32,
+                  "lcp": 60,
+                  "element": "HEADER",
+                  "cls": 0,
+                  "images": 30,
+                  "brokenLocal": 0,
+                  "blocked": [
+                    "use.fontawesome.com",
+                    "fonts.googleapis.com",
+                    "cdn.jsdelivr.net",
+                    "cdn.startbootstrap.com"
+                  ],
+                  "issues": [
+                    "script error"
+                  ],
+                  "stable": true
+                },
+                {
+                  "bytes": 866409,
+                  "imageBytes": 828602,
+                  "afterBytes": 866409,
+                  "afterImageBytes": 828602,
+                  "fcp": 32,
+                  "lcp": 60,
+                  "element": "HEADER",
+                  "cls": 0,
+                  "images": 30,
+                  "brokenLocal": 0,
+                  "blocked": [
+                    "use.fontawesome.com",
+                    "fonts.googleapis.com",
+                    "cdn.jsdelivr.net",
+                    "cdn.startbootstrap.com"
+                  ],
+                  "issues": [
+                    "script error"
+                  ],
+                  "stable": true
+                },
+                {
+                  "bytes": 866409,
+                  "imageBytes": 828602,
+                  "afterBytes": 866409,
+                  "afterImageBytes": 828602,
+                  "fcp": 32,
+                  "lcp": 60,
+                  "element": "HEADER",
+                  "cls": 0,
+                  "images": 30,
+                  "brokenLocal": 0,
+                  "blocked": [
+                    "use.fontawesome.com",
+                    "fonts.googleapis.com",
+                    "cdn.jsdelivr.net",
+                    "cdn.startbootstrap.com"
+                  ],
+                  "issues": [
+                    "script error"
+                  ],
+                  "stable": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Foxy Agency",
+      "repo": "ryanbalieiro/vue-agency-landing-page-template",
+      "ref": "1d8faf77ed723d764ff9492f941d8e524dc59f37",
+      "builds": [
+        {
+          "mode": "vite",
+          "outputBytes": 4061692,
+          "imageFilesBytes": 2118610,
+          "buildMs": [
+            3921,
+            3879,
+            3807
+          ],
+          "optimized": 0,
+          "prunedBytes": 0,
+          "forwarded": 0,
+          "status": "failed",
+          "environment": {
+            "browser": "159.0.8154.6",
+            "platform": "darwin",
+            "arch": "arm64",
+            "base": "/vue-agency-landing-page-template/",
+            "viewports": [
+              {
+                "width": 412,
+                "height": 823,
+                "dpr": 1.75
+              },
+              {
+                "width": 1440,
+                "height": 900,
+                "dpr": 1
+              }
+            ],
+            "endpoints": [
+              "/"
+            ],
+            "spa": false,
+            "readySelector": "body:not(:has(#foxy-loader)) .foxy-quote-avatar img",
+            "network": "local-gzip-v1",
+            "mobile": {
+              "untilWidth": 600,
+              "downBytesSec": 500000,
+              "upBytesSec": 125000,
+              "latencyMs": 80,
+              "cpu": 4
+            }
+          },
+          "pages": [
+            {
+              "viewport": {
+                "width": 412,
+                "height": 823,
+                "dpr": 1.75
+              },
+              "metrics": {
+                "bytes": 2226817,
+                "imageBytes": 1729300,
+                "afterBytes": 2226817,
+                "lcp": 2372,
+                "cls": 0.859690047229633,
+                "fcp": 1484
+              },
+              "observed": false,
+              "samples": [
+                {
+                  "bytes": 2226817,
+                  "imageBytes": 1729300,
+                  "afterBytes": 2226817,
+                  "afterImageBytes": 1729300,
+                  "fcp": 1484,
+                  "lcp": 2372,
+                  "element": "IMG",
+                  "cls": 0.859690047229633,
+                  "images": 30,
+                  "brokenLocal": 0,
+                  "blocked": [
+                    "fonts.googleapis.com",
+                    "admin.ryanbalieiro.com"
+                  ],
+                  "issues": [
+                    "script error"
+                  ],
+                  "stable": true
+                },
+                {
+                  "bytes": 2226817,
+                  "imageBytes": 1729300,
+                  "afterBytes": 2226817,
+                  "afterImageBytes": 1729300,
+                  "fcp": 1484,
+                  "lcp": 2372,
+                  "element": "IMG",
+                  "cls": 0.8597771540861237,
+                  "images": 30,
+                  "brokenLocal": 0,
+                  "blocked": [
+                    "fonts.googleapis.com",
+                    "admin.ryanbalieiro.com"
+                  ],
+                  "issues": [
+                    "script error"
+                  ],
+                  "stable": true
+                },
+                {
+                  "bytes": 2226817,
+                  "imageBytes": 1729300,
+                  "afterBytes": 2226817,
+                  "afterImageBytes": 1729300,
+                  "fcp": 1496,
+                  "lcp": 2356,
+                  "element": "IMG",
+                  "cls": 0.8594183919483737,
+                  "images": 30,
+                  "brokenLocal": 0,
+                  "blocked": [
+                    "fonts.googleapis.com",
+                    "admin.ryanbalieiro.com"
+                  ],
+                  "issues": [
+                    "script error"
+                  ],
+                  "stable": true
+                }
+              ]
+            },
+            {
+              "viewport": {
+                "width": 1440,
+                "height": 900,
+                "dpr": 1
+              },
+              "metrics": {
+                "bytes": 2226817,
+                "imageBytes": 1729300,
+                "afterBytes": 2226817,
+                "lcp": 1328,
+                "cls": 0.536557098765432,
+                "fcp": 1012
+              },
+              "observed": false,
+              "samples": [
+                {
+                  "bytes": 2226817,
+                  "imageBytes": 1729300,
+                  "afterBytes": 2226817,
+                  "afterImageBytes": 1729300,
+                  "fcp": 1008,
+                  "lcp": 1308,
+                  "element": "IMG",
+                  "cls": 0.536557098765432,
+                  "images": 30,
+                  "brokenLocal": 0,
+                  "blocked": [
+                    "fonts.googleapis.com",
+                    "admin.ryanbalieiro.com"
+                  ],
+                  "issues": [
+                    "script error"
+                  ],
+                  "stable": true
+                },
+                {
+                  "bytes": 2226817,
+                  "imageBytes": 1729300,
+                  "afterBytes": 2226817,
+                  "afterImageBytes": 1729300,
+                  "fcp": 1012,
+                  "lcp": 1344,
+                  "element": "IMG",
+                  "cls": 0.5365563271604938,
+                  "images": 30,
+                  "brokenLocal": 0,
+                  "blocked": [
+                    "fonts.googleapis.com",
+                    "admin.ryanbalieiro.com"
+                  ],
+                  "issues": [
+                    "script error"
+                  ],
+                  "stable": true
+                },
+                {
+                  "bytes": 2226817,
+                  "imageBytes": 1729300,
+                  "afterBytes": 2226817,
+                  "afterImageBytes": 1729300,
+                  "fcp": 1012,
+                  "lcp": 1328,
+                  "element": "IMG",
+                  "cls": 0.5365586419753086,
+                  "images": 30,
+                  "brokenLocal": 0,
+                  "blocked": [
+                    "fonts.googleapis.com",
+                    "admin.ryanbalieiro.com"
+                  ],
+                  "issues": [
+                    "script error"
+                  ],
+                  "stable": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "mode": "mvp",
+          "outputBytes": 4061692,
+          "imageFilesBytes": 2118610,
+          "buildMs": [
+            3896,
+            3774,
+            4077
+          ],
+          "optimized": 0,
+          "prunedBytes": 0,
+          "forwarded": 0,
+          "buildId": "80ccb5d2286753cdee5ad27ce19fae3c224f681e3cf67b3c916f2aa0db22b65c",
+          "status": "failed",
+          "environment": {
+            "browser": "159.0.8154.6",
+            "platform": "darwin",
+            "arch": "arm64",
+            "base": "/vue-agency-landing-page-template/",
+            "viewports": [
+              {
+                "width": 412,
+                "height": 823,
+                "dpr": 1.75
+              },
+              {
+                "width": 1440,
+                "height": 900,
+                "dpr": 1
+              }
+            ],
+            "endpoints": [
+              "/"
+            ],
+            "spa": false,
+            "readySelector": "body:not(:has(#foxy-loader)) .foxy-quote-avatar img",
+            "network": "local-gzip-v1",
+            "mobile": {
+              "untilWidth": 600,
+              "downBytesSec": 500000,
+              "upBytesSec": 125000,
+              "latencyMs": 80,
+              "cpu": 4
+            }
+          },
+          "pages": [
+            {
+              "viewport": {
+                "width": 412,
+                "height": 823,
+                "dpr": 1.75
+              },
+              "metrics": {
+                "bytes": 2226817,
+                "imageBytes": 1729300,
+                "afterBytes": 2226817,
+                "lcp": 2356,
+                "cls": 0.8595158335166514,
+                "fcp": 1484
+              },
+              "observed": false,
+              "samples": [
+                {
+                  "bytes": 2226817,
+                  "imageBytes": 1729300,
+                  "afterBytes": 2226817,
+                  "afterImageBytes": 1729300,
+                  "fcp": 1480,
+                  "lcp": 2384,
+                  "element": "IMG",
+                  "cls": 0.8595158335166514,
+                  "images": 30,
+                  "brokenLocal": 0,
+                  "blocked": [
+                    "fonts.googleapis.com",
+                    "admin.ryanbalieiro.com"
+                  ],
+                  "issues": [
+                    "script error"
+                  ],
+                  "stable": true
+                },
+                {
+                  "bytes": 2226817,
+                  "imageBytes": 1729300,
+                  "afterBytes": 2226817,
+                  "afterImageBytes": 1729300,
+                  "fcp": 1484,
+                  "lcp": 2356,
+                  "element": "IMG",
+                  "cls": 0.8594065808491885,
+                  "images": 30,
+                  "brokenLocal": 0,
+                  "blocked": [
+                    "fonts.googleapis.com",
+                    "admin.ryanbalieiro.com"
+                  ],
+                  "issues": [
+                    "script error"
+                  ],
+                  "stable": true
+                },
+                {
+                  "bytes": 2226817,
+                  "imageBytes": 1729300,
+                  "afterBytes": 2226817,
+                  "afterImageBytes": 1729300,
+                  "fcp": 1500,
+                  "lcp": 2356,
+                  "element": "IMG",
+                  "cls": 0.8595158335166514,
+                  "images": 30,
+                  "brokenLocal": 0,
+                  "blocked": [
+                    "fonts.googleapis.com",
+                    "admin.ryanbalieiro.com"
+                  ],
+                  "issues": [
+                    "script error"
+                  ],
+                  "stable": true
+                }
+              ]
+            },
+            {
+              "viewport": {
+                "width": 1440,
+                "height": 900,
+                "dpr": 1
+              },
+              "metrics": {
+                "bytes": 2226817,
+                "imageBytes": 1729300,
+                "afterBytes": 2226817,
+                "lcp": 1340,
+                "cls": 0.5365609567901234,
+                "fcp": 992
+              },
+              "observed": false,
+              "samples": [
+                {
+                  "bytes": 2226817,
+                  "imageBytes": 1729300,
+                  "afterBytes": 2226817,
+                  "afterImageBytes": 1729300,
+                  "fcp": 1012,
+                  "lcp": 1348,
+                  "element": "IMG",
+                  "cls": 0.5365609567901234,
+                  "images": 30,
+                  "brokenLocal": 0,
+                  "blocked": [
+                    "fonts.googleapis.com",
+                    "admin.ryanbalieiro.com"
+                  ],
+                  "issues": [
+                    "script error"
+                  ],
+                  "stable": true
+                },
+                {
+                  "bytes": 2226817,
+                  "imageBytes": 1729300,
+                  "afterBytes": 2226817,
+                  "afterImageBytes": 1729300,
+                  "fcp": 992,
+                  "lcp": 1340,
+                  "element": "IMG",
+                  "cls": 0.536545524691358,
+                  "images": 30,
+                  "brokenLocal": 0,
+                  "blocked": [
+                    "fonts.googleapis.com",
+                    "admin.ryanbalieiro.com"
+                  ],
+                  "issues": [
+                    "script error"
+                  ],
+                  "stable": true
+                },
+                {
+                  "bytes": 2226817,
+                  "imageBytes": 1729300,
+                  "afterBytes": 2226817,
+                  "afterImageBytes": 1729300,
+                  "fcp": 992,
+                  "lcp": 1340,
+                  "element": "IMG",
+                  "cls": 0.5365648148148148,
+                  "images": 30,
+                  "brokenLocal": 0,
+                  "blocked": [
+                    "fonts.googleapis.com",
+                    "admin.ryanbalieiro.com"
+                  ],
+                  "issues": [
+                    "script error"
+                  ],
+                  "stable": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "mode": "p0",
+          "outputBytes": 4726015,
+          "imageFilesBytes": 2781644,
+          "buildMs": [
+            3913,
+            4212,
+            4744
+          ],
+          "optimized": 11,
+          "prunedBytes": 0,
+          "forwarded": 14,
+          "buildId": "679ac5275909d7d1edf461645894788c72112b0c9adaad5f03c99b35bd224e79",
+          "status": "failed",
+          "environment": {
+            "browser": "159.0.8154.6",
+            "platform": "darwin",
+            "arch": "arm64",
+            "base": "/vue-agency-landing-page-template/",
+            "viewports": [
+              {
+                "width": 412,
+                "height": 823,
+                "dpr": 1.75
+              },
+              {
+                "width": 1440,
+                "height": 900,
+                "dpr": 1
+              }
+            ],
+            "endpoints": [
+              "/"
+            ],
+            "spa": false,
+            "readySelector": "body:not(:has(#foxy-loader)) .foxy-quote-avatar img",
+            "network": "local-gzip-v1",
+            "mobile": {
+              "untilWidth": 600,
+              "downBytesSec": 500000,
+              "upBytesSec": 125000,
+              "latencyMs": 80,
+              "cpu": 4
+            }
+          },
+          "pages": [
+            {
+              "viewport": {
+                "width": 412,
+                "height": 823,
+                "dpr": 1.75
+              },
+              "metrics": {
+                "bytes": 1738947,
+                "imageBytes": 1240571,
+                "afterBytes": 1738947,
+                "lcp": 2436,
+                "cls": 0.8595305973906329,
+                "fcp": 1512
+              },
+              "observed": false,
+              "samples": [
+                {
+                  "bytes": 1738947,
+                  "imageBytes": 1240571,
+                  "afterBytes": 1738947,
+                  "afterImageBytes": 1240571,
+                  "fcp": 1584,
+                  "lcp": 2608,
+                  "element": "IMG",
+                  "cls": 0.8595305973906329,
+                  "images": 30,
+                  "brokenLocal": 0,
+                  "blocked": [
+                    "fonts.googleapis.com",
+                    "admin.ryanbalieiro.com"
+                  ],
+                  "issues": [
+                    "script error"
+                  ],
+                  "stable": true
+                },
+                {
+                  "bytes": 1738947,
+                  "imageBytes": 1240571,
+                  "afterBytes": 1738947,
+                  "afterImageBytes": 1240571,
+                  "fcp": 1512,
+                  "lcp": 2436,
+                  "element": "IMG",
+                  "cls": 0.8595424084898181,
+                  "images": 30,
+                  "brokenLocal": 0,
+                  "blocked": [
+                    "fonts.googleapis.com",
+                    "admin.ryanbalieiro.com"
+                  ],
+                  "issues": [
+                    "script error"
+                  ],
+                  "stable": true
+                },
+                {
+                  "bytes": 1738947,
+                  "imageBytes": 1240571,
+                  "afterBytes": 1738947,
+                  "afterImageBytes": 1240571,
+                  "fcp": 1496,
+                  "lcp": 2352,
+                  "element": "IMG",
+                  "cls": 0.8594183919483737,
+                  "images": 30,
+                  "brokenLocal": 0,
+                  "blocked": [
+                    "fonts.googleapis.com",
+                    "admin.ryanbalieiro.com"
+                  ],
+                  "issues": [
+                    "script error"
+                  ],
+                  "stable": true
+                }
+              ]
+            },
+            {
+              "viewport": {
+                "width": 1440,
+                "height": 900,
+                "dpr": 1
+              },
+              "metrics": {
+                "bytes": 1738947,
+                "imageBytes": 1240571,
+                "afterBytes": 1738947,
+                "lcp": 1360,
+                "cls": 0.5365609567901234,
+                "fcp": 992
+              },
+              "observed": false,
+              "samples": [
+                {
+                  "bytes": 1738947,
+                  "imageBytes": 1240571,
+                  "afterBytes": 1738947,
+                  "afterImageBytes": 1240571,
+                  "fcp": 992,
+                  "lcp": 1376,
+                  "element": "IMG",
+                  "cls": 0.5365624999999999,
+                  "images": 30,
+                  "brokenLocal": 0,
+                  "blocked": [
+                    "fonts.googleapis.com",
+                    "admin.ryanbalieiro.com"
+                  ],
+                  "issues": [
+                    "script error"
+                  ],
+                  "stable": true
+                },
+                {
+                  "bytes": 1738947,
+                  "imageBytes": 1240571,
+                  "afterBytes": 1738947,
+                  "afterImageBytes": 1240571,
+                  "fcp": 992,
+                  "lcp": 1324,
+                  "element": "IMG",
+                  "cls": 0.5365586419753086,
+                  "images": 30,
+                  "brokenLocal": 0,
+                  "blocked": [
+                    "fonts.googleapis.com",
+                    "admin.ryanbalieiro.com"
+                  ],
+                  "issues": [
+                    "script error"
+                  ],
+                  "stable": true
+                },
+                {
+                  "bytes": 1738947,
+                  "imageBytes": 1240571,
+                  "afterBytes": 1738947,
+                  "afterImageBytes": 1240571,
+                  "fcp": 1008,
+                  "lcp": 1360,
+                  "element": "IMG",
+                  "cls": 0.5365609567901234,
+                  "images": 30,
+                  "brokenLocal": 0,
+                  "blocked": [
+                    "fonts.googleapis.com",
+                    "admin.ryanbalieiro.com"
+                  ],
+                  "issues": [
+                    "script error"
+                  ],
+                  "stable": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Sakai",
+      "repo": "primefaces/sakai-vue",
+      "ref": "ec6b6ef53ad4fa7f2861277f50f2d9e236c40372",
+      "builds": [
+        {
+          "mode": "vite",
+          "outputBytes": 5867827,
+          "imageFilesBytes": 2390660,
+          "buildMs": [
+            913,
+            906,
+            861
+          ],
+          "optimized": 0,
+          "prunedBytes": 0,
+          "forwarded": 0,
+          "status": "inconclusive",
+          "environment": {
+            "browser": "159.0.8154.6",
+            "platform": "darwin",
+            "arch": "arm64",
+            "base": "/",
+            "viewports": [
+              {
+                "width": 412,
+                "height": 823,
+                "dpr": 1.75
+              },
+              {
+                "width": 1440,
+                "height": 900,
+                "dpr": 1
+              }
+            ],
+            "endpoints": [
+              "/landing"
+            ],
+            "spa": true,
+            "readySelector": "img[alt=\"Hero Image\"]",
+            "network": "local-gzip-v1",
+            "mobile": {
+              "untilWidth": 600,
+              "downBytesSec": 500000,
+              "upBytesSec": 125000,
+              "latencyMs": 80,
+              "cpu": 4
+            }
+          },
+          "pages": [
+            {
+              "viewport": {
+                "width": 412,
+                "height": 823,
+                "dpr": 1.75
+              },
+              "metrics": {
+                "bytes": 1417502,
+                "imageBytes": 1225439,
+                "afterBytes": 1417502,
+                "lcp": 1340,
+                "cls": 0.09582272651713747,
+                "fcp": 748
+              },
+              "observed": false,
+              "samples": [
+                {
+                  "bytes": 1417502,
+                  "imageBytes": 1225439,
+                  "afterBytes": 1417502,
+                  "afterImageBytes": 1225439,
+                  "fcp": 752,
+                  "lcp": 1348,
+                  "element": "IMG",
+                  "cls": 0.09582272651713747,
+                  "images": 8,
+                  "brokenLocal": 0,
+                  "blocked": [
+                    "fonts.cdnfonts.com"
+                  ],
+                  "issues": [],
+                  "stable": true
+                },
+                {
+                  "bytes": 1417502,
+                  "imageBytes": 1225439,
+                  "afterBytes": 1417502,
+                  "afterImageBytes": 1225439,
+                  "fcp": 740,
+                  "lcp": 1336,
+                  "element": "IMG",
+                  "cls": 0.09582272651713747,
+                  "images": 8,
+                  "brokenLocal": 0,
+                  "blocked": [
+                    "fonts.cdnfonts.com"
+                  ],
+                  "issues": [],
+                  "stable": true
+                },
+                {
+                  "bytes": 1417502,
+                  "imageBytes": 1225439,
+                  "afterBytes": 1417502,
+                  "afterImageBytes": 1225439,
+                  "fcp": 748,
+                  "lcp": 1340,
+                  "element": "IMG",
+                  "cls": 0.09582272651713747,
+                  "images": 8,
+                  "brokenLocal": 0,
+                  "blocked": [
+                    "fonts.cdnfonts.com"
+                  ],
+                  "issues": [],
+                  "stable": true
+                }
+              ]
+            },
+            {
+              "viewport": {
+                "width": 1440,
+                "height": 900,
+                "dpr": 1
+              },
+              "metrics": {
+                "bytes": 1417502,
+                "imageBytes": 1225439,
+                "afterBytes": 1417502,
+                "lcp": 80,
+                "cls": 0,
+                "fcp": 76
+              },
+              "observed": false,
+              "samples": [
+                {
+                  "bytes": 1417502,
+                  "imageBytes": 1225439,
+                  "afterBytes": 1417502,
+                  "afterImageBytes": 1225439,
+                  "fcp": 76,
+                  "lcp": 84,
+                  "element": "IMG",
+                  "cls": 0.15008680555555556,
+                  "images": 8,
+                  "brokenLocal": 0,
+                  "blocked": [
+                    "fonts.cdnfonts.com"
+                  ],
+                  "issues": [],
+                  "stable": true
+                },
+                {
+                  "bytes": 1417502,
+                  "imageBytes": 1225439,
+                  "afterBytes": 1417502,
+                  "afterImageBytes": 1225439,
+                  "fcp": 76,
+                  "lcp": 76,
+                  "element": "IMG",
+                  "cls": 0,
+                  "images": 8,
+                  "brokenLocal": 0,
+                  "blocked": [
+                    "fonts.cdnfonts.com"
+                  ],
+                  "issues": [],
+                  "stable": true
+                },
+                {
+                  "bytes": 1417502,
+                  "imageBytes": 1225439,
+                  "afterBytes": 1417502,
+                  "afterImageBytes": 1225439,
+                  "fcp": 80,
+                  "lcp": 80,
+                  "element": "IMG",
+                  "cls": 0,
+                  "images": 8,
+                  "brokenLocal": 0,
+                  "blocked": [
+                    "fonts.cdnfonts.com"
+                  ],
+                  "issues": [],
+                  "stable": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "mode": "mvp",
+          "outputBytes": 5906048,
+          "imageFilesBytes": 2428824,
+          "buildMs": [
+            936,
+            929,
+            926
+          ],
+          "optimized": 1,
+          "prunedBytes": 0,
+          "forwarded": 0,
+          "buildId": "e0967f11e22c5317cd63d4d6ef5793de70db81e1bbd965025f1f4514f848cba8",
+          "status": "inconclusive",
+          "environment": {
+            "browser": "159.0.8154.6",
+            "platform": "darwin",
+            "arch": "arm64",
+            "base": "/",
+            "viewports": [
+              {
+                "width": 412,
+                "height": 823,
+                "dpr": 1.75
+              },
+              {
+                "width": 1440,
+                "height": 900,
+                "dpr": 1
+              }
+            ],
+            "endpoints": [
+              "/landing"
+            ],
+            "spa": true,
+            "readySelector": "img[alt=\"Hero Image\"]",
+            "network": "local-gzip-v1",
+            "mobile": {
+              "untilWidth": 600,
+              "downBytesSec": 500000,
+              "upBytesSec": 125000,
+              "latencyMs": 80,
+              "cpu": 4
+            }
+          },
+          "pages": [
+            {
+              "viewport": {
+                "width": 412,
+                "height": 823,
+                "dpr": 1.75
+              },
+              "metrics": {
+                "bytes": 1388227,
+                "imageBytes": 1196081,
+                "afterBytes": 1388227,
+                "lcp": 1140,
+                "cls": 0.09582272651713747,
+                "fcp": 748
+              },
+              "observed": false,
+              "samples": [
+                {
+                  "bytes": 1388227,
+                  "imageBytes": 1196081,
+                  "afterBytes": 1388227,
+                  "afterImageBytes": 1196081,
+                  "fcp": 764,
+                  "lcp": 1160,
+                  "element": "IMG",
+                  "cls": 0.09582272651713747,
+                  "images": 8,
+                  "brokenLocal": 0,
+                  "blocked": [
+                    "fonts.cdnfonts.com"
+                  ],
+                  "issues": [],
+                  "stable": true
+                },
+                {
+                  "bytes": 1388227,
+                  "imageBytes": 1196081,
+                  "afterBytes": 1388227,
+                  "afterImageBytes": 1196081,
+                  "fcp": 736,
+                  "lcp": 1136,
+                  "element": "IMG",
+                  "cls": 0.09582272651713747,
+                  "images": 8,
+                  "brokenLocal": 0,
+                  "blocked": [
+                    "fonts.cdnfonts.com"
+                  ],
+                  "issues": [],
+                  "stable": true
+                },
+                {
+                  "bytes": 1388227,
+                  "imageBytes": 1196081,
+                  "afterBytes": 1388227,
+                  "afterImageBytes": 1196081,
+                  "fcp": 748,
+                  "lcp": 1140,
+                  "element": "IMG",
+                  "cls": 0.09582272651713747,
+                  "images": 8,
+                  "brokenLocal": 0,
+                  "blocked": [
+                    "fonts.cdnfonts.com"
+                  ],
+                  "issues": [],
+                  "stable": true
+                }
+              ]
+            },
+            {
+              "viewport": {
+                "width": 1440,
+                "height": 900,
+                "dpr": 1
+              },
+              "metrics": {
+                "bytes": 1388227,
+                "imageBytes": 1196081,
+                "afterBytes": 1388227,
+                "lcp": 80,
+                "cls": 0.15008680555555556,
+                "fcp": 76
+              },
+              "observed": false,
+              "samples": [
+                {
+                  "bytes": 1388227,
+                  "imageBytes": 1196081,
+                  "afterBytes": 1388227,
+                  "afterImageBytes": 1196081,
+                  "fcp": 76,
+                  "lcp": 76,
+                  "element": "IMG",
+                  "cls": 0,
+                  "images": 8,
+                  "brokenLocal": 0,
+                  "blocked": [
+                    "fonts.cdnfonts.com"
+                  ],
+                  "issues": [],
+                  "stable": true
+                },
+                {
+                  "bytes": 1388227,
+                  "imageBytes": 1196081,
+                  "afterBytes": 1388227,
+                  "afterImageBytes": 1196081,
+                  "fcp": 76,
+                  "lcp": 80,
+                  "element": "IMG",
+                  "cls": 0.15008680555555556,
+                  "images": 8,
+                  "brokenLocal": 0,
+                  "blocked": [
+                    "fonts.cdnfonts.com"
+                  ],
+                  "issues": [],
+                  "stable": true
+                },
+                {
+                  "bytes": 1388227,
+                  "imageBytes": 1196081,
+                  "afterBytes": 1388227,
+                  "afterImageBytes": 1196081,
+                  "fcp": 72,
+                  "lcp": 80,
+                  "element": "IMG",
+                  "cls": 0.15008680555555556,
+                  "images": 8,
+                  "brokenLocal": 0,
+                  "blocked": [
+                    "fonts.cdnfonts.com"
+                  ],
+                  "issues": [],
+                  "stable": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "mode": "p0",
+          "outputBytes": 5906048,
+          "imageFilesBytes": 2428824,
+          "buildMs": [
+            921,
+            973,
+            963
+          ],
+          "optimized": 1,
+          "prunedBytes": 0,
+          "forwarded": 0,
+          "buildId": "e0967f11e22c5317cd63d4d6ef5793de70db81e1bbd965025f1f4514f848cba8",
+          "status": "inconclusive",
+          "environment": {
+            "browser": "159.0.8154.6",
+            "platform": "darwin",
+            "arch": "arm64",
+            "base": "/",
+            "viewports": [
+              {
+                "width": 412,
+                "height": 823,
+                "dpr": 1.75
+              },
+              {
+                "width": 1440,
+                "height": 900,
+                "dpr": 1
+              }
+            ],
+            "endpoints": [
+              "/landing"
+            ],
+            "spa": true,
+            "readySelector": "img[alt=\"Hero Image\"]",
+            "network": "local-gzip-v1",
+            "mobile": {
+              "untilWidth": 600,
+              "downBytesSec": 500000,
+              "upBytesSec": 125000,
+              "latencyMs": 80,
+              "cpu": 4
+            }
+          },
+          "pages": [
+            {
+              "viewport": {
+                "width": 412,
+                "height": 823,
+                "dpr": 1.75
+              },
+              "metrics": {
+                "bytes": 1388227,
+                "imageBytes": 1196081,
+                "afterBytes": 1388227,
+                "lcp": 1140,
+                "cls": 0.09582272651713747,
+                "fcp": 744
+              },
+              "observed": false,
+              "samples": [
+                {
+                  "bytes": 1388227,
+                  "imageBytes": 1196081,
+                  "afterBytes": 1388227,
+                  "afterImageBytes": 1196081,
+                  "fcp": 748,
+                  "lcp": 1144,
+                  "element": "IMG",
+                  "cls": 0.09582272651713747,
+                  "images": 8,
+                  "brokenLocal": 0,
+                  "blocked": [
+                    "fonts.cdnfonts.com"
+                  ],
+                  "issues": [],
+                  "stable": true
+                },
+                {
+                  "bytes": 1388227,
+                  "imageBytes": 1196081,
+                  "afterBytes": 1388227,
+                  "afterImageBytes": 1196081,
+                  "fcp": 744,
+                  "lcp": 1140,
+                  "element": "IMG",
+                  "cls": 0.09582272651713747,
+                  "images": 8,
+                  "brokenLocal": 0,
+                  "blocked": [
+                    "fonts.cdnfonts.com"
+                  ],
+                  "issues": [],
+                  "stable": true
+                },
+                {
+                  "bytes": 1388227,
+                  "imageBytes": 1196081,
+                  "afterBytes": 1388227,
+                  "afterImageBytes": 1196081,
+                  "fcp": 744,
+                  "lcp": 1136,
+                  "element": "IMG",
+                  "cls": 0.09582272651713747,
+                  "images": 8,
+                  "brokenLocal": 0,
+                  "blocked": [
+                    "fonts.cdnfonts.com"
+                  ],
+                  "issues": [],
+                  "stable": true
+                }
+              ]
+            },
+            {
+              "viewport": {
+                "width": 1440,
+                "height": 900,
+                "dpr": 1
+              },
+              "metrics": {
+                "bytes": 1388227,
+                "imageBytes": 1196081,
+                "afterBytes": 1388227,
+                "lcp": 84,
+                "cls": 0.15008680555555556,
+                "fcp": 76
+              },
+              "observed": false,
+              "samples": [
+                {
+                  "bytes": 1388227,
+                  "imageBytes": 1196081,
+                  "afterBytes": 1388227,
+                  "afterImageBytes": 1196081,
+                  "fcp": 76,
+                  "lcp": 84,
+                  "element": "IMG",
+                  "cls": 0.15008680555555556,
+                  "images": 8,
+                  "brokenLocal": 0,
+                  "blocked": [
+                    "fonts.cdnfonts.com"
+                  ],
+                  "issues": [],
+                  "stable": true
+                },
+                {
+                  "bytes": 1388227,
+                  "imageBytes": 1196081,
+                  "afterBytes": 1388227,
+                  "afterImageBytes": 1196081,
+                  "fcp": 72,
+                  "lcp": 80,
+                  "element": "IMG",
+                  "cls": 0.15008680555555556,
+                  "images": 8,
+                  "brokenLocal": 0,
+                  "blocked": [
+                    "fonts.cdnfonts.com"
+                  ],
+                  "issues": [],
+                  "stable": true
+                },
+                {
+                  "bytes": 1388227,
+                  "imageBytes": 1196081,
+                  "afterBytes": 1388227,
+                  "afterImageBytes": 1196081,
+                  "fcp": 76,
+                  "lcp": 92,
+                  "element": "IMG",
+                  "cls": 0.15008680555555556,
+                  "images": 8,
+                  "brokenLocal": 0,
+                  "blocked": [
+                    "fonts.cdnfonts.com"
+                  ],
+                  "issues": [],
+                  "stable": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
