@@ -67,6 +67,9 @@ export interface Context {
   buildTier?: 'graph'
   skippedPrepass?: 'no-raster' | 'below-floor' | 'no-consumer'
   modern: boolean
+  signals?: string[]
+  generator?: string
+  staticPages?: import('./static-pages.js').StaticReport
   hydration: boolean
   hydrationSource?: import('./timing.js').HydrationSource
   bridges: import('./bridges.js').Bridges

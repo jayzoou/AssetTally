@@ -4,6 +4,7 @@ import { gzipSync } from 'node:zlib'
 import { parse } from 'parse5'
 const json = (p) => JSON.parse(read(p))
 const { base, pages, notFound } = json('dist/sidepages.json')
+const release = json('../package.json').version
 const { version, projects } = json('data/bench.json')
 assert.equal(json('package.json').devDependencies.assettally, version)
 assert.equal(projects.length, 21)
@@ -19,6 +20,13 @@ let max = 0
 const files = [...Object.entries(pages), ['/404.html', notFound]]
 for (const [route, file] of files) {
   const html = raw(file)
+  if (route === '/' || route === '/zh/') {
+    assert(html.includes('https://www.npmjs.com/package/assettally/v/' + release), file)
+    assert(html.includes('v' + release), file)
+  }
+  if (route === '/docs/' || route === '/zh/docs/') {
+    assert(html.includes('optimizeStaticPages()') && html.includes('inlineCss'), file)
+  }
   const zh = route.startsWith('/zh/')
   assert(html.includes('<html lang="' + (zh ? 'zh-CN' : 'en') + '">'), file)
   assert.match(html, /<title>[^<]+ · AssetTally<\/title>/)

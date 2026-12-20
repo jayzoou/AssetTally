@@ -12,7 +12,7 @@ import {
   PackageOpen,
   CircleCheck,
 } from 'lucide-react'
-import { Layout, href, npm, type Language } from './Layout'
+import { Layout, href, npm, releaseVersion, type Language } from './Layout'
 import { Config, Command } from './Install'
 import { bank, bytes, first, last, mobile, percent, projectList } from './routes'
 
@@ -135,7 +135,7 @@ export function Home({ zh }: Language) {
         <section className="hero">
           <div>
             <a className="release" href={npm}>
-              <i /> v0.1.0 <span>{zh ? 'Vite 插件' : 'Vite plugin'}</span>
+              <i /> {'v' + releaseVersion} <span>{zh ? 'Vite 插件' : 'Vite plugin'}</span>
               <ArrowUpRight size={14} />
             </a>
             <h1>

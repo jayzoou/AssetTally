@@ -1,11 +1,13 @@
 import type { ReactNode } from 'react'
 import { ArrowUpRight, Github, Globe2, Menu } from 'lucide-react'
+import { version } from '../../package.json'
 import './site.css'
 
 export type Language = { zh: boolean }
 export const base = import.meta.env.BASE_URL
 export const repo = 'https://github.com/jayzoou/AssetTally'
-export const npm = 'https://www.npmjs.com/package/assettally/v/0.1.0'
+export const releaseVersion = version
+export const npm = `https://www.npmjs.com/package/assettally/v/${releaseVersion}`
 export const href = (zh: boolean, path = '') => base + (zh ? 'zh/' : '') + path
 function Brand({ zh }: Language) {
   return (

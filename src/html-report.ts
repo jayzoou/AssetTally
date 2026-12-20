@@ -127,7 +127,7 @@ function buildView(build: BuildSummary) {
         .map(([name, n]) => name + ' ' + n.toFixed(1) + ' ms')
         .join(' · ')}</span></div>`,
   )
-  return `<section><label>LOCAL BUILD</label>${build.hydrationSource ? '<p>Read-only build · ' + escape(build.hydrationSource) + ' · Rewrites disabled to preserve hydration.</p>' : ''}<h2>${build.elapsedMs} ms · ${fmt('bytes', build.totalBytes)} output</h2>
+  return `<section><label>LOCAL BUILD</label>${build.hydrationSource ? '<p>Client markup protected · ' + escape(build.hydrationSource) + ' · ' + (build.staticApplied ?? 0) + ' head changes</p>' : ''}<h2>${build.elapsedMs} ms · ${fmt('bytes', build.totalBytes)} output</h2>
   <p>${build.optimized} optimized references · ${build.encoded} encoded · ${build.cached} cached</p>
   ${timings ? `<details><summary>Build window by phase</summary>${phases.join('')}<p>Disjoint wall time including waits. Untracked time includes work outside measured hooks. It cannot be attributed to a specific tool.</p></details>` : ''}</section>`
 }

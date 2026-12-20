@@ -44,6 +44,7 @@ export interface Rule extends Tuning {
   ignore?: Ignore
 }
 export interface AssetTallyOptions {
+  ssg?: 'auto' | 'external'
   mode?: 'audit' | 'optimize'
   images?: ImageOptions | boolean
   renderBlocking?: boolean
@@ -142,6 +143,7 @@ export function configure(o: AssetTallyOptions = {}) {
     o,
     [
       'mode',
+      'ssg',
       'images',
       'renderBlocking',
       'inlineCss',
@@ -158,6 +160,7 @@ export function configure(o: AssetTallyOptions = {}) {
     ],
     'options',
   )
+  check(['auto', 'external', undefined].includes(o.ssg), 'ssg')
   check(['audit', 'optimize', undefined].includes(o.mode), 'mode')
   check([false, 'summary', 'detailed', undefined].includes(o.report), 'report')
   check(o.cache === undefined || typeof o.cache === 'boolean', 'cache')

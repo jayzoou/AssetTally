@@ -74,7 +74,7 @@ export function viteShell(code: string) {
   const headEnd = at
   if (!take(/<\/head>\s*<body(?: class="[^"<>]*"| style="background-color:\s*#[a-fA-F0-9]{3,8};?")?>\s*/y))
     return
-  take(/<script>[^<]*<\/script>\s*/y)
+  const inline = take(/<script>([^<]*)<\/script>\s*/y)?.[1].replace(/\r\n?/g, '\n')
   const mount = take(/<div id="([\w-]+)"><\/div>\s*/y)
   if (!mount) return
   const entry = built || moduleTag()
@@ -82,5 +82,17 @@ export function viteShell(code: string) {
   const id = mount[1],
     start = mount.index + 5
   const attr = { name: 'id', value: id, start, end: start + id.length + 5 }
-  return { headAt, headEnd, icons, viewports, styleLinks, modulePreloads, entry, built: !!built, id, attr }
+  return {
+    inline,
+    headAt,
+    headEnd,
+    icons,
+    viewports,
+    styleLinks,
+    modulePreloads,
+    entry,
+    built: !!built,
+    id,
+    attr,
+  }
 }

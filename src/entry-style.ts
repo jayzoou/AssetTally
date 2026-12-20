@@ -9,7 +9,7 @@ import { htmlSites } from './markup.js'
 
 // A style element resolves URLs against the document. Keep external CSS
 // whenever a token can depend on the original sheet location. No URL rewriting.
-function portable(css: string) {
+export function portable(css: string) {
   if (
     /<\/style|[\0]|@charset\b|sourceMappingURL|(?:image-set|src)\s*\(|\\(?:0{0,5}(?:75|55|69|49|40)\s?|[ui])(?:rl|mport)/i.test(
       css,
@@ -33,8 +33,7 @@ function portable(css: string) {
   return { nestedImport: /@import\b/i.test(tokens) }
 }
 
-async function deploymentHeaders(ctx: Context) {
-  const { root, publicDir } = ctx.config
+export async function deploymentHeaders({ root, publicDir }: Context['config']) {
   const paths = [join(root, 'vercel.json'), join(root, 'netlify.toml'), join(root, '_headers')]
   if (publicDir) paths.push(join(publicDir, '_headers'), join(publicDir, '.htaccess'))
   return (
@@ -244,7 +243,7 @@ export async function inlineEntry(ctx: Context, bundle: Rollup.OutputBundle) {
       compressed > initialBudget)
   )
     return
-  if (await deploymentHeaders(ctx)) return
+  if (await deploymentHeaders(config)) return
   for (const item of outputs) {
     if (item === asset || item === page) continue
     if (item.type === 'chunk') {

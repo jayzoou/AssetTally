@@ -14,6 +14,8 @@
 
 在 React、Vue 3 或原生 HTML 项目中，只需修改 `vite.config.ts`。AssetTally 自动生成响应式图片，减少 CSS 渲染阻塞，协调首屏图片、入口脚本和关键字体的加载顺序。保留原有入口、路由和输出目录，纯 HTML 页面不额外注入脚本。
 
+使用 SidePages 和 Vite 8 时，AssetTally 还会按页判断能否内联独占样式、提前加载水合模块。详见下文的静态生成与水合说明，包含 CSP 配置和适用边界。
+
 构建摘要显示产物体积变化。按需启用 Chromium 验证，还能在本地 HTML 报告中对比实际下载量、FCP、LCP 和 CLS。
 
 ## 接入
@@ -39,9 +41,26 @@ export default defineConfig({
 
 React 项目用 `plugins: [react(), assetTally()]`，Vue 项目用 `plugins: [vue(), assetTally()]`。继续执行原来的 `vite build` 和 `vite preview`。开发时显示原图，构建时按引用位置选择资源。插件保留源码和 `public` 原件，无需额外运行时依赖，纯 HTML 不增加脚本。
 
-**静态生成与水合**　检测到 SidePages 时，整个构建进入只读模式，包括混合 SPA 和静态路由。插件保留服务端和客户端的原始标记，仍可分析体积、验证页面。详细报告会标注 `buildTier: 'disabled'` 和 `hydrationSource: 'sidepages'`。请勿在水合页面上使用仅适用于客户端的忽略属性。
+### 静态生成与水合
 
-如果项目在 Vite 结束后继续修改 HTML，建议对最终产物执行 `npx assettally verify dist --runs 3`。插件内验证只能看到 Vite 关闭钩子执行时已有的文件。
+SidePages 1.1.0 配合 Vite 8 时，只需在 Vite 插件中注册 `assetTally()`，沿用站点的构建命令。无需浏览器或手填路由。插件保护客户端模块图，等 SidePages 组装完 HTML 后再逐页检查。支持多入口、Vite manifest、子路径部署和混合路由。
+
+- 页面独占的阻塞样式可在原位置替换为 `<style>`。每页 CSS 预算为 gzip 估算 4 KiB，计入 HTML 的预计传输量不得增加。共享样式、脚本仍引用的样式、带加载条件或依赖相对路径的样式保留外链。保留原文件供导航使用，无脚本页不新增脚本。
+- 确认由 `#sidepages-root` 接管，且入口脚本前的 HTML 经 gzip 估算至少为 14 KiB 时，插件可在 head 提前加载入口和最多两个仍有深层静态依赖的小模块。不会预取动态路由。这会增加少量 HTML，可能缩短等待交互的时间。请按实际网络复测。可通过 Vite 的 `build.modulePreload: false` 或插件的 `images.coordinateEntry: false` 关闭。
+- SPA 回退页、边界不明和局部水合页面保持原样。保留正文、图片属性及字体加载策略。服务端标记不要使用仅客户端生效的忽略属性。若服务器或 CDN 下发 CSP，请设置 `inlineCss: false`。用 `renderBlocking: false` 关闭两项 head 优化，或用 `mode: 'audit'` 只读审计静态站。
+- 设置 `report: 'detailed'`，在 `.assettally/build.json` 查看 `staticPages.pages[].decisions`。旧字段 `buildTier: 'disabled'` 只描述客户端变换。请另查 `finalHtml`、`applied`、`htmlDelta` 和 `estimatedRequestDelta`。后续站点脚本还可能改变结果。
+- SidePages 详细报告中的 `staticPages.cssMapping` 比对改写前的页面样式和客户端构建图。`composites` 列出能按顺序匹配到多份客户端 CSS 的静态文件，`adjacent` 记录相邻样式在其他页面和动态依赖中的复用情况。依赖次数不等于下载次数。此项诊断不改写链接或加载器，设置 `analyze: { css: false }` 可关闭。详见[共享映射实测](https://github.com/jayzoou/AssetTally/blob/main/docs/css-mapping.zh-CN.md)。
+
+**Vite 之后才生成 HTML** 时，先注册 `assetTally({ ssg: 'external' })`，即使 Vite 看不到渲染器也能保护客户端。在构建脚本完成渲染后、计算哈希、预压缩或导出索引之前调用同一个页面优化器。
+
+```js
+import { optimizeStaticPages } from 'assettally'
+
+const report = await optimizeStaticPages('dist', { base: '/' })
+console.log(report.applied, report.failed)
+```
+
+后处理接受 `mode`、`inlineCss`、`renderBlocking` 和 `base`。两处应传入相同的开关。仅处理无脚本页面中符合条件的本地绝对路径样式，拒绝符号链接。请使用独立产物目录。所有站点脚本结束后运行 `npx assettally verify dist --runs 3`。详见[架构、兼容性与博客实测](https://github.com/jayzoou/AssetTally/blob/main/docs/ssg.zh-CN.md)。
 
 **看懂构建摘要。** `Image files` 显示生成图片减去被移除的原图和公开副本节省量后的字节变化。正值表示图片文件占用增加，手机实际下载量仍可能下降。`build window` 包含 Vite 构建时间。用 `report: 'detailed'` 查看明细，按需开启浏览器验证来测量下载量。
 
@@ -177,7 +196,7 @@ CDN、反向代理或 `vite preview` 的 CORS 中间件可能只在请求时添�
 
 ### 入口样式
 
-默认 `inlineCss: 'auto'`。仅当单个 HTML 入口引用一份独占的、带内容哈希的 Vite 样式表时，插件才考虑原位内联整份 CSS。浏览器可少发一次阻塞请求，构建目录也不会多留一份相同的样式。图片与字体 URL 保持原样。
+普通客户端构建默认 `inlineCss: 'auto'`。仅当单个 HTML 入口引用一份独占的、带内容哈希的 Vite 样式表时，插件才考虑原位内联整份 CSS。浏览器可少发一次阻塞请求，构建目录也不会多留一份相同的样式。图片与字体 URL 保持原样。
 
 - 纯 HTML 的 gzip 估算范围为 12–32 KiB。入口模块在样式前声明时，上限为 64 KiB。原始 CSS 最多 384 KiB。
 - 对于 gzip 估算在 1.5 KiB 至 12 KiB 之间的小样式，只有单个入口脚本直接依赖它、没有嵌套 `@import`、其他静态模块或竞争的关键请求，且 HTML 原始字节与 CSS 的 gzip 估算之和不超过 14 KiB 时，才考虑内联。可在 `renderBlocking.entryDependency` 查看依赖关系。这个预算用于估算首次访问，实际网络与重复访问的缓存收益会有差异。
@@ -277,6 +296,7 @@ assetTally({
 
 | 选项 | 用途 |
 | --- | --- |
+| `ssg` | 默认 `'auto'`，用 `'external'` 在外部渲染前保护客户端 |
 | `mode` | 默认 `'optimize'`，`'audit'` 只统计 |
 | `images` | 设为 `false` 停用图片优化。`elements`、`backgrounds`、`public` 分别控制标签、CSS 背景和 public 来源 |
 | `images.dataSources` | 默认开启。关闭后跳过列表、对象属性分析及复用字段的选图信息传递 |
@@ -291,7 +311,7 @@ assetTally({
 | `images.backgroundResponsive` | 默认 `true`。关闭后背景只做同宽优化。关闭 `responsive` 也会禁用背景候选 |
 | `images.priority` | 默认 `true`。设为 `false` 停用图片优先级提示、预加载和关联的延迟加载 |
 | `images.deferSections` | 默认 `true`，依赖 `images.priority`。控制后续区块与隐藏弹窗图片的延迟加载 |
-| `inlineCss` | 默认 `'auto'`。可选 `true` 或 `false`，控制单入口样式内联 |
+| `inlineCss` | 默认 `'auto'`。可选 `true` 或 `false`，控制单入口和静态页面样式内联 |
 | `manifestConcurrency` | 默认 `4`，可选 `1`–`4`。仅控制清单读取后的区块请求，受 `renderBlocking` 总开关控制 |
 | `renderBlocking` | 默认 `true`。控制启动阶段的小型 JSON 并行读取与加载界面徽标预加载 |
 | `layoutStability` | 默认 `true`。设为 `false` 关闭遮罩过渡和 Canvas 占位优化。审计模式不改写样式 |

@@ -15,6 +15,14 @@ import { validateVerify } from './verify-options.js'
 export type { AssetTallyOptions, Rule, ImageOptions, Method, Ignore } from './config.js'
 export type { VerifyOptions } from './verify.js'
 
+export type { StaticOptions, StaticReport } from './static-pages.js'
+export async function optimizeStaticPages(
+  directory: string,
+  options?: import('./static-pages.js').StaticOptions,
+): Promise<import('./static-pages.js').StaticReport> {
+  return (await import('./static-pages.js')).optimizeStaticPages(directory, options)
+}
+
 function inputFiles(c: ResolvedConfig) {
   const input = c.build.rollupOptions.input ?? 'index.html'
   return (typeof input === 'string' ? [input] : Object.values(input)).map((p) => resolve(c.root, p))
@@ -25,6 +33,7 @@ export function assetTally(settings: AssetTallyOptions = {}): Plugin {
   if (settings.verify !== undefined && typeof settings.verify !== 'boolean') validateVerify(settings.verify)
   let c: ResolvedConfig
   let current: Context | undefined
+  let clientChanged = false
   let start = 0
   let built: string | undefined
   let summary: import('./timing.js').BuildSummary | undefined
@@ -34,13 +43,14 @@ export function assetTally(settings: AssetTallyOptions = {}): Plugin {
     stage: 'transform' | 'bundle' | 'html',
     fn: (this: T, ...args: A) => Promise<R>,
   ) {
-    if (options.report !== 'detailed') return fn
     return async function (this: T, ...args: A) {
       const clock = current?.clock
       if (stage === 'bundle') clock?.next('bundle')
       const end = clock?.enter(stage)
       try {
-        return await fn.apply(this, args)
+        const result = await fn.apply(this, args)
+        if (stage !== 'bundle' && result != null && settings.mode !== 'audit') clientChanged = true
+        return result
       } finally {
         end?.()
         if (stage === 'bundle') clock?.next('output')
@@ -65,11 +75,21 @@ export function assetTally(settings: AssetTallyOptions = {}): Plugin {
       // SidePages compiles the static HTML in a separate renderer. Its
       // client graph alone cannot safely change image URLs or attributes.
       const sidepages = c.plugins.some((p) => p.name === 'sidepages' || p.name.startsWith('sidepages:'))
+      clientChanged = false
+      const generator = sidepages
+        ? 'sidepages'
+        : c.plugins
+            .map((p) => p.name)
+            .find((n) =>
+              /^(vite-react-static|vite-plugin-ssr|vite-ssg|astro|vitepress|nuxt|prerender)(:|$)/.test(n),
+            )
+            ?.split(':')[0]
       const hydration = !!(
-        sidepages ||
+        settings.ssg === 'external' ||
+        generator ||
         c.build.ssr ||
         c.build.ssrManifest ||
-        /vite-react-static|vite-plugin-ssr|vite-ssg|astro:|vitepress|nuxt:|prerender/.test(plugins)
+        /(?:^|[ :_-])prerender(?:[ :_-]|$)/.test(plugins)
       )
       const supported =
         isBuild() &&
@@ -124,6 +144,14 @@ export function assetTally(settings: AssetTallyOptions = {}): Plugin {
           lateImages: new Map(),
         },
         options,
+        generator,
+        signals: hydration
+          ? [
+              ...(generator ? ['plugin:' + generator] : []),
+              ...(c.build.ssrManifest ? ['ssr-manifest'] : []),
+              ...(settings.ssg === 'external' ? ['external'] : []),
+            ]
+          : [],
         hydration,
         hydrationSource: sidepages ? 'sidepages' : hydration ? 'ssr-or-prerender' : undefined,
         enabled: !!supported && !!(options.cache || tmp || settings.images === false),
@@ -202,6 +230,7 @@ export function assetTally(settings: AssetTallyOptions = {}): Plugin {
       let mounts: ReturnType<typeof htmlSites>['mounts'] | undefined
       let entry: string | undefined
       const classic = new Set<string>()
+      const inlineScripts = new Map<string, string>()
       const resolver: import('./transform.js').Resolver = async (url, from) => {
         const hit = await this.resolve(url, slash(from), { skipSelf: true })
         return hit && !hit.external ? nativeId(hit.id) : undefined
@@ -261,14 +290,35 @@ export function assetTally(settings: AssetTallyOptions = {}): Plugin {
           const asset = await resolveAsset(c, url, id, async () => undefined)
           ctx.protectedFiles.add(asset?.path ?? '*')
         }
-        // Still inspect classic scripts for hydration, without crawling
-        // their dependencies as part of the Vite module graph.
-        for (const match of code.matchAll(/<script\b[^>]*?\bsrc\s*=\s*["']([^"'?#]+)["']/gi)) {
-          const path = resolve(match[1].startsWith('/') ? c.root : dirname(id), match[1].replace(/^\//, ''))
-          if (inside(c.root, path) && /\.[jt]sx?$/.test(path)) {
+        if (doc.prerendered) ctx.signals?.push('prerendered-markup')
+        for (const [i, script] of doc.inlineScripts.entries())
+          inlineScripts.set(id + '.inline' + i + '.js', script)
+        for (const src of doc.scripts) {
+          if (/^(?:\/\/|[\w-]+:)/.test(src) || /[?&](?:raw|url)\b/.test(src)) continue
+          const local = src.split(/[?#]/)[0]
+          const path = resolve(local.startsWith('/') ? c.root : dirname(id), local.replace(/^\//, ''))
+          if (inside(c.root, path) && /\.[cm]?[jt]sx?$/.test(path)) {
             inputs.push(path)
-            if (!modules.some((m) => m.src === match[1])) classic.add(path)
+            if (!modules.some((m) => m.src === src)) classic.add(path)
           }
+        }
+      }
+      if (
+        isBuild() &&
+        (inlineScripts.size || inputs.some((p) => !p.endsWith('.html')) || ctx.signals?.length)
+      ) {
+        const { hydrationGraph } = await import('./hydration.js')
+        const evidence = [
+          ...(ctx.signals ?? []),
+          ...(await hydrationGraph(c.root, inputs, resolver, inlineScripts)),
+        ]
+        if (evidence.length) {
+          ctx.enabled = false
+          ctx.hydration = true
+          ctx.hydrationSource = 'hydration-entry'
+          ctx.signals = evidence
+          ctx.clock?.next('modules')
+          return
         }
       }
       const modules = inputs.filter((p) => !classic.has(p) && /\.[jt]sx?$/.test(p))
@@ -334,11 +384,6 @@ export function assetTally(settings: AssetTallyOptions = {}): Plugin {
             ...(await moduleSheets(c.root, path, source, ctx.styles, resolver, options.containerSizes)),
           )
           done?.()
-        }
-        if (/\b(?:hydrateRoot|createSSRApp|ReactDOM\.hydrate)\b/.test(source)) {
-          ctx.enabled = false
-          ctx.hydration = true
-          ctx.hydrationSource = 'hydration-entry'
         }
       }
       if (
@@ -914,6 +959,25 @@ export function assetTally(settings: AssetTallyOptions = {}): Plugin {
         return await transformSites(ctx, code, id, sites, resolver, optimize, css, styleEdits)
       }),
     },
+    async moduleParsed(info) {
+      const ctx = current
+      if (
+        !ctx ||
+        !isBuild() ||
+        ctx.hydration ||
+        info.id.includes('/node_modules/') ||
+        !info.code ||
+        !/(?:hydrateRoot|createSSRApp|\bhydrate\b)/.test(info.code)
+      )
+        return
+      const { inspectScript } = await import('./hydration.js')
+      const { calls } = inspectScript(info.code, info.id)
+      if (!calls.size) return
+      ctx.hydration = true
+      ctx.enabled = false
+      ctx.hydrationSource = 'hydration-entry'
+      ctx.signals = [...calls].map((call) => 'late:' + slash(relative(c.root, info.id)) + '#' + call)
+    },
     async buildEnd() {
       const ctx = current
       ctx?.styles.parsedCss?.clear()
@@ -959,6 +1023,14 @@ export function assetTally(settings: AssetTallyOptions = {}): Plugin {
       order: 'post',
       handler: timed('bundle', async function (output, bundle) {
         const ctx = current
+        if (ctx?.hydration && isBuild() && this.environment.name === 'client') {
+          if (clientChanged || ctx.emitted.size)
+            this.error(
+              'Hydration detected after client changes. Use assetTally({ssg: "external"}) before generating HTML.',
+            )
+          ctx.staticPages = await (await import('./static-pages.js')).optimizeBundle(ctx, bundle, settings)
+          return
+        }
         if (ctx && copies && this.environment.name === 'client') {
           const files = await copies
           const occupied = new Set(Object.keys(bundle).map((x) => x.toLowerCase()))

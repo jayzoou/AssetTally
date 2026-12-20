@@ -182,6 +182,7 @@ export async function finish(
   const timings = ctx.clock?.snapshot()
   summarize?.({
     hydrationSource: ctx.hydrationSource,
+    staticApplied: ctx.staticPages?.applied,
     elapsedMs,
     totalBytes,
     encoded,
@@ -193,9 +194,7 @@ export async function finish(
   const log = () => {
     if (ctx.hydrationSource)
       config.logger.info(
-        '[AssetTally] Read-only build (' +
-          ctx.hydrationSource +
-          '). Asset rewrites disabled to preserve hydration.',
+        `[AssetTally] Client markup protected (${ctx.hydrationSource}). ${ctx.staticPages?.applied ?? 0} head changes across ${ctx.staticPages?.pages.length ?? 0} documents · ${ctx.staticPages?.htmlDelta ?? 0} B HTML delta${ctx.staticPages?.finalHtml ? '' : ' · final HTML unconfirmed'}`,
       )
     const summary = Object.entries(visibleTotals)
       .map(([k, n]) => k + ' ' + (n / 1024).toFixed(1) + ' KiB')
@@ -216,7 +215,7 @@ export async function finish(
   const optimizedFiles = files.filter((f) => assetFiles.has(f.path))
   const report = {
     schema: 1,
-    version: '0.1.0',
+    version: '0.2.0',
     buildId: digest!.digest('hex'),
     totalBytes,
     pruned: ctx.pruned,
@@ -308,6 +307,7 @@ export async function finish(
     priorityImages: rows.filter((r) => r.priority).length,
     variants: variants.size,
     hydrationSource: ctx.hydrationSource,
+    staticPages: ctx.staticPages,
     buildTier: !ctx.enabled ? 'disabled' : ctx.skippedPrepass ? 'light' : (ctx.buildTier ?? 'direct'),
     skippedPrepass: ctx.skippedPrepass,
     ...ctx.encoder.stats,

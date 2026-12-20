@@ -98,8 +98,14 @@ export function Docs({ zh }: Language) {
           </p>
           <p>
             {t(
-              'Use audit mode for custom SSR. Recognized prerendering and hydration setups such as SidePages run read-only. You can still verify the final static site with the CLI.',
-              '自定义 SSR 推荐使用 audit 模式。检测到 SidePages 等预渲染或水合方案后，插件只读分析。仍可用 CLI 验证最终静态站点。',
+              'With SidePages 1.1 on Vite 8, assetTally() can inline small page-specific styles and preload late hydration modules. Shared CSS stays linked. Set inlineCss to false if your server blocks inline styles.',
+              '在 Vite 8 和 SidePages 1.1 中，assetTally() 会按页判断能否内联小型独占样式、提前加载水合模块。共享 CSS 保留外链。服务器禁止内联样式时，请设置 inlineCss: false。',
+            )}
+          </p>
+          <p>
+            {t(
+              "Use mode: 'audit' for read-only analysis. If a separate generator writes HTML after Vite, set ssg: 'external' and run optimizeStaticPages() on the generated directory. Verify the finished site with the CLI.",
+              "仅审计可设置 mode: 'audit'。若使用独立生成器在 Vite 构建后写入 HTML，请设置 ssg: 'external'，再对生成目录调用 optimizeStaticPages()。最后用 CLI 验证成品。",
             )}
           </p>
         </article>

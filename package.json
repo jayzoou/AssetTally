@@ -1,7 +1,7 @@
 {
   "name": "assettally",
-  "version": "0.1.0",
-  "description": "Vite plugin for responsive images, critical CSS and font preloading in React, Vue and HTML. Verify page performance locally with Chromium.",
+  "version": "0.2.0",
+  "description": "Vite plugin for responsive images, critical CSS, font preloading and SidePages static HTML optimization. Verify performance locally with Chromium.",
   "type": "module",
   "license": "MIT",
   "author": "AssetTally contributors",
@@ -22,6 +22,8 @@
     "react",
     "vue",
     "html",
+    "ssg",
+    "sidepages",
     "image-optimization",
     "responsive-images",
     "webp",
@@ -100,6 +102,7 @@
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "sass": "1.109.0",
+    "sidepages": "1.1.0",
     "typescript": "~5.9.3",
     "vite": "^8.0.0",
     "vue": "^3.5.0"

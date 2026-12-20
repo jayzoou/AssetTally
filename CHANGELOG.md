@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0
+
+- Optimize eligible SidePages output on Vite 8. Inline small page-specific styles at their original position and preload late hydration entries without changing the app markup. Shared CSS and dynamic loaders stay intact.
+- Report decisions per document. Compare static stylesheets with dynamic imports in detailed reports to identify potential duplicate downloads.
+- To keep the previous read-only behavior, use `mode: 'audit'`. Set `inlineCss: false` when the server or CDN disallows inline styles.
+- Detect hydration in local dependencies and inline scripts. Add `ssg: 'external'` and `optimizeStaticPages()` for generators that write HTML after Vite.
+
 ## 0.1.0
 
 - Optimize local PNG and JPEG images in React, Vue 3 and HTML client builds with Vite 7 or 8. Preserve explicit loading hints, source sets and per-image opt-outs.

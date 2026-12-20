@@ -137,6 +137,7 @@ export class BuildClock {
 // Standalone verification must not pull Vite's types into consumers.
 export type HydrationSource = 'sidepages' | 'ssr-or-prerender' | 'hydration-entry'
 export type BuildSummary = {
+  staticApplied?: number
   hydrationSource?: HydrationSource
   elapsedMs: number
   totalBytes: number

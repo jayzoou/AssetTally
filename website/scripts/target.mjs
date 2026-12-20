@@ -9,7 +9,7 @@ const production = 'https://jayzoou.github.io/AssetTally/'
 export async function target() {
   if (!live) return serve()
   const sha = process.env.GITHUB_SHA
-  const { version } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url)))
+  const { version } = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url)))
   const url = new URL(production)
   if (sha) url.searchParams.set('verify', sha)
   for (let attempt = 0; ; attempt++) {

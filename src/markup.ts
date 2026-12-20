@@ -43,6 +43,9 @@ export function htmlSites(code: string) {
   const styleLinks: { href: string; start: number; end: number }[] = []
   const styles: string[] = []
   const canvasScripts: string[] = []
+  const scripts: string[] = []
+  const inlineScripts: string[] = []
+  let prerendered = false
   const icons: string[] = []
   const viewports: number[] = []
   let customBase = false
@@ -65,6 +68,21 @@ export function htmlSites(code: string) {
         return pos ? [{ name: a.name, value: a.value, start: pos.startOffset, end: pos.endOffset }] : []
       })
       const get = (key: string) => attrs.find((a) => a.name === key)?.value
+      if (
+        !picture &&
+        (node.tagName === 'astro-island' ||
+          attrs.some((a) => ['data-island', 'data-server-rendered', 'data-reactroot'].includes(a.name)))
+      )
+        prerendered = true
+      if (
+        !picture &&
+        node.tagName === 'script' &&
+        /^(?:module|(?:text|application)\/javascript)?$/i.test(get('type') ?? '')
+      ) {
+        const src = get('src')
+        if (src) scripts.push(src)
+        else for (const child of node.childNodes) if ('value' in child) inlineScripts.push(child.value)
+      }
       if (
         node.tagName === 'meta' &&
         parent?.item.tag === 'head' &&
@@ -237,6 +255,8 @@ export function htmlSites(code: string) {
     headAt = shell.headAt
     headEnd = shell.headEnd
     modules.push(shell.entry)
+    scripts.push(shell.entry.src)
+    if (shell.inline) inlineScripts.push(shell.inline)
     if (shell.built) criticalRequests.push({ at: shell.entry.start, image: false, secondary: false })
     for (const at of shell.modulePreloads) criticalRequests.push({ at, image: false, secondary: false })
     icons.push(...shell.icons)
@@ -269,6 +289,9 @@ export function htmlSites(code: string) {
     criticalRequests,
     styles,
     canvasScripts,
+    scripts,
+    inlineScripts,
+    prerendered,
     icons,
     viewports,
     blocks,

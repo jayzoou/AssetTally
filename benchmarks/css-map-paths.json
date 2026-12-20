@@ -1,0 +1,49 @@
+[
+  {
+    "spa": true,
+    "steps": [
+      "/posts/frontend/click-to-screen/",
+      "/posts/frontend/react-for-vue/",
+      "/posts/frontend/click-to-screen/"
+    ]
+  },
+  {
+    "spa": true,
+    "steps": ["/posts/ai/why-ai-is-smart/", "/posts/ai/how-ai-learns/", "/posts/ai/why-ai-is-smart/"]
+  },
+  {
+    "spa": true,
+    "steps": ["/posts/algorithm/array/", "/posts/algorithm/sliding_window/", "/posts/algorithm/array/"]
+  },
+  {
+    "spa": true,
+    "steps": [
+      "/",
+      "/posts/frontend/react-for-vue/",
+      "/posts/frontend/click-to-screen/",
+      "/posts/frontend/react-for-vue/"
+    ]
+  },
+  {
+    "spa": false,
+    "steps": [
+      "/posts/js_core/",
+      "/posts/frontend/react-for-vue/",
+      "/posts/ai/llm-sse-streaming-chat/",
+      "/posts/algorithm/array/",
+      "/posts/algorithm/hash/",
+      "/posts/algorithm/array/"
+    ]
+  },
+  {
+    "spa": false,
+    "steps": [
+      "/projects/",
+      "/posts/js_core/",
+      "/skills/",
+      "/posts/frontend/react-for-vue/",
+      "/posts/js_core/",
+      "/posts/frontend/react-for-vue/"
+    ]
+  }
+]

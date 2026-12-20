@@ -1,0 +1,652 @@
+{
+  "staticFiles": 41,
+  "clientFiles": 49,
+  "composites": [
+    {
+      "file": "assets/reader-Khi-krp4.css",
+      "pages": 30,
+      "parts": [
+        {
+          "file": "assets/ArticleSeries-RUKrOU7d.css",
+          "dynamicEdges": 5
+        },
+        {
+          "file": "assets/ArticleLayout-XXgoOm-F.css",
+          "dynamicEdges": 1
+        }
+      ]
+    }
+  ],
+  "adjacent": [
+    {
+      "left": "assets/main-DfraZSr2.css",
+      "right": "assets/ReplyStatus-u-iE6H4x.css",
+      "together": 1,
+      "otherLeft": 41,
+      "otherRight": 0,
+      "dynamicLeft": 39,
+      "dynamicRight": 2,
+      "dynamicTogether": 1
+    },
+    {
+      "left": "assets/ReplyStatus-u-iE6H4x.css",
+      "right": "assets/Index-DLlbuC8K.css",
+      "together": 1,
+      "otherLeft": 0,
+      "otherRight": 0,
+      "dynamicLeft": 2,
+      "dynamicRight": 1,
+      "dynamicTogether": 1
+    },
+    {
+      "left": "assets/main-DfraZSr2.css",
+      "right": "assets/Index-BDMLi7oq.css",
+      "together": 1,
+      "otherLeft": 41,
+      "otherRight": 0,
+      "dynamicLeft": 39,
+      "dynamicRight": 1,
+      "dynamicTogether": 0
+    },
+    {
+      "left": "assets/Index-BDMLi7oq.css",
+      "right": "assets/reading-DL1GQMds.css",
+      "together": 1,
+      "otherLeft": 0,
+      "otherRight": 1,
+      "dynamicLeft": 1,
+      "dynamicRight": 2,
+      "dynamicTogether": 1
+    },
+    {
+      "left": "assets/main-DfraZSr2.css",
+      "right": "assets/SearchField-B7D-rINa.css",
+      "together": 5,
+      "otherLeft": 37,
+      "otherRight": 0,
+      "dynamicLeft": 39,
+      "dynamicRight": 5,
+      "dynamicTogether": 0
+    },
+    {
+      "left": "assets/main-DfraZSr2.css",
+      "right": "assets/PanoramaLesson-CBdA5rtt.css",
+      "together": 4,
+      "otherLeft": 38,
+      "otherRight": 0,
+      "dynamicLeft": 39,
+      "dynamicRight": 4,
+      "dynamicTogether": 0
+    },
+    {
+      "left": "assets/PanoramaLesson-CBdA5rtt.css",
+      "right": "assets/RelatedTools-CsPy6kHf.css",
+      "together": 3,
+      "otherLeft": 1,
+      "otherRight": 29,
+      "dynamicLeft": 4,
+      "dynamicRight": 3,
+      "dynamicTogether": 0
+    },
+    {
+      "left": "assets/RelatedTools-CsPy6kHf.css",
+      "right": "assets/reader-Khi-krp4.css",
+      "together": 30,
+      "otherLeft": 2,
+      "otherRight": 0,
+      "dynamicLeft": 3,
+      "dynamicRight": 0,
+      "dynamicTogether": 0
+    },
+    {
+      "left": "assets/reader-Khi-krp4.css",
+      "right": "assets/Playback-Fit918UX.css",
+      "together": 2,
+      "otherLeft": 28,
+      "otherRight": 7,
+      "dynamicLeft": 0,
+      "dynamicRight": 9,
+      "dynamicTogether": 0
+    },
+    {
+      "left": "assets/Playback-Fit918UX.css",
+      "right": "assets/LabControls-DXOguMbz.css",
+      "together": 1,
+      "otherLeft": 8,
+      "otherRight": 1,
+      "dynamicLeft": 9,
+      "dynamicRight": 2,
+      "dynamicTogether": 1
+    },
+    {
+      "left": "assets/LabControls-DXOguMbz.css",
+      "right": "assets/agent-loop-guardrails-mcp-DDToSG1m.css",
+      "together": 1,
+      "otherLeft": 1,
+      "otherRight": 0,
+      "dynamicLeft": 2,
+      "dynamicRight": 1,
+      "dynamicTogether": 1
+    },
+    {
+      "left": "assets/main-DfraZSr2.css",
+      "right": "assets/RelatedTools-CsPy6kHf.css",
+      "together": 26,
+      "otherLeft": 16,
+      "otherRight": 6,
+      "dynamicLeft": 39,
+      "dynamicRight": 3,
+      "dynamicTogether": 0
+    },
+    {
+      "left": "assets/reader-Khi-krp4.css",
+      "right": "assets/codex-independent-judgment-BN_37KeH.css",
+      "together": 1,
+      "otherLeft": 29,
+      "otherRight": 0,
+      "dynamicLeft": 0,
+      "dynamicRight": 1,
+      "dynamicTogether": 0
+    },
+    {
+      "left": "assets/codex-independent-judgment-BN_37KeH.css",
+      "right": "assets/lab-DxGbh9tA.css",
+      "together": 1,
+      "otherLeft": 0,
+      "otherRight": 25,
+      "dynamicLeft": 1,
+      "dynamicRight": 26,
+      "dynamicTogether": 1
+    },
+    {
+      "left": "assets/reader-Khi-krp4.css",
+      "right": "assets/Reading-F4IXAStm.css",
+      "together": 10,
+      "otherLeft": 20,
+      "otherRight": 13,
+      "dynamicLeft": 0,
+      "dynamicRight": 23,
+      "dynamicTogether": 0
+    },
+    {
+      "left": "assets/Reading-F4IXAStm.css",
+      "right": "assets/lab-DxGbh9tA.css",
+      "together": 23,
+      "otherLeft": 0,
+      "otherRight": 3,
+      "dynamicLeft": 23,
+      "dynamicRight": 26,
+      "dynamicTogether": 23
+    },
+    {
+      "left": "assets/lab-DxGbh9tA.css",
+      "right": "assets/how-ai-follows-instructions-C_Lv25vV.css",
+      "together": 1,
+      "otherLeft": 25,
+      "otherRight": 0,
+      "dynamicLeft": 26,
+      "dynamicRight": 1,
+      "dynamicTogether": 1
+    },
+    {
+      "left": "assets/lab-DxGbh9tA.css",
+      "right": "assets/Playback-Fit918UX.css",
+      "together": 6,
+      "otherLeft": 20,
+      "otherRight": 3,
+      "dynamicLeft": 26,
+      "dynamicRight": 9,
+      "dynamicTogether": 5
+    },
+    {
+      "left": "assets/Playback-Fit918UX.css",
+      "right": "assets/how-ai-learns-C1PDuluV.css",
+      "together": 1,
+      "otherLeft": 8,
+      "otherRight": 0,
+      "dynamicLeft": 9,
+      "dynamicRight": 1,
+      "dynamicTogether": 1
+    },
+    {
+      "left": "assets/lab-DxGbh9tA.css",
+      "right": "assets/how-attention-works-DYctwFdz.css",
+      "together": 1,
+      "otherLeft": 25,
+      "otherRight": 0,
+      "dynamicLeft": 26,
+      "dynamicRight": 1,
+      "dynamicTogether": 1
+    },
+    {
+      "left": "assets/Playback-Fit918UX.css",
+      "right": "assets/llm-sse-streaming-chat-C-OgSVFY.css",
+      "together": 1,
+      "otherLeft": 8,
+      "otherRight": 0,
+      "dynamicLeft": 9,
+      "dynamicRight": 1,
+      "dynamicTogether": 1
+    },
+    {
+      "left": "assets/PanoramaLesson-CBdA5rtt.css",
+      "right": "assets/LabControls-DXOguMbz.css",
+      "together": 1,
+      "otherLeft": 3,
+      "otherRight": 1,
+      "dynamicLeft": 4,
+      "dynamicRight": 2,
+      "dynamicTogether": 1
+    },
+    {
+      "left": "assets/LabControls-DXOguMbz.css",
+      "right": "assets/RelatedTools-CsPy6kHf.css",
+      "together": 1,
+      "otherLeft": 1,
+      "otherRight": 31,
+      "dynamicLeft": 2,
+      "dynamicRight": 3,
+      "dynamicTogether": 0
+    },
+    {
+      "left": "assets/reader-Khi-krp4.css",
+      "right": "assets/llm-sse-to-ai-sdk-el-PZGcC.css",
+      "together": 1,
+      "otherLeft": 29,
+      "otherRight": 0,
+      "dynamicLeft": 0,
+      "dynamicRight": 1,
+      "dynamicTogether": 0
+    },
+    {
+      "left": "assets/Playback-Fit918UX.css",
+      "right": "assets/why-ai-is-smart-CA9VXnk2.css",
+      "together": 1,
+      "otherLeft": 8,
+      "otherRight": 0,
+      "dynamicLeft": 9,
+      "dynamicRight": 1,
+      "dynamicTogether": 1
+    },
+    {
+      "left": "assets/lab-DxGbh9tA.css",
+      "right": "assets/Kit-B9WZh7rK.css",
+      "together": 1,
+      "otherLeft": 25,
+      "otherRight": 13,
+      "dynamicLeft": 26,
+      "dynamicRight": 14,
+      "dynamicTogether": 1
+    },
+    {
+      "left": "assets/Kit-B9WZh7rK.css",
+      "right": "assets/Panorama-Cy3cBKMg.css",
+      "together": 1,
+      "otherLeft": 13,
+      "otherRight": 14,
+      "dynamicLeft": 14,
+      "dynamicRight": 15,
+      "dynamicTogether": 1
+    },
+    {
+      "left": "assets/Panorama-Cy3cBKMg.css",
+      "right": "assets/katex-DNR2Akzy.css",
+      "together": 1,
+      "otherLeft": 14,
+      "otherRight": 12,
+      "dynamicLeft": 15,
+      "dynamicRight": 17,
+      "dynamicTogether": 1
+    },
+    {
+      "left": "assets/reader-Khi-krp4.css",
+      "right": "assets/LessonMap-CeDX7c8g.css",
+      "together": 14,
+      "otherLeft": 16,
+      "otherRight": 3,
+      "dynamicLeft": 0,
+      "dynamicRight": 17,
+      "dynamicTogether": 0
+    },
+    {
+      "left": "assets/LessonMap-CeDX7c8g.css",
+      "right": "assets/Reading-F4IXAStm.css",
+      "together": 13,
+      "otherLeft": 4,
+      "otherRight": 10,
+      "dynamicLeft": 17,
+      "dynamicRight": 23,
+      "dynamicTogether": 13
+    },
+    {
+      "left": "assets/lab-DxGbh9tA.css",
+      "right": "assets/Panorama-Cy3cBKMg.css",
+      "together": 13,
+      "otherLeft": 13,
+      "otherRight": 2,
+      "dynamicLeft": 26,
+      "dynamicRight": 15,
+      "dynamicTogether": 13
+    },
+    {
+      "left": "assets/Panorama-Cy3cBKMg.css",
+      "right": "assets/Lesson-Cjm9kbXA.css",
+      "together": 13,
+      "otherLeft": 2,
+      "otherRight": 0,
+      "dynamicLeft": 15,
+      "dynamicRight": 13,
+      "dynamicTogether": 13
+    },
+    {
+      "left": "assets/Lesson-Cjm9kbXA.css",
+      "right": "assets/Kit-B9WZh7rK.css",
+      "together": 12,
+      "otherLeft": 1,
+      "otherRight": 2,
+      "dynamicLeft": 13,
+      "dynamicRight": 14,
+      "dynamicTogether": 12
+    },
+    {
+      "left": "assets/Kit-B9WZh7rK.css",
+      "right": "assets/katex-DNR2Akzy.css",
+      "together": 7,
+      "otherLeft": 7,
+      "otherRight": 6,
+      "dynamicLeft": 14,
+      "dynamicRight": 17,
+      "dynamicTogether": 7
+    },
+    {
+      "left": "assets/katex-DNR2Akzy.css",
+      "right": "assets/order-MF6vyqaC.css",
+      "together": 2,
+      "otherLeft": 11,
+      "otherRight": 1,
+      "dynamicLeft": 17,
+      "dynamicRight": 3,
+      "dynamicTogether": 2
+    },
+    {
+      "left": "assets/katex-DNR2Akzy.css",
+      "right": "assets/keep-CZaCxPW6.css",
+      "together": 1,
+      "otherLeft": 12,
+      "otherRight": 2,
+      "dynamicLeft": 17,
+      "dynamicRight": 3,
+      "dynamicTogether": 1
+    },
+    {
+      "left": "assets/SearchField-B7D-rINa.css",
+      "right": "assets/Panorama-Cy3cBKMg.css",
+      "together": 1,
+      "otherLeft": 4,
+      "otherRight": 14,
+      "dynamicLeft": 5,
+      "dynamicRight": 15,
+      "dynamicTogether": 1
+    },
+    {
+      "left": "assets/Kit-B9WZh7rK.css",
+      "right": "assets/keep-CZaCxPW6.css",
+      "together": 2,
+      "otherLeft": 12,
+      "otherRight": 1,
+      "dynamicLeft": 14,
+      "dynamicRight": 3,
+      "dynamicTogether": 2
+    },
+    {
+      "left": "assets/keep-CZaCxPW6.css",
+      "right": "assets/katex-DNR2Akzy.css",
+      "together": 2,
+      "otherLeft": 1,
+      "otherRight": 11,
+      "dynamicLeft": 3,
+      "dynamicRight": 17,
+      "dynamicTogether": 2
+    },
+    {
+      "left": "assets/Kit-B9WZh7rK.css",
+      "right": "assets/TreePlot-DAraA0nh.css",
+      "together": 3,
+      "otherLeft": 11,
+      "otherRight": 0,
+      "dynamicLeft": 14,
+      "dynamicRight": 4,
+      "dynamicTogether": 3
+    },
+    {
+      "left": "assets/TreePlot-DAraA0nh.css",
+      "right": "assets/katex-DNR2Akzy.css",
+      "together": 3,
+      "otherLeft": 0,
+      "otherRight": 10,
+      "dynamicLeft": 4,
+      "dynamicRight": 17,
+      "dynamicTogether": 3
+    },
+    {
+      "left": "assets/Kit-B9WZh7rK.css",
+      "right": "assets/order-MF6vyqaC.css",
+      "together": 1,
+      "otherLeft": 13,
+      "otherRight": 2,
+      "dynamicLeft": 14,
+      "dynamicRight": 3,
+      "dynamicTogether": 1
+    },
+    {
+      "left": "assets/Lesson-Cjm9kbXA.css",
+      "right": "assets/LiveTree-DRLaQXHA.css",
+      "together": 1,
+      "otherLeft": 12,
+      "otherRight": 1,
+      "dynamicLeft": 13,
+      "dynamicRight": 2,
+      "dynamicTogether": 1
+    },
+    {
+      "left": "assets/LiveTree-DRLaQXHA.css",
+      "right": "assets/Kit-B9WZh7rK.css",
+      "together": 1,
+      "otherLeft": 1,
+      "otherRight": 13,
+      "dynamicLeft": 2,
+      "dynamicRight": 14,
+      "dynamicTogether": 1
+    },
+    {
+      "left": "assets/Playback-Fit918UX.css",
+      "right": "assets/LessonMap-CeDX7c8g.css",
+      "together": 3,
+      "otherLeft": 6,
+      "otherRight": 14,
+      "dynamicLeft": 9,
+      "dynamicRight": 17,
+      "dynamicTogether": 2
+    },
+    {
+      "left": "assets/LessonMap-CeDX7c8g.css",
+      "right": "assets/Index-Dqg9BMXC.css",
+      "together": 1,
+      "otherLeft": 16,
+      "otherRight": 0,
+      "dynamicLeft": 17,
+      "dynamicRight": 1,
+      "dynamicTogether": 1
+    },
+    {
+      "left": "assets/lab-DxGbh9tA.css",
+      "right": "assets/Index-DAtJVWOS.css",
+      "together": 1,
+      "otherLeft": 25,
+      "otherRight": 0,
+      "dynamicLeft": 26,
+      "dynamicRight": 1,
+      "dynamicTogether": 1
+    },
+    {
+      "left": "assets/Playback-Fit918UX.css",
+      "right": "assets/LiveTree-DRLaQXHA.css",
+      "together": 1,
+      "otherLeft": 8,
+      "otherRight": 1,
+      "dynamicLeft": 9,
+      "dynamicRight": 2,
+      "dynamicTogether": 1
+    },
+    {
+      "left": "assets/LiveTree-DRLaQXHA.css",
+      "right": "assets/click-to-screen-CQpKmJMG.css",
+      "together": 1,
+      "otherLeft": 1,
+      "otherRight": 0,
+      "dynamicLeft": 2,
+      "dynamicRight": 1,
+      "dynamicTogether": 1
+    },
+    {
+      "left": "assets/reader-Khi-krp4.css",
+      "right": "assets/react-for-vue-Bu8XAtD2.css",
+      "together": 1,
+      "otherLeft": 29,
+      "otherRight": 0,
+      "dynamicLeft": 0,
+      "dynamicRight": 1,
+      "dynamicTogether": 0
+    },
+    {
+      "left": "assets/react-for-vue-Bu8XAtD2.css",
+      "right": "assets/lab-DxGbh9tA.css",
+      "together": 1,
+      "otherLeft": 0,
+      "otherRight": 25,
+      "dynamicLeft": 1,
+      "dynamicRight": 26,
+      "dynamicTogether": 1
+    },
+    {
+      "left": "assets/main-DfraZSr2.css",
+      "right": "assets/Entry-BCYadMPF.css",
+      "together": 2,
+      "otherLeft": 40,
+      "otherRight": 1,
+      "dynamicLeft": 39,
+      "dynamicRight": 3,
+      "dynamicTogether": 0
+    },
+    {
+      "left": "assets/Entry-BCYadMPF.css",
+      "right": "assets/RelatedTools-CsPy6kHf.css",
+      "together": 2,
+      "otherLeft": 1,
+      "otherRight": 30,
+      "dynamicLeft": 3,
+      "dynamicRight": 3,
+      "dynamicTogether": 0
+    },
+    {
+      "left": "assets/LessonMap-CeDX7c8g.css",
+      "right": "assets/rendering-DQhFFpIx.css",
+      "together": 1,
+      "otherLeft": 16,
+      "otherRight": 0,
+      "dynamicLeft": 17,
+      "dynamicRight": 1,
+      "dynamicTogether": 0
+    },
+    {
+      "left": "assets/SearchField-B7D-rINa.css",
+      "right": "assets/reading-DL1GQMds.css",
+      "together": 1,
+      "otherLeft": 4,
+      "otherRight": 1,
+      "dynamicLeft": 5,
+      "dynamicRight": 2,
+      "dynamicTogether": 1
+    },
+    {
+      "left": "assets/LessonMap-CeDX7c8g.css",
+      "right": "assets/Index-ZQpT6amL.css",
+      "together": 1,
+      "otherLeft": 16,
+      "otherRight": 0,
+      "dynamicLeft": 17,
+      "dynamicRight": 1,
+      "dynamicTogether": 1
+    },
+    {
+      "left": "assets/LessonMap-CeDX7c8g.css",
+      "right": "assets/Entry-BCYadMPF.css",
+      "together": 1,
+      "otherLeft": 16,
+      "otherRight": 2,
+      "dynamicLeft": 17,
+      "dynamicRight": 3,
+      "dynamicTogether": 1
+    },
+    {
+      "left": "assets/Entry-BCYadMPF.css",
+      "right": "assets/Playback-Fit918UX.css",
+      "together": 1,
+      "otherLeft": 2,
+      "otherRight": 8,
+      "dynamicLeft": 3,
+      "dynamicRight": 9,
+      "dynamicTogether": 1
+    },
+    {
+      "left": "assets/Playback-Fit918UX.css",
+      "right": "assets/Index-DLaMA34L.css",
+      "together": 1,
+      "otherLeft": 8,
+      "otherRight": 0,
+      "dynamicLeft": 9,
+      "dynamicRight": 1,
+      "dynamicTogether": 1
+    },
+    {
+      "left": "assets/Index-DLaMA34L.css",
+      "right": "assets/lab-DxGbh9tA.css",
+      "together": 1,
+      "otherLeft": 0,
+      "otherRight": 25,
+      "dynamicLeft": 1,
+      "dynamicRight": 26,
+      "dynamicTogether": 1
+    },
+    {
+      "left": "assets/RelatedTools-CsPy6kHf.css",
+      "right": "assets/Index-BEiQsGXl.css",
+      "together": 1,
+      "otherLeft": 31,
+      "otherRight": 0,
+      "dynamicLeft": 3,
+      "dynamicRight": 1,
+      "dynamicTogether": 1
+    },
+    {
+      "left": "assets/RelatedTools-CsPy6kHf.css",
+      "right": "assets/Index-CJGXdr_k.css",
+      "together": 1,
+      "otherLeft": 31,
+      "otherRight": 0,
+      "dynamicLeft": 3,
+      "dynamicRight": 1,
+      "dynamicTogether": 1
+    },
+    {
+      "left": "assets/main-DfraZSr2.css",
+      "right": "assets/Index-Dhkp2dXN.css",
+      "together": 1,
+      "otherLeft": 41,
+      "otherRight": 0,
+      "dynamicLeft": 39,
+      "dynamicRight": 1,
+      "dynamicTogether": 0
+    }
+  ]
+}
