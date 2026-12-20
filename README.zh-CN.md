@@ -8,6 +8,8 @@
 
 [English](https://github.com/jayzoou/AssetTally/blob/main/README.md) · 简体中文 · [更新日志](https://github.com/jayzoou/AssetTally/blob/main/CHANGELOG.md) · [问题反馈](https://github.com/jayzoou/AssetTally/issues)
 
+[官网](https://jayzoou.github.io/AssetTally/zh/) · [快速开始](https://jayzoou.github.io/AssetTally/zh/docs/) · [性能实测](https://jayzoou.github.io/AssetTally/zh/benchmarks/) · [HooBank 对比报告](https://jayzoou.github.io/AssetTally/zh/reports/hoobank/)
+
 **一次 `vite build`，优化图片和首屏加载。**
 
 在 React、Vue 3 或原生 HTML 项目中，只需修改 `vite.config.ts`。AssetTally 自动生成响应式图片，减少 CSS 渲染阻塞，协调首屏图片、入口脚本和关键字体的加载顺序。保留原有入口、路由和输出目录，纯 HTML 页面不额外注入脚本。

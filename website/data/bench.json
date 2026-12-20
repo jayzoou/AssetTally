@@ -1,0 +1,5689 @@
+{
+  "version": "0.1.0",
+  "vite": "8.4.4",
+  "browser": "159.0.8154.6",
+  "network": {
+    "untilWidth": 600,
+    "downBytesSec": 500000,
+    "upBytesSec": 125000,
+    "latencyMs": 80,
+    "cpu": 4
+  },
+  "projects": [
+    {
+      "slug": "hoobank",
+      "name": "HooBank",
+      "repo": "adrianhajdin/project_hoobank",
+      "kind": "react",
+      "sha": "54887f678438f5196d692de2a42727c2332e8e38",
+      "framework": "19.3.1",
+      "base": "/",
+      "route": "/",
+      "status": "passed",
+      "beforeStatus": "passed",
+      "afterStatus": "passed",
+      "before": {
+        "cold": 1588,
+        "warm": 370,
+        "size": 2697708
+      },
+      "after": {
+        "cold": 2991,
+        "warm": 546,
+        "size": 3314866
+      },
+      "views": [
+        {
+          "viewport": {
+            "width": 390,
+            "height": 823,
+            "dpr": 3
+          },
+          "before": {
+            "metrics": {
+              "bytes": 2439930,
+              "imageBytes": 2333383,
+              "afterBytes": 2439930,
+              "fcp": 524,
+              "lcp": 5284,
+              "cls": 0.0023614930001634245
+            },
+            "level": "repeatable",
+            "observed": true,
+            "reasons": [],
+            "issues": [],
+            "blocked": [],
+            "samples": [
+              {
+                "bytes": 2439930,
+                "imageBytes": 2333383,
+                "afterBytes": 2439930,
+                "fcp": 536,
+                "lcp": 5300,
+                "cls": 0.0023614930001634245,
+                "element": "IMG"
+              },
+              {
+                "bytes": 2439930,
+                "imageBytes": 2333383,
+                "afterBytes": 2439930,
+                "fcp": 492,
+                "lcp": 5268,
+                "cls": 0.0023614930001634245,
+                "element": "IMG"
+              },
+              {
+                "bytes": 2439930,
+                "imageBytes": 2333383,
+                "afterBytes": 2439930,
+                "fcp": 508,
+                "lcp": 5280,
+                "cls": 0.0023614930001634245,
+                "element": "IMG"
+              },
+              {
+                "bytes": 2439930,
+                "imageBytes": 2333383,
+                "afterBytes": 2439930,
+                "fcp": 528,
+                "lcp": 5288,
+                "cls": 0.0023614930001634245,
+                "element": "IMG"
+              },
+              {
+                "bytes": 2439930,
+                "imageBytes": 2333383,
+                "afterBytes": 2439930,
+                "fcp": 524,
+                "lcp": 5284,
+                "cls": 0.0023614930001634245,
+                "element": "IMG"
+              }
+            ]
+          },
+          "after": {
+            "metrics": {
+              "bytes": 915625,
+              "imageBytes": 808195,
+              "afterBytes": 1683923,
+              "fcp": 548,
+              "lcp": 548,
+              "cls": 0
+            },
+            "level": "repeatable",
+            "observed": true,
+            "reasons": [],
+            "issues": [],
+            "blocked": [],
+            "samples": [
+              {
+                "bytes": 915625,
+                "imageBytes": 808195,
+                "afterBytes": 1683923,
+                "fcp": 552,
+                "lcp": 552,
+                "cls": 0,
+                "element": "P"
+              },
+              {
+                "bytes": 915625,
+                "imageBytes": 808195,
+                "afterBytes": 1683923,
+                "fcp": 544,
+                "lcp": 544,
+                "cls": 0,
+                "element": "P"
+              },
+              {
+                "bytes": 915625,
+                "imageBytes": 808195,
+                "afterBytes": 1683923,
+                "fcp": 548,
+                "lcp": 548,
+                "cls": 0,
+                "element": "P"
+              },
+              {
+                "bytes": 915625,
+                "imageBytes": 808195,
+                "afterBytes": 1683923,
+                "fcp": 536,
+                "lcp": 536,
+                "cls": 0.0023614930001634245,
+                "element": "P"
+              },
+              {
+                "bytes": 915625,
+                "imageBytes": 808195,
+                "afterBytes": 1683923,
+                "fcp": 556,
+                "lcp": 556,
+                "cls": 0,
+                "element": "P"
+              }
+            ]
+          },
+          "comparison": {
+            "bytes": "improvement",
+            "imageBytes": "improvement",
+            "afterBytes": "improvement",
+            "fcp": "uncertain",
+            "lcp": "improvement",
+            "cls": "uncertain"
+          },
+          "layoutChanged": false
+        },
+        {
+          "viewport": {
+            "width": 1440,
+            "height": 900,
+            "dpr": 1
+          },
+          "before": {
+            "metrics": {
+              "bytes": 2439930,
+              "imageBytes": 2333383,
+              "afterBytes": 2439930,
+              "fcp": 100,
+              "lcp": 112,
+              "cls": 0.10076233283567496
+            },
+            "level": "repeatable",
+            "observed": true,
+            "reasons": [],
+            "issues": [],
+            "blocked": [],
+            "samples": [
+              {
+                "bytes": 2439930,
+                "imageBytes": 2333383,
+                "afterBytes": 2439930,
+                "fcp": 100,
+                "lcp": 128,
+                "cls": 0.10076233283567496,
+                "element": "IMG"
+              },
+              {
+                "bytes": 2439930,
+                "imageBytes": 2333383,
+                "afterBytes": 2439930,
+                "fcp": 88,
+                "lcp": 144,
+                "cls": 0.10076233283567496,
+                "element": "IMG"
+              },
+              {
+                "bytes": 2439930,
+                "imageBytes": 2333383,
+                "afterBytes": 2439930,
+                "fcp": 96,
+                "lcp": 96,
+                "cls": 0.10076233283567496,
+                "element": "IMG"
+              },
+              {
+                "bytes": 2439930,
+                "imageBytes": 2333383,
+                "afterBytes": 2439930,
+                "fcp": 108,
+                "lcp": 108,
+                "cls": 0.1007441020112633,
+                "element": "IMG"
+              },
+              {
+                "bytes": 2439930,
+                "imageBytes": 2333383,
+                "afterBytes": 2439930,
+                "fcp": 112,
+                "lcp": 112,
+                "cls": 0.10076233283567496,
+                "element": "IMG"
+              }
+            ]
+          },
+          "after": {
+            "metrics": {
+              "bytes": 978279,
+              "imageBytes": 870849,
+              "afterBytes": 978279,
+              "fcp": 88,
+              "lcp": 116,
+              "cls": 0.0016311382780349794
+            },
+            "level": "repeatable",
+            "observed": true,
+            "reasons": [],
+            "issues": [],
+            "blocked": [],
+            "samples": [
+              {
+                "bytes": 978279,
+                "imageBytes": 870849,
+                "afterBytes": 978279,
+                "fcp": 92,
+                "lcp": 116,
+                "cls": 0.0016311382780349794,
+                "element": "IMG"
+              },
+              {
+                "bytes": 978279,
+                "imageBytes": 870849,
+                "afterBytes": 978279,
+                "fcp": 88,
+                "lcp": 116,
+                "cls": 0.0016311382780349794,
+                "element": "IMG"
+              },
+              {
+                "bytes": 978279,
+                "imageBytes": 870849,
+                "afterBytes": 978279,
+                "fcp": 88,
+                "lcp": 88,
+                "cls": 0.0016311382780349794,
+                "element": "IMG"
+              },
+              {
+                "bytes": 978279,
+                "imageBytes": 870849,
+                "afterBytes": 978279,
+                "fcp": 96,
+                "lcp": 124,
+                "cls": 0.0016311382780349794,
+                "element": "IMG"
+              },
+              {
+                "bytes": 978279,
+                "imageBytes": 870849,
+                "afterBytes": 978279,
+                "fcp": 84,
+                "lcp": 112,
+                "cls": 0.0016311382780349794,
+                "element": "IMG"
+              }
+            ]
+          },
+          "comparison": {
+            "bytes": "improvement",
+            "imageBytes": "improvement",
+            "afterBytes": "improvement",
+            "fcp": "uncertain",
+            "lcp": "uncertain",
+            "cls": "improvement"
+          },
+          "layoutChanged": true
+        }
+      ],
+      "control": null
+    },
+    {
+      "slug": "portfolio-v2",
+      "name": "Portfolio V2",
+      "repo": "Sricharan106/portfolio-V2",
+      "kind": "react",
+      "sha": "1f1ab47590fb098ba8e8c895c47d185222fb9091",
+      "framework": "19.2.4",
+      "base": "/",
+      "route": "/",
+      "status": "inconclusive",
+      "beforeStatus": "inconclusive",
+      "afterStatus": "inconclusive",
+      "before": {
+        "cold": 394,
+        "warm": 376,
+        "size": 17921461
+      },
+      "after": {
+        "cold": 1560,
+        "warm": 502,
+        "size": 19969633
+      },
+      "views": [
+        {
+          "viewport": {
+            "width": 390,
+            "height": 823,
+            "dpr": 3
+          },
+          "before": {
+            "metrics": {
+              "bytes": 1915032,
+              "imageBytes": 1709938,
+              "afterBytes": 12672764,
+              "fcp": 836,
+              "lcp": 836,
+              "cls": 0
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "pending-requests",
+              "external-blocked"
+            ],
+            "issues": [],
+            "blocked": [
+              "github-contributions-api.jogruber.de",
+              "api.github.com"
+            ],
+            "samples": [
+              {
+                "bytes": 1915032,
+                "imageBytes": 1709938,
+                "afterBytes": 12672764,
+                "fcp": 836,
+                "lcp": 836,
+                "cls": 0,
+                "element": "SPAN"
+              },
+              {
+                "bytes": 1915032,
+                "imageBytes": 1709938,
+                "afterBytes": 12672764,
+                "fcp": 836,
+                "lcp": 836,
+                "cls": 0,
+                "element": "SPAN"
+              },
+              {
+                "bytes": 1915032,
+                "imageBytes": 1709938,
+                "afterBytes": 12672764,
+                "fcp": 848,
+                "lcp": 848,
+                "cls": 0,
+                "element": "SPAN"
+              }
+            ]
+          },
+          "after": {
+            "metrics": {
+              "bytes": 967227,
+              "imageBytes": 761270,
+              "afterBytes": 967227,
+              "fcp": 836,
+              "lcp": 836,
+              "cls": 0
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "external-blocked",
+              "baseline-mismatch"
+            ],
+            "issues": [],
+            "blocked": [
+              "github-contributions-api.jogruber.de",
+              "api.github.com"
+            ],
+            "samples": [
+              {
+                "bytes": 967227,
+                "imageBytes": 761270,
+                "afterBytes": 967227,
+                "fcp": 876,
+                "lcp": 876,
+                "cls": 0,
+                "element": "SPAN"
+              },
+              {
+                "bytes": 967227,
+                "imageBytes": 761270,
+                "afterBytes": 967227,
+                "fcp": 816,
+                "lcp": 816,
+                "cls": 0,
+                "element": "SPAN"
+              },
+              {
+                "bytes": 967227,
+                "imageBytes": 761270,
+                "afterBytes": 967227,
+                "fcp": 836,
+                "lcp": 836,
+                "cls": 0,
+                "element": "SPAN"
+              }
+            ]
+          },
+          "comparison": null,
+          "layoutChanged": null
+        },
+        {
+          "viewport": {
+            "width": 1440,
+            "height": 900,
+            "dpr": 1
+          },
+          "before": {
+            "metrics": {
+              "bytes": 12672764,
+              "imageBytes": 12467670,
+              "afterBytes": 12672764,
+              "fcp": 108,
+              "lcp": 108,
+              "cls": 0
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "external-blocked"
+            ],
+            "issues": [],
+            "blocked": [
+              "github-contributions-api.jogruber.de",
+              "api.github.com"
+            ],
+            "samples": [
+              {
+                "bytes": 12672764,
+                "imageBytes": 12467670,
+                "afterBytes": 12672764,
+                "fcp": 116,
+                "lcp": 116,
+                "cls": 0,
+                "element": "SPAN"
+              },
+              {
+                "bytes": 12672764,
+                "imageBytes": 12467670,
+                "afterBytes": 12672764,
+                "fcp": 100,
+                "lcp": 100,
+                "cls": 0,
+                "element": "SPAN"
+              },
+              {
+                "bytes": 12672764,
+                "imageBytes": 12467670,
+                "afterBytes": 12672764,
+                "fcp": 108,
+                "lcp": 108,
+                "cls": 0,
+                "element": "SPAN"
+              }
+            ]
+          },
+          "after": {
+            "metrics": {
+              "bytes": 967227,
+              "imageBytes": 761270,
+              "afterBytes": 967227,
+              "fcp": 112,
+              "lcp": 112,
+              "cls": 0
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "external-blocked",
+              "baseline-mismatch"
+            ],
+            "issues": [],
+            "blocked": [
+              "github-contributions-api.jogruber.de",
+              "api.github.com"
+            ],
+            "samples": [
+              {
+                "bytes": 967227,
+                "imageBytes": 761270,
+                "afterBytes": 967227,
+                "fcp": 112,
+                "lcp": 112,
+                "cls": 0,
+                "element": "SPAN"
+              },
+              {
+                "bytes": 967227,
+                "imageBytes": 761270,
+                "afterBytes": 967227,
+                "fcp": 100,
+                "lcp": 100,
+                "cls": 0,
+                "element": "SPAN"
+              },
+              {
+                "bytes": 967227,
+                "imageBytes": 761270,
+                "afterBytes": 967227,
+                "fcp": 180,
+                "lcp": 180,
+                "cls": 0,
+                "element": "SPAN"
+              }
+            ]
+          },
+          "comparison": null,
+          "layoutChanged": null
+        }
+      ],
+      "control": null
+    },
+    {
+      "slug": "charan",
+      "name": "Charan Portfolio",
+      "repo": "CharanMunur/Portfolio",
+      "kind": "react",
+      "sha": "6570a2f849b5fb1513d82aa82c13d6e1ff3380ea",
+      "framework": "19.2.5",
+      "base": "/",
+      "route": "/",
+      "status": "failed",
+      "beforeStatus": "failed",
+      "afterStatus": "failed",
+      "before": {
+        "cold": 547,
+        "warm": 429,
+        "size": 18000358
+      },
+      "after": {
+        "cold": 907,
+        "warm": 595,
+        "size": 19860762
+      },
+      "views": [
+        {
+          "viewport": {
+            "width": 390,
+            "height": 823,
+            "dpr": 3
+          },
+          "before": {
+            "metrics": {
+              "bytes": 5629242,
+              "imageBytes": 5387172,
+              "afterBytes": 7553571,
+              "fcp": 1076,
+              "lcp": 1332,
+              "cls": 0
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "unstable-layout",
+              "external-blocked"
+            ],
+            "issues": [
+              "404 /api/github",
+              "404 /api/visitors"
+            ],
+            "blocked": [
+              "cloud.umami.is",
+              "fonts.googleapis.com"
+            ],
+            "samples": [
+              {
+                "bytes": 5629242,
+                "imageBytes": 5387172,
+                "afterBytes": 7553571,
+                "fcp": 1044,
+                "lcp": 1296,
+                "cls": 0,
+                "element": "P"
+              },
+              {
+                "bytes": 5629242,
+                "imageBytes": 5387172,
+                "afterBytes": 7553571,
+                "fcp": 1076,
+                "lcp": 1332,
+                "cls": 0,
+                "element": "P"
+              },
+              {
+                "bytes": 5629242,
+                "imageBytes": 5387172,
+                "afterBytes": 7553571,
+                "fcp": 1076,
+                "lcp": 1340,
+                "cls": 0,
+                "element": "P"
+              }
+            ]
+          },
+          "after": {
+            "metrics": {
+              "bytes": 2082496,
+              "imageBytes": 1839077,
+              "afterBytes": 2681512,
+              "fcp": 1012,
+              "lcp": 1296,
+              "cls": 0
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "external-blocked",
+              "baseline-mismatch"
+            ],
+            "issues": [
+              "404 /api/github",
+              "404 /api/visitors"
+            ],
+            "blocked": [
+              "cloud.umami.is",
+              "fonts.googleapis.com"
+            ],
+            "samples": [
+              {
+                "bytes": 2082496,
+                "imageBytes": 1839077,
+                "afterBytes": 2681512,
+                "fcp": 1040,
+                "lcp": 1308,
+                "cls": 0,
+                "element": "P"
+              },
+              {
+                "bytes": 2082496,
+                "imageBytes": 1839077,
+                "afterBytes": 2681512,
+                "fcp": 1012,
+                "lcp": 1296,
+                "cls": 0,
+                "element": "P"
+              },
+              {
+                "bytes": 2082496,
+                "imageBytes": 1839077,
+                "afterBytes": 2681512,
+                "fcp": 956,
+                "lcp": 1216,
+                "cls": 0,
+                "element": "P"
+              }
+            ]
+          },
+          "comparison": null,
+          "layoutChanged": null
+        },
+        {
+          "viewport": {
+            "width": 1440,
+            "height": 900,
+            "dpr": 1
+          },
+          "before": {
+            "metrics": {
+              "bytes": 7506700,
+              "imageBytes": 7264630,
+              "afterBytes": 7506700,
+              "fcp": 132,
+              "lcp": 764,
+              "cls": 0
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "external-blocked"
+            ],
+            "issues": [
+              "404 /api/github",
+              "404 /api/visitors"
+            ],
+            "blocked": [
+              "cloud.umami.is",
+              "fonts.googleapis.com"
+            ],
+            "samples": [
+              {
+                "bytes": 7506700,
+                "imageBytes": 7264630,
+                "afterBytes": 7506700,
+                "fcp": 132,
+                "lcp": 760,
+                "cls": 0,
+                "element": "P"
+              },
+              {
+                "bytes": 7506700,
+                "imageBytes": 7264630,
+                "afterBytes": 7506700,
+                "fcp": 144,
+                "lcp": 812,
+                "cls": 0,
+                "element": "P"
+              },
+              {
+                "bytes": 7506700,
+                "imageBytes": 7264630,
+                "afterBytes": 7506700,
+                "fcp": 128,
+                "lcp": 764,
+                "cls": 0,
+                "element": "P"
+              }
+            ]
+          },
+          "after": {
+            "metrics": {
+              "bytes": 1971593,
+              "imageBytes": 1728174,
+              "afterBytes": 1971593,
+              "fcp": 144,
+              "lcp": 796,
+              "cls": 0
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "external-blocked",
+              "baseline-mismatch"
+            ],
+            "issues": [
+              "404 /api/github",
+              "404 /api/visitors"
+            ],
+            "blocked": [
+              "cloud.umami.is",
+              "fonts.googleapis.com"
+            ],
+            "samples": [
+              {
+                "bytes": 1971593,
+                "imageBytes": 1728174,
+                "afterBytes": 1971593,
+                "fcp": 164,
+                "lcp": 796,
+                "cls": 0,
+                "element": "P"
+              },
+              {
+                "bytes": 1971593,
+                "imageBytes": 1728174,
+                "afterBytes": 1971593,
+                "fcp": 132,
+                "lcp": 760,
+                "cls": 0,
+                "element": "P"
+              },
+              {
+                "bytes": 1971593,
+                "imageBytes": 1728174,
+                "afterBytes": 1971593,
+                "fcp": 144,
+                "lcp": 796,
+                "cls": 0,
+                "element": "P"
+              }
+            ]
+          },
+          "comparison": null,
+          "layoutChanged": null
+        }
+      ],
+      "control": null
+    },
+    {
+      "slug": "restaurant",
+      "name": "Restaurant",
+      "repo": "marynganga/Restaurant-Website-Template",
+      "kind": "html",
+      "sha": "1222f15e04965fe1fcf316e040f8f6afd1a64fb3",
+      "base": "/",
+      "route": "/",
+      "status": "inconclusive",
+      "beforeStatus": "inconclusive",
+      "afterStatus": "inconclusive",
+      "before": {
+        "cold": 189,
+        "warm": 202,
+        "size": 2648247
+      },
+      "after": {
+        "cold": 620,
+        "warm": 298,
+        "size": 1613962
+      },
+      "views": [
+        {
+          "viewport": {
+            "width": 390,
+            "height": 823,
+            "dpr": 3
+          },
+          "before": {
+            "metrics": {
+              "bytes": 2080284,
+              "imageBytes": 1942309,
+              "afterBytes": 2080284,
+              "fcp": 872,
+              "lcp": 872,
+              "cls": 0
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "external-blocked"
+            ],
+            "issues": [],
+            "blocked": [
+              "use.fontawesome.com",
+              "www.google-analytics.com"
+            ],
+            "samples": [
+              {
+                "bytes": 2080284,
+                "imageBytes": 1942309,
+                "afterBytes": 2080284,
+                "fcp": 868,
+                "lcp": 868,
+                "cls": 0,
+                "element": "IMG"
+              },
+              {
+                "bytes": 2080284,
+                "imageBytes": 1942309,
+                "afterBytes": 2080284,
+                "fcp": 872,
+                "lcp": 872,
+                "cls": 0,
+                "element": "IMG"
+              },
+              {
+                "bytes": 2080284,
+                "imageBytes": 1942309,
+                "afterBytes": 2080284,
+                "fcp": 876,
+                "lcp": 876,
+                "cls": 0,
+                "element": "IMG"
+              }
+            ]
+          },
+          "after": {
+            "metrics": {
+              "bytes": 1045918,
+              "imageBytes": 907488,
+              "afterBytes": 1045918,
+              "fcp": 760,
+              "lcp": 760,
+              "cls": 0
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "external-blocked",
+              "baseline-mismatch"
+            ],
+            "issues": [],
+            "blocked": [
+              "use.fontawesome.com",
+              "www.google-analytics.com"
+            ],
+            "samples": [
+              {
+                "bytes": 1045918,
+                "imageBytes": 907488,
+                "afterBytes": 1045918,
+                "fcp": 768,
+                "lcp": 768,
+                "cls": 0,
+                "element": "IMG"
+              },
+              {
+                "bytes": 1045918,
+                "imageBytes": 907488,
+                "afterBytes": 1045918,
+                "fcp": 740,
+                "lcp": 740,
+                "cls": 0,
+                "element": "IMG"
+              },
+              {
+                "bytes": 1045918,
+                "imageBytes": 907488,
+                "afterBytes": 1045918,
+                "fcp": 760,
+                "lcp": 760,
+                "cls": 0,
+                "element": "IMG"
+              }
+            ]
+          },
+          "comparison": null,
+          "layoutChanged": null
+        },
+        {
+          "viewport": {
+            "width": 1440,
+            "height": 900,
+            "dpr": 1
+          },
+          "before": {
+            "metrics": {
+              "bytes": 2080284,
+              "imageBytes": 1942309,
+              "afterBytes": 2080284,
+              "fcp": 60,
+              "lcp": 76,
+              "cls": 0
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "external-blocked"
+            ],
+            "issues": [],
+            "blocked": [
+              "use.fontawesome.com",
+              "www.google-analytics.com"
+            ],
+            "samples": [
+              {
+                "bytes": 2080284,
+                "imageBytes": 1942309,
+                "afterBytes": 2080284,
+                "fcp": 64,
+                "lcp": 76,
+                "cls": 0,
+                "element": "DIV"
+              },
+              {
+                "bytes": 2080284,
+                "imageBytes": 1942309,
+                "afterBytes": 2080284,
+                "fcp": 60,
+                "lcp": 80,
+                "cls": 0,
+                "element": "DIV"
+              },
+              {
+                "bytes": 2080284,
+                "imageBytes": 1942309,
+                "afterBytes": 2080284,
+                "fcp": 56,
+                "lcp": 76,
+                "cls": 0,
+                "element": "DIV"
+              }
+            ]
+          },
+          "after": {
+            "metrics": {
+              "bytes": 1045918,
+              "imageBytes": 907488,
+              "afterBytes": 1045918,
+              "fcp": 60,
+              "lcp": 76,
+              "cls": 0
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "external-blocked",
+              "baseline-mismatch"
+            ],
+            "issues": [],
+            "blocked": [
+              "use.fontawesome.com",
+              "www.google-analytics.com"
+            ],
+            "samples": [
+              {
+                "bytes": 1045918,
+                "imageBytes": 907488,
+                "afterBytes": 1045918,
+                "fcp": 56,
+                "lcp": 72,
+                "cls": 0,
+                "element": "DIV"
+              },
+              {
+                "bytes": 1045918,
+                "imageBytes": 907488,
+                "afterBytes": 1045918,
+                "fcp": 60,
+                "lcp": 76,
+                "cls": 0,
+                "element": "DIV"
+              },
+              {
+                "bytes": 1045918,
+                "imageBytes": 907488,
+                "afterBytes": 1045918,
+                "fcp": 60,
+                "lcp": 76,
+                "cls": 0,
+                "element": "DIV"
+              }
+            ]
+          },
+          "comparison": null,
+          "layoutChanged": null
+        }
+      ],
+      "control": {
+        "viewport": {
+          "width": 390,
+          "height": 823,
+          "dpr": 3
+        },
+        "before": {
+          "metrics": {
+            "bytes": 2080284,
+            "imageBytes": 1942309,
+            "afterBytes": 2080284,
+            "fcp": 824,
+            "lcp": 824,
+            "cls": 0
+          },
+          "level": "repeatable",
+          "observed": true,
+          "reasons": [],
+          "issues": [],
+          "blocked": [],
+          "samples": [
+            {
+              "bytes": 2080284,
+              "imageBytes": 1942309,
+              "afterBytes": 2080284,
+              "fcp": 840,
+              "lcp": 840,
+              "cls": 0,
+              "element": "IMG"
+            },
+            {
+              "bytes": 2080284,
+              "imageBytes": 1942309,
+              "afterBytes": 2080284,
+              "fcp": 824,
+              "lcp": 824,
+              "cls": 0,
+              "element": "IMG"
+            },
+            {
+              "bytes": 2080284,
+              "imageBytes": 1942309,
+              "afterBytes": 2080284,
+              "fcp": 824,
+              "lcp": 824,
+              "cls": 0,
+              "element": "IMG"
+            }
+          ]
+        },
+        "after": {
+          "metrics": {
+            "bytes": 1045918,
+            "imageBytes": 907488,
+            "afterBytes": 1045918,
+            "fcp": 724,
+            "lcp": 724,
+            "cls": 0
+          },
+          "level": "repeatable",
+          "observed": true,
+          "reasons": [],
+          "issues": [],
+          "blocked": [],
+          "samples": [
+            {
+              "bytes": 1045918,
+              "imageBytes": 907488,
+              "afterBytes": 1045918,
+              "fcp": 736,
+              "lcp": 736,
+              "cls": 0,
+              "element": "IMG"
+            },
+            {
+              "bytes": 1045918,
+              "imageBytes": 907488,
+              "afterBytes": 1045918,
+              "fcp": 724,
+              "lcp": 724,
+              "cls": 0,
+              "element": "IMG"
+            },
+            {
+              "bytes": 1045918,
+              "imageBytes": 907488,
+              "afterBytes": 1045918,
+              "fcp": 720,
+              "lcp": 720,
+              "cls": 0,
+              "element": "IMG"
+            }
+          ]
+        },
+        "comparison": {
+          "bytes": "improvement",
+          "imageBytes": "improvement",
+          "afterBytes": "improvement",
+          "fcp": "improvement",
+          "lcp": "improvement",
+          "cls": "unchanged"
+        },
+        "layoutChanged": false
+      }
+    },
+    {
+      "slug": "landing-page",
+      "name": "Landing Page",
+      "repo": "StartBootstrap/startbootstrap-landing-page",
+      "kind": "html",
+      "sha": "247a46a2503c91d1157179eab297953438ec498b",
+      "base": "/",
+      "route": "/",
+      "status": "inconclusive",
+      "beforeStatus": "inconclusive",
+      "afterStatus": "inconclusive",
+      "before": {
+        "cold": 191,
+        "warm": 212,
+        "size": 2309950
+      },
+      "after": {
+        "cold": 716,
+        "warm": 268,
+        "size": 1397701
+      },
+      "views": [
+        {
+          "viewport": {
+            "width": 390,
+            "height": 823,
+            "dpr": 3
+          },
+          "before": {
+            "metrics": {
+              "bytes": 2110498,
+              "imageBytes": 2079791,
+              "afterBytes": 2110498,
+              "fcp": 480,
+              "lcp": 4440,
+              "cls": 0
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "external-blocked"
+            ],
+            "issues": [],
+            "blocked": [
+              "cdn.jsdelivr.net",
+              "fonts.googleapis.com",
+              "cdn.startbootstrap.com"
+            ],
+            "samples": [
+              {
+                "bytes": 2110498,
+                "imageBytes": 2079791,
+                "afterBytes": 2110498,
+                "fcp": 500,
+                "lcp": 4444,
+                "cls": 0,
+                "element": "HEADER"
+              },
+              {
+                "bytes": 2110498,
+                "imageBytes": 2079791,
+                "afterBytes": 2110498,
+                "fcp": 464,
+                "lcp": 4436,
+                "cls": 0,
+                "element": "HEADER"
+              },
+              {
+                "bytes": 2110498,
+                "imageBytes": 2079791,
+                "afterBytes": 2110498,
+                "fcp": 480,
+                "lcp": 4440,
+                "cls": 0,
+                "element": "HEADER"
+              }
+            ]
+          },
+          "after": {
+            "metrics": {
+              "bytes": 617767,
+              "imageBytes": 586710,
+              "afterBytes": 1198179,
+              "fcp": 196,
+              "lcp": 1388,
+              "cls": 0
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "external-blocked",
+              "baseline-mismatch"
+            ],
+            "issues": [],
+            "blocked": [
+              "cdn.jsdelivr.net",
+              "fonts.googleapis.com",
+              "cdn.startbootstrap.com"
+            ],
+            "samples": [
+              {
+                "bytes": 617767,
+                "imageBytes": 586710,
+                "afterBytes": 1198179,
+                "fcp": 196,
+                "lcp": 1392,
+                "cls": 0,
+                "element": "HEADER"
+              },
+              {
+                "bytes": 617767,
+                "imageBytes": 586710,
+                "afterBytes": 1198179,
+                "fcp": 196,
+                "lcp": 1388,
+                "cls": 0,
+                "element": "HEADER"
+              },
+              {
+                "bytes": 617767,
+                "imageBytes": 586710,
+                "afterBytes": 1198179,
+                "fcp": 204,
+                "lcp": 1388,
+                "cls": 0,
+                "element": "HEADER"
+              }
+            ]
+          },
+          "comparison": null,
+          "layoutChanged": null
+        },
+        {
+          "viewport": {
+            "width": 1440,
+            "height": 900,
+            "dpr": 1
+          },
+          "before": {
+            "metrics": {
+              "bytes": 2110498,
+              "imageBytes": 2079791,
+              "afterBytes": 2110498,
+              "fcp": 40,
+              "lcp": 60,
+              "cls": 0
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "external-blocked"
+            ],
+            "issues": [],
+            "blocked": [
+              "cdn.jsdelivr.net",
+              "fonts.googleapis.com",
+              "cdn.startbootstrap.com"
+            ],
+            "samples": [
+              {
+                "bytes": 2110498,
+                "imageBytes": 2079791,
+                "afterBytes": 2110498,
+                "fcp": 36,
+                "lcp": 60,
+                "cls": 0,
+                "element": "HEADER"
+              },
+              {
+                "bytes": 2110498,
+                "imageBytes": 2079791,
+                "afterBytes": 2110498,
+                "fcp": 44,
+                "lcp": 80,
+                "cls": 0,
+                "element": "HEADER"
+              },
+              {
+                "bytes": 2110498,
+                "imageBytes": 2079791,
+                "afterBytes": 2110498,
+                "fcp": 40,
+                "lcp": 40,
+                "cls": 0,
+                "element": "H1"
+              }
+            ]
+          },
+          "after": {
+            "metrics": {
+              "bytes": 1198179,
+              "imageBytes": 1167122,
+              "afterBytes": 1198179,
+              "fcp": 56,
+              "lcp": 56,
+              "cls": 0
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "external-blocked",
+              "baseline-mismatch"
+            ],
+            "issues": [],
+            "blocked": [
+              "cdn.jsdelivr.net",
+              "fonts.googleapis.com",
+              "cdn.startbootstrap.com"
+            ],
+            "samples": [
+              {
+                "bytes": 1198179,
+                "imageBytes": 1167122,
+                "afterBytes": 1198179,
+                "fcp": 56,
+                "lcp": 56,
+                "cls": 0,
+                "element": "HEADER"
+              },
+              {
+                "bytes": 1198179,
+                "imageBytes": 1167122,
+                "afterBytes": 1198179,
+                "fcp": 32,
+                "lcp": 32,
+                "cls": 0,
+                "element": "H1"
+              },
+              {
+                "bytes": 1198179,
+                "imageBytes": 1167122,
+                "afterBytes": 1198179,
+                "fcp": 60,
+                "lcp": 60,
+                "cls": 0,
+                "element": "HEADER"
+              }
+            ]
+          },
+          "comparison": null,
+          "layoutChanged": null
+        }
+      ],
+      "control": null
+    },
+    {
+      "slug": "shadcn",
+      "name": "Shadcn Landing",
+      "repo": "leoMirandaa/shadcn-landing-page",
+      "kind": "react",
+      "sha": "ae3716dbce5c8a26815222bb743994b5717938f1",
+      "framework": "18.3.1",
+      "base": "/",
+      "route": "/",
+      "status": "inconclusive",
+      "beforeStatus": "inconclusive",
+      "afterStatus": "inconclusive",
+      "before": {
+        "cold": 480,
+        "warm": 454,
+        "size": 557412
+      },
+      "after": {
+        "cold": 821,
+        "warm": 519,
+        "size": 557358
+      },
+      "views": [
+        {
+          "viewport": {
+            "width": 390,
+            "height": 823,
+            "dpr": 3
+          },
+          "before": {
+            "metrics": {
+              "bytes": 249566,
+              "imageBytes": 105358,
+              "afterBytes": 249566,
+              "fcp": 700,
+              "lcp": 700,
+              "cls": 0
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "unresolved-image",
+              "external-blocked"
+            ],
+            "issues": [],
+            "blocked": [
+              "github.com",
+              "i.pravatar.cc"
+            ],
+            "samples": [
+              {
+                "bytes": 249566,
+                "imageBytes": 105358,
+                "afterBytes": 249566,
+                "fcp": 708,
+                "lcp": 708,
+                "cls": 0,
+                "element": "MAIN"
+              },
+              {
+                "bytes": 249566,
+                "imageBytes": 105358,
+                "afterBytes": 249566,
+                "fcp": 700,
+                "lcp": 700,
+                "cls": 0,
+                "element": "MAIN"
+              },
+              {
+                "bytes": 249566,
+                "imageBytes": 105358,
+                "afterBytes": 249566,
+                "fcp": 684,
+                "lcp": 684,
+                "cls": 0,
+                "element": "MAIN"
+              }
+            ]
+          },
+          "after": {
+            "metrics": {
+              "bytes": 249523,
+              "imageBytes": 105358,
+              "afterBytes": 249523,
+              "fcp": 684,
+              "lcp": 684,
+              "cls": 0
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "unresolved-image",
+              "external-blocked",
+              "baseline-mismatch"
+            ],
+            "issues": [],
+            "blocked": [
+              "github.com",
+              "i.pravatar.cc"
+            ],
+            "samples": [
+              {
+                "bytes": 249523,
+                "imageBytes": 105358,
+                "afterBytes": 249523,
+                "fcp": 684,
+                "lcp": 684,
+                "cls": 0,
+                "element": "MAIN"
+              },
+              {
+                "bytes": 249523,
+                "imageBytes": 105358,
+                "afterBytes": 249523,
+                "fcp": 684,
+                "lcp": 684,
+                "cls": 0,
+                "element": "MAIN"
+              },
+              {
+                "bytes": 249523,
+                "imageBytes": 105358,
+                "afterBytes": 249523,
+                "fcp": 712,
+                "lcp": 712,
+                "cls": 0,
+                "element": "MAIN"
+              }
+            ]
+          },
+          "comparison": null,
+          "layoutChanged": null
+        },
+        {
+          "viewport": {
+            "width": 1440,
+            "height": 900,
+            "dpr": 1
+          },
+          "before": {
+            "metrics": {
+              "bytes": 249566,
+              "imageBytes": 105358,
+              "afterBytes": 249566,
+              "fcp": 108,
+              "lcp": 108,
+              "cls": 0
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "unresolved-image",
+              "external-blocked"
+            ],
+            "issues": [],
+            "blocked": [
+              "github.com",
+              "i.pravatar.cc"
+            ],
+            "samples": [
+              {
+                "bytes": 249566,
+                "imageBytes": 105358,
+                "afterBytes": 249566,
+                "fcp": 108,
+                "lcp": 108,
+                "cls": 0,
+                "element": "MAIN"
+              },
+              {
+                "bytes": 249566,
+                "imageBytes": 105358,
+                "afterBytes": 249566,
+                "fcp": 112,
+                "lcp": 112,
+                "cls": 0,
+                "element": "MAIN"
+              },
+              {
+                "bytes": 249566,
+                "imageBytes": 105358,
+                "afterBytes": 249566,
+                "fcp": 88,
+                "lcp": 88,
+                "cls": 0,
+                "element": "MAIN"
+              }
+            ]
+          },
+          "after": {
+            "metrics": {
+              "bytes": 249523,
+              "imageBytes": 105358,
+              "afterBytes": 249523,
+              "fcp": 112,
+              "lcp": 112,
+              "cls": 0
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "unresolved-image",
+              "external-blocked",
+              "baseline-mismatch"
+            ],
+            "issues": [],
+            "blocked": [
+              "github.com",
+              "i.pravatar.cc"
+            ],
+            "samples": [
+              {
+                "bytes": 249523,
+                "imageBytes": 105358,
+                "afterBytes": 249523,
+                "fcp": 112,
+                "lcp": 112,
+                "cls": 0,
+                "element": "MAIN"
+              },
+              {
+                "bytes": 249523,
+                "imageBytes": 105358,
+                "afterBytes": 249523,
+                "fcp": 104,
+                "lcp": 104,
+                "cls": 0,
+                "element": "MAIN"
+              },
+              {
+                "bytes": 249523,
+                "imageBytes": 105358,
+                "afterBytes": 249523,
+                "fcp": 116,
+                "lcp": 116,
+                "cls": 0,
+                "element": "MAIN"
+              }
+            ]
+          },
+          "comparison": null,
+          "layoutChanged": null
+        }
+      ],
+      "control": null
+    },
+    {
+      "slug": "react-tailwind",
+      "name": "React Tailwind",
+      "repo": "traintocode/landing-page-react-tailwind",
+      "kind": "react",
+      "sha": "0c4fcbe4e98948bf4021384d582ef3865194d98b",
+      "framework": "18.2.0",
+      "base": "/",
+      "route": "/",
+      "status": "passed",
+      "beforeStatus": "passed",
+      "afterStatus": "passed",
+      "before": {
+        "cold": 652,
+        "warm": 399,
+        "size": 919095
+      },
+      "after": {
+        "cold": 400,
+        "warm": 410,
+        "size": 919041
+      },
+      "views": [
+        {
+          "viewport": {
+            "width": 390,
+            "height": 823,
+            "dpr": 3
+          },
+          "before": {
+            "metrics": {
+              "bytes": 182856,
+              "imageBytes": 0,
+              "afterBytes": 182856,
+              "fcp": 688,
+              "lcp": 688,
+              "cls": 0
+            },
+            "level": "repeatable",
+            "observed": true,
+            "reasons": [],
+            "issues": [],
+            "blocked": [],
+            "samples": [
+              {
+                "bytes": 182856,
+                "imageBytes": 0,
+                "afterBytes": 182856,
+                "fcp": 688,
+                "lcp": 688,
+                "cls": 0,
+                "element": "P"
+              },
+              {
+                "bytes": 182856,
+                "imageBytes": 0,
+                "afterBytes": 182856,
+                "fcp": 684,
+                "lcp": 684,
+                "cls": 0,
+                "element": "P"
+              },
+              {
+                "bytes": 182856,
+                "imageBytes": 0,
+                "afterBytes": 182856,
+                "fcp": 692,
+                "lcp": 692,
+                "cls": 0,
+                "element": "P"
+              }
+            ]
+          },
+          "after": {
+            "metrics": {
+              "bytes": 182818,
+              "imageBytes": 0,
+              "afterBytes": 182818,
+              "fcp": 680,
+              "lcp": 680,
+              "cls": 0
+            },
+            "level": "repeatable",
+            "observed": true,
+            "reasons": [],
+            "issues": [],
+            "blocked": [],
+            "samples": [
+              {
+                "bytes": 182818,
+                "imageBytes": 0,
+                "afterBytes": 182818,
+                "fcp": 680,
+                "lcp": 680,
+                "cls": 0,
+                "element": "P"
+              },
+              {
+                "bytes": 182818,
+                "imageBytes": 0,
+                "afterBytes": 182818,
+                "fcp": 684,
+                "lcp": 684,
+                "cls": 0,
+                "element": "P"
+              },
+              {
+                "bytes": 182818,
+                "imageBytes": 0,
+                "afterBytes": 182818,
+                "fcp": 680,
+                "lcp": 680,
+                "cls": 0,
+                "element": "P"
+              }
+            ]
+          },
+          "comparison": {
+            "bytes": "improvement",
+            "imageBytes": "unchanged",
+            "afterBytes": "improvement",
+            "fcp": "uncertain",
+            "lcp": "uncertain",
+            "cls": "unchanged"
+          },
+          "layoutChanged": false
+        },
+        {
+          "viewport": {
+            "width": 1440,
+            "height": 900,
+            "dpr": 1
+          },
+          "before": {
+            "metrics": {
+              "bytes": 182856,
+              "imageBytes": 0,
+              "afterBytes": 182856,
+              "fcp": 84,
+              "lcp": 84,
+              "cls": 0
+            },
+            "level": "repeatable",
+            "observed": true,
+            "reasons": [],
+            "issues": [],
+            "blocked": [],
+            "samples": [
+              {
+                "bytes": 182856,
+                "imageBytes": 0,
+                "afterBytes": 182856,
+                "fcp": 88,
+                "lcp": 88,
+                "cls": 0,
+                "element": "P"
+              },
+              {
+                "bytes": 182856,
+                "imageBytes": 0,
+                "afterBytes": 182856,
+                "fcp": 84,
+                "lcp": 84,
+                "cls": 0,
+                "element": "P"
+              },
+              {
+                "bytes": 182856,
+                "imageBytes": 0,
+                "afterBytes": 182856,
+                "fcp": 84,
+                "lcp": 84,
+                "cls": 0,
+                "element": "P"
+              }
+            ]
+          },
+          "after": {
+            "metrics": {
+              "bytes": 182818,
+              "imageBytes": 0,
+              "afterBytes": 182818,
+              "fcp": 88,
+              "lcp": 88,
+              "cls": 0
+            },
+            "level": "repeatable",
+            "observed": true,
+            "reasons": [],
+            "issues": [],
+            "blocked": [],
+            "samples": [
+              {
+                "bytes": 182818,
+                "imageBytes": 0,
+                "afterBytes": 182818,
+                "fcp": 92,
+                "lcp": 92,
+                "cls": 0,
+                "element": "P"
+              },
+              {
+                "bytes": 182818,
+                "imageBytes": 0,
+                "afterBytes": 182818,
+                "fcp": 80,
+                "lcp": 80,
+                "cls": 0,
+                "element": "P"
+              },
+              {
+                "bytes": 182818,
+                "imageBytes": 0,
+                "afterBytes": 182818,
+                "fcp": 88,
+                "lcp": 88,
+                "cls": 0,
+                "element": "P"
+              }
+            ]
+          },
+          "comparison": {
+            "bytes": "improvement",
+            "imageBytes": "unchanged",
+            "afterBytes": "improvement",
+            "fcp": "uncertain",
+            "lcp": "uncertain",
+            "cls": "unchanged"
+          },
+          "layoutChanged": false
+        }
+      ],
+      "control": null
+    },
+    {
+      "slug": "tailwind-template",
+      "name": "Tailwind Template",
+      "repo": "Riskooooo/react-tailwind-landing-template",
+      "kind": "react",
+      "sha": "3978c2165099041cedb3ce226e032c878412124c",
+      "framework": "19.2.4",
+      "base": "/",
+      "route": "/",
+      "status": "inconclusive",
+      "beforeStatus": "inconclusive",
+      "afterStatus": "inconclusive",
+      "before": {
+        "cold": 303,
+        "warm": 279,
+        "size": 195170
+      },
+      "after": {
+        "cold": 377,
+        "warm": 289,
+        "size": 195116
+      },
+      "views": [
+        {
+          "viewport": {
+            "width": 390,
+            "height": 823,
+            "dpr": 3
+          },
+          "before": {
+            "metrics": {
+              "bytes": 61156,
+              "imageBytes": 0,
+              "afterBytes": 61156,
+              "fcp": 388,
+              "lcp": 388,
+              "cls": 0
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "unresolved-image",
+              "external-blocked"
+            ],
+            "issues": [],
+            "blocked": [
+              "res.cloudinary.com"
+            ],
+            "samples": [
+              {
+                "bytes": 61156,
+                "imageBytes": 0,
+                "afterBytes": 61156,
+                "fcp": 380,
+                "lcp": 380,
+                "cls": 0,
+                "element": "P"
+              },
+              {
+                "bytes": 61156,
+                "imageBytes": 0,
+                "afterBytes": 61156,
+                "fcp": 388,
+                "lcp": 388,
+                "cls": 0,
+                "element": "P"
+              },
+              {
+                "bytes": 61156,
+                "imageBytes": 0,
+                "afterBytes": 61156,
+                "fcp": 388,
+                "lcp": 388,
+                "cls": 0,
+                "element": "P"
+              }
+            ]
+          },
+          "after": {
+            "metrics": {
+              "bytes": 61102,
+              "imageBytes": 0,
+              "afterBytes": 61102,
+              "fcp": 384,
+              "lcp": 384,
+              "cls": 0
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "unresolved-image",
+              "external-blocked",
+              "baseline-mismatch"
+            ],
+            "issues": [],
+            "blocked": [
+              "res.cloudinary.com"
+            ],
+            "samples": [
+              {
+                "bytes": 61102,
+                "imageBytes": 0,
+                "afterBytes": 61102,
+                "fcp": 388,
+                "lcp": 388,
+                "cls": 0,
+                "element": "P"
+              },
+              {
+                "bytes": 61102,
+                "imageBytes": 0,
+                "afterBytes": 61102,
+                "fcp": 376,
+                "lcp": 376,
+                "cls": 0,
+                "element": "P"
+              },
+              {
+                "bytes": 61102,
+                "imageBytes": 0,
+                "afterBytes": 61102,
+                "fcp": 384,
+                "lcp": 384,
+                "cls": 0,
+                "element": "P"
+              }
+            ]
+          },
+          "comparison": null,
+          "layoutChanged": null
+        },
+        {
+          "viewport": {
+            "width": 1440,
+            "height": 900,
+            "dpr": 1
+          },
+          "before": {
+            "metrics": {
+              "bytes": 61156,
+              "imageBytes": 0,
+              "afterBytes": 61156,
+              "fcp": 44,
+              "lcp": 44,
+              "cls": 0
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "unresolved-image",
+              "external-blocked"
+            ],
+            "issues": [],
+            "blocked": [
+              "res.cloudinary.com"
+            ],
+            "samples": [
+              {
+                "bytes": 61156,
+                "imageBytes": 0,
+                "afterBytes": 61156,
+                "fcp": 44,
+                "lcp": 44,
+                "cls": 0,
+                "element": "P"
+              },
+              {
+                "bytes": 61156,
+                "imageBytes": 0,
+                "afterBytes": 61156,
+                "fcp": 44,
+                "lcp": 44,
+                "cls": 0,
+                "element": "P"
+              },
+              {
+                "bytes": 61156,
+                "imageBytes": 0,
+                "afterBytes": 61156,
+                "fcp": 44,
+                "lcp": 44,
+                "cls": 0,
+                "element": "P"
+              }
+            ]
+          },
+          "after": {
+            "metrics": {
+              "bytes": 61102,
+              "imageBytes": 0,
+              "afterBytes": 61102,
+              "fcp": 48,
+              "lcp": 48,
+              "cls": 0
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "unresolved-image",
+              "external-blocked",
+              "baseline-mismatch"
+            ],
+            "issues": [],
+            "blocked": [
+              "res.cloudinary.com"
+            ],
+            "samples": [
+              {
+                "bytes": 61102,
+                "imageBytes": 0,
+                "afterBytes": 61102,
+                "fcp": 60,
+                "lcp": 60,
+                "cls": 0,
+                "element": "P"
+              },
+              {
+                "bytes": 61102,
+                "imageBytes": 0,
+                "afterBytes": 61102,
+                "fcp": 48,
+                "lcp": 48,
+                "cls": 0,
+                "element": "P"
+              },
+              {
+                "bytes": 61102,
+                "imageBytes": 0,
+                "afterBytes": 61102,
+                "fcp": 44,
+                "lcp": 44,
+                "cls": 0,
+                "element": "P"
+              }
+            ]
+          },
+          "comparison": null,
+          "layoutChanged": null
+        }
+      ],
+      "control": null
+    },
+    {
+      "slug": "react-portfolio",
+      "name": "React Portfolio",
+      "repo": "ryanbalieiro/react-portfolio-template",
+      "kind": "react",
+      "sha": "81f0278a2fe9d7387c49b9fc22d1e293be9f7213",
+      "framework": "18.3.1",
+      "base": "/react-portfolio-template/",
+      "route": "/",
+      "status": "inconclusive",
+      "beforeStatus": "inconclusive",
+      "afterStatus": "inconclusive",
+      "before": {
+        "cold": 914,
+        "warm": 807,
+        "size": 6870393
+      },
+      "after": {
+        "cold": 1008,
+        "warm": 916,
+        "size": 7175291
+      },
+      "views": [
+        {
+          "viewport": {
+            "width": 390,
+            "height": 823,
+            "dpr": 3
+          },
+          "before": {
+            "metrics": {
+              "bytes": 1229020,
+              "imageBytes": 739974,
+              "afterBytes": 1229020,
+              "fcp": 1848,
+              "lcp": 3192,
+              "cls": 0.7636098561266158
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "external-blocked",
+              "possible-external-error"
+            ],
+            "issues": [],
+            "blocked": [
+              "fonts.googleapis.com",
+              "admin.ryanbalieiro.com"
+            ],
+            "samples": [
+              {
+                "bytes": 1229020,
+                "imageBytes": 739974,
+                "afterBytes": 1229020,
+                "fcp": 1856,
+                "lcp": 3240,
+                "cls": 0.7636098561266158,
+                "element": "P"
+              },
+              {
+                "bytes": 1229020,
+                "imageBytes": 739974,
+                "afterBytes": 1229020,
+                "fcp": 1848,
+                "lcp": 3192,
+                "cls": 0.7636098958755073,
+                "element": "P"
+              },
+              {
+                "bytes": 1229020,
+                "imageBytes": 739974,
+                "afterBytes": 1229020,
+                "fcp": 1832,
+                "lcp": 3188,
+                "cls": 0.7636098561266158,
+                "element": "P"
+              }
+            ]
+          },
+          "after": {
+            "metrics": {
+              "bytes": 860089,
+              "imageBytes": 369039,
+              "afterBytes": 860089,
+              "fcp": 1748,
+              "lcp": 2348,
+              "cls": 0.0005478877183534374
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "external-blocked",
+              "possible-external-error",
+              "baseline-mismatch"
+            ],
+            "issues": [],
+            "blocked": [
+              "fonts.googleapis.com",
+              "admin.ryanbalieiro.com"
+            ],
+            "samples": [
+              {
+                "bytes": 860089,
+                "imageBytes": 369039,
+                "afterBytes": 860089,
+                "fcp": 1748,
+                "lcp": 2348,
+                "cls": 0.000547927467244926,
+                "element": "P"
+              },
+              {
+                "bytes": 860089,
+                "imageBytes": 369039,
+                "afterBytes": 860089,
+                "fcp": 1768,
+                "lcp": 2352,
+                "cls": 0.0005478877183534374,
+                "element": "P"
+              },
+              {
+                "bytes": 860089,
+                "imageBytes": 369039,
+                "afterBytes": 860089,
+                "fcp": 1748,
+                "lcp": 2320,
+                "cls": 0.000543003336711232,
+                "element": "P"
+              }
+            ]
+          },
+          "comparison": null,
+          "layoutChanged": null
+        },
+        {
+          "viewport": {
+            "width": 1440,
+            "height": 900,
+            "dpr": 1
+          },
+          "before": {
+            "metrics": {
+              "bytes": 1347704,
+              "imageBytes": 739974,
+              "afterBytes": 1347704,
+              "fcp": 976,
+              "lcp": 1128,
+              "cls": 0.12541152340401018
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "external-blocked",
+              "possible-external-error"
+            ],
+            "issues": [],
+            "blocked": [
+              "fonts.googleapis.com",
+              "admin.ryanbalieiro.com"
+            ],
+            "samples": [
+              {
+                "bytes": 1347704,
+                "imageBytes": 739974,
+                "afterBytes": 1347704,
+                "fcp": 976,
+                "lcp": 1124,
+                "cls": 0.12541152340401018,
+                "element": "IMG"
+              },
+              {
+                "bytes": 1347704,
+                "imageBytes": 739974,
+                "afterBytes": 1347704,
+                "fcp": 976,
+                "lcp": 1140,
+                "cls": 0.12541152340401018,
+                "element": "IMG"
+              },
+              {
+                "bytes": 1347704,
+                "imageBytes": 739974,
+                "afterBytes": 1347704,
+                "fcp": 976,
+                "lcp": 1128,
+                "cls": 0.12506419830112953,
+                "element": "IMG"
+              }
+            ]
+          },
+          "after": {
+            "metrics": {
+              "bytes": 894574,
+              "imageBytes": 284840,
+              "afterBytes": 894574,
+              "fcp": 976,
+              "lcp": 1128,
+              "cls": 0.0004115234040102023
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "external-blocked",
+              "possible-external-error",
+              "baseline-mismatch"
+            ],
+            "issues": [],
+            "blocked": [
+              "fonts.googleapis.com",
+              "admin.ryanbalieiro.com"
+            ],
+            "samples": [
+              {
+                "bytes": 894574,
+                "imageBytes": 284840,
+                "afterBytes": 894574,
+                "fcp": 976,
+                "lcp": 1124,
+                "cls": 0.0004115234040102023,
+                "element": "IMG"
+              },
+              {
+                "bytes": 894574,
+                "imageBytes": 284840,
+                "afterBytes": 894574,
+                "fcp": 976,
+                "lcp": 1144,
+                "cls": 0.0004115234040102023,
+                "element": "IMG"
+              },
+              {
+                "bytes": 894574,
+                "imageBytes": 284840,
+                "afterBytes": 894574,
+                "fcp": 976,
+                "lcp": 1128,
+                "cls": 0.0004115234040102023,
+                "element": "IMG"
+              }
+            ]
+          },
+          "comparison": null,
+          "layoutChanged": null
+        }
+      ],
+      "control": {
+        "viewport": {
+          "width": 390,
+          "height": 823,
+          "dpr": 3
+        },
+        "before": {
+          "metrics": {
+            "bytes": 1229020,
+            "imageBytes": 739974,
+            "afterBytes": 1229020,
+            "fcp": 1836,
+            "lcp": 3192,
+            "cls": 0.7636098561266158
+          },
+          "level": "repeatable",
+          "observed": true,
+          "reasons": [],
+          "issues": [],
+          "blocked": [],
+          "samples": [
+            {
+              "bytes": 1229020,
+              "imageBytes": 739974,
+              "afterBytes": 1229020,
+              "fcp": 1836,
+              "lcp": 3212,
+              "cls": 0.7636098561266158,
+              "element": "P"
+            },
+            {
+              "bytes": 1229020,
+              "imageBytes": 739974,
+              "afterBytes": 1229020,
+              "fcp": 1848,
+              "lcp": 3192,
+              "cls": 0.7636098958755073,
+              "element": "P"
+            },
+            {
+              "bytes": 1229020,
+              "imageBytes": 739974,
+              "afterBytes": 1229020,
+              "fcp": 1800,
+              "lcp": 3168,
+              "cls": 0.7636098561266158,
+              "element": "P"
+            }
+          ]
+        },
+        "after": {
+          "metrics": {
+            "bytes": 860089,
+            "imageBytes": 369039,
+            "afterBytes": 860089,
+            "fcp": 1752,
+            "lcp": 2340,
+            "cls": 0.000547927467244926
+          },
+          "level": "repeatable",
+          "observed": true,
+          "reasons": [],
+          "issues": [],
+          "blocked": [],
+          "samples": [
+            {
+              "bytes": 860089,
+              "imageBytes": 369039,
+              "afterBytes": 860089,
+              "fcp": 1752,
+              "lcp": 2328,
+              "cls": 0.0005478877183534374,
+              "element": "P"
+            },
+            {
+              "bytes": 860089,
+              "imageBytes": 369039,
+              "afterBytes": 860089,
+              "fcp": 1732,
+              "lcp": 2364,
+              "cls": 0.000547927467244926,
+              "element": "P"
+            },
+            {
+              "bytes": 860089,
+              "imageBytes": 369039,
+              "afterBytes": 860089,
+              "fcp": 1752,
+              "lcp": 2340,
+              "cls": 0.000547927467244926,
+              "element": "P"
+            }
+          ]
+        },
+        "comparison": {
+          "bytes": "improvement",
+          "imageBytes": "improvement",
+          "afterBytes": "improvement",
+          "fcp": "uncertain",
+          "lcp": "improvement",
+          "cls": "improvement"
+        },
+        "layoutChanged": false
+      }
+    },
+    {
+      "slug": "halex",
+      "name": "Halex Portfolio",
+      "repo": "Halex-dev/portfolio",
+      "kind": "vue",
+      "sha": "6a813bd12076e89018425352f7d51ae1859fac57",
+      "framework": "3.5.48",
+      "base": "/",
+      "route": "/",
+      "status": "inconclusive",
+      "beforeStatus": "inconclusive",
+      "afterStatus": "inconclusive",
+      "before": {
+        "cold": 548,
+        "warm": 532,
+        "size": 2138365
+      },
+      "after": {
+        "cold": 762,
+        "warm": 718,
+        "size": 2138311
+      },
+      "views": [
+        {
+          "viewport": {
+            "width": 390,
+            "height": 823,
+            "dpr": 3
+          },
+          "before": {
+            "metrics": {
+              "bytes": 233618,
+              "imageBytes": 12732,
+              "afterBytes": 233618,
+              "fcp": 1036,
+              "lcp": 2008,
+              "cls": 0.0026378146356629854
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "external-blocked"
+            ],
+            "issues": [],
+            "blocked": [
+              "fonts.googleapis.com"
+            ],
+            "samples": [
+              {
+                "bytes": 233618,
+                "imageBytes": 12732,
+                "afterBytes": 233618,
+                "fcp": 1116,
+                "lcp": 2008,
+                "cls": 0.0026378146356629854,
+                "element": "P"
+              },
+              {
+                "bytes": 233618,
+                "imageBytes": 12732,
+                "afterBytes": 233618,
+                "fcp": 1036,
+                "lcp": 2008,
+                "cls": 0.002645264713610561,
+                "element": "P"
+              },
+              {
+                "bytes": 233618,
+                "imageBytes": 12732,
+                "afterBytes": 233618,
+                "fcp": 996,
+                "lcp": 2000,
+                "cls": 0.0026378146356629854,
+                "element": "P"
+              }
+            ]
+          },
+          "after": {
+            "metrics": {
+              "bytes": 233590,
+              "imageBytes": 12732,
+              "afterBytes": 233590,
+              "fcp": 888,
+              "lcp": 1952,
+              "cls": 0.002442658935280135
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "external-blocked",
+              "baseline-mismatch"
+            ],
+            "issues": [],
+            "blocked": [
+              "fonts.googleapis.com"
+            ],
+            "samples": [
+              {
+                "bytes": 233590,
+                "imageBytes": 12732,
+                "afterBytes": 233590,
+                "fcp": 900,
+                "lcp": 1952,
+                "cls": 0.0026378146356629854,
+                "element": "P"
+              },
+              {
+                "bytes": 233590,
+                "imageBytes": 12732,
+                "afterBytes": 233590,
+                "fcp": 856,
+                "lcp": 1952,
+                "cls": 0.002442658935280135,
+                "element": "P"
+              },
+              {
+                "bytes": 233590,
+                "imageBytes": 12732,
+                "afterBytes": 233590,
+                "fcp": 888,
+                "lcp": 1952,
+                "cls": 0.002442658935280135,
+                "element": "P"
+              }
+            ]
+          },
+          "comparison": null,
+          "layoutChanged": null
+        },
+        {
+          "viewport": {
+            "width": 1440,
+            "height": 900,
+            "dpr": 1
+          },
+          "before": {
+            "metrics": {
+              "bytes": 233618,
+              "imageBytes": 12732,
+              "afterBytes": 233618,
+              "fcp": 156,
+              "lcp": 156,
+              "cls": 0.0020012986003943756
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "external-blocked"
+            ],
+            "issues": [],
+            "blocked": [
+              "fonts.googleapis.com"
+            ],
+            "samples": [
+              {
+                "bytes": 233618,
+                "imageBytes": 12732,
+                "afterBytes": 233618,
+                "fcp": 160,
+                "lcp": 160,
+                "cls": 0.0020013162830075444,
+                "element": "DIV"
+              },
+              {
+                "bytes": 233618,
+                "imageBytes": 12732,
+                "afterBytes": 233618,
+                "fcp": 156,
+                "lcp": 156,
+                "cls": 0.0020012986003943756,
+                "element": "DIV"
+              },
+              {
+                "bytes": 233618,
+                "imageBytes": 12732,
+                "afterBytes": 233618,
+                "fcp": 148,
+                "lcp": 148,
+                "cls": 0.0020012986003943756,
+                "element": "DIV"
+              }
+            ]
+          },
+          "after": {
+            "metrics": {
+              "bytes": 233590,
+              "imageBytes": 12732,
+              "afterBytes": 233590,
+              "fcp": 136,
+              "lcp": 136,
+              "cls": 0.0020013162830075444
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "external-blocked",
+              "baseline-mismatch"
+            ],
+            "issues": [],
+            "blocked": [
+              "fonts.googleapis.com"
+            ],
+            "samples": [
+              {
+                "bytes": 233590,
+                "imageBytes": 12732,
+                "afterBytes": 233590,
+                "fcp": 128,
+                "lcp": 128,
+                "cls": 0.0020012986003943756,
+                "element": "DIV"
+              },
+              {
+                "bytes": 233590,
+                "imageBytes": 12732,
+                "afterBytes": 233590,
+                "fcp": 136,
+                "lcp": 136,
+                "cls": 0.0020013162830075444,
+                "element": "DIV"
+              },
+              {
+                "bytes": 233590,
+                "imageBytes": 12732,
+                "afterBytes": 233590,
+                "fcp": 140,
+                "lcp": 140,
+                "cls": 0.0020013162830075444,
+                "element": "DIV"
+              }
+            ]
+          },
+          "comparison": null,
+          "layoutChanged": null
+        }
+      ],
+      "control": null
+    },
+    {
+      "slug": "vuefolio",
+      "name": "Vuefolio",
+      "repo": "ralodev/vuefolio",
+      "kind": "vue",
+      "sha": "bb609054d9cbcfe370f3803fec140825384e360a",
+      "framework": "3.5.48",
+      "base": "/",
+      "route": "/",
+      "status": "passed",
+      "beforeStatus": "passed",
+      "afterStatus": "passed",
+      "before": {
+        "cold": 634,
+        "warm": 854,
+        "size": 1290247
+      },
+      "after": {
+        "cold": 582,
+        "warm": 858,
+        "size": 1290193
+      },
+      "views": [
+        {
+          "viewport": {
+            "width": 390,
+            "height": 823,
+            "dpr": 3
+          },
+          "before": {
+            "metrics": {
+              "bytes": 244815,
+              "imageBytes": 39404,
+              "afterBytes": 244815,
+              "fcp": 604,
+              "lcp": 604,
+              "cls": 0.01293357593974613
+            },
+            "level": "repeatable",
+            "observed": true,
+            "reasons": [],
+            "issues": [],
+            "blocked": [],
+            "samples": [
+              {
+                "bytes": 244815,
+                "imageBytes": 39404,
+                "afterBytes": 244815,
+                "fcp": 672,
+                "lcp": 672,
+                "cls": 0.01293357593974613,
+                "element": "H1"
+              },
+              {
+                "bytes": 244815,
+                "imageBytes": 39404,
+                "afterBytes": 244815,
+                "fcp": 588,
+                "lcp": 588,
+                "cls": 0.01293357593974613,
+                "element": "H1"
+              },
+              {
+                "bytes": 244815,
+                "imageBytes": 39404,
+                "afterBytes": 244815,
+                "fcp": 604,
+                "lcp": 604,
+                "cls": 0.01293357593974613,
+                "element": "H1"
+              }
+            ]
+          },
+          "after": {
+            "metrics": {
+              "bytes": 244784,
+              "imageBytes": 39404,
+              "afterBytes": 244784,
+              "fcp": 584,
+              "lcp": 584,
+              "cls": 0.01293357593974613
+            },
+            "level": "repeatable",
+            "observed": true,
+            "reasons": [],
+            "issues": [],
+            "blocked": [],
+            "samples": [
+              {
+                "bytes": 244784,
+                "imageBytes": 39404,
+                "afterBytes": 244784,
+                "fcp": 584,
+                "lcp": 584,
+                "cls": 0.01293357593974613,
+                "element": "H1"
+              },
+              {
+                "bytes": 244784,
+                "imageBytes": 39404,
+                "afterBytes": 244784,
+                "fcp": 584,
+                "lcp": 584,
+                "cls": 0.01293357593974613,
+                "element": "H1"
+              },
+              {
+                "bytes": 244784,
+                "imageBytes": 39404,
+                "afterBytes": 244784,
+                "fcp": 572,
+                "lcp": 572,
+                "cls": 0.01293357593974613,
+                "element": "H1"
+              }
+            ]
+          },
+          "comparison": {
+            "bytes": "improvement",
+            "imageBytes": "unchanged",
+            "afterBytes": "improvement",
+            "fcp": "uncertain",
+            "lcp": "uncertain",
+            "cls": "unchanged"
+          },
+          "layoutChanged": false
+        },
+        {
+          "viewport": {
+            "width": 1440,
+            "height": 900,
+            "dpr": 1
+          },
+          "before": {
+            "metrics": {
+              "bytes": 244815,
+              "imageBytes": 39404,
+              "afterBytes": 244815,
+              "fcp": 80,
+              "lcp": 80,
+              "cls": 0.014373755787037036
+            },
+            "level": "repeatable",
+            "observed": true,
+            "reasons": [],
+            "issues": [],
+            "blocked": [],
+            "samples": [
+              {
+                "bytes": 244815,
+                "imageBytes": 39404,
+                "afterBytes": 244815,
+                "fcp": 84,
+                "lcp": 84,
+                "cls": 0.024149118548525375,
+                "element": "H1"
+              },
+              {
+                "bytes": 244815,
+                "imageBytes": 39404,
+                "afterBytes": 244815,
+                "fcp": 80,
+                "lcp": 80,
+                "cls": 0.014373755787037036,
+                "element": "H1"
+              },
+              {
+                "bytes": 244815,
+                "imageBytes": 39404,
+                "afterBytes": 244815,
+                "fcp": 80,
+                "lcp": 80,
+                "cls": 0.014373755787037036,
+                "element": "H1"
+              }
+            ]
+          },
+          "after": {
+            "metrics": {
+              "bytes": 244784,
+              "imageBytes": 39404,
+              "afterBytes": 244784,
+              "fcp": 64,
+              "lcp": 64,
+              "cls": 0.014373755787037036
+            },
+            "level": "repeatable",
+            "observed": true,
+            "reasons": [],
+            "issues": [],
+            "blocked": [],
+            "samples": [
+              {
+                "bytes": 244784,
+                "imageBytes": 39404,
+                "afterBytes": 244784,
+                "fcp": 64,
+                "lcp": 64,
+                "cls": 0.014373755787037036,
+                "element": "H1"
+              },
+              {
+                "bytes": 244784,
+                "imageBytes": 39404,
+                "afterBytes": 244784,
+                "fcp": 72,
+                "lcp": 72,
+                "cls": 0.014373755787037036,
+                "element": "H1"
+              },
+              {
+                "bytes": 244784,
+                "imageBytes": 39404,
+                "afterBytes": 244784,
+                "fcp": 60,
+                "lcp": 60,
+                "cls": 0.014373755787037036,
+                "element": "H1"
+              }
+            ]
+          },
+          "comparison": {
+            "bytes": "improvement",
+            "imageBytes": "unchanged",
+            "afterBytes": "improvement",
+            "fcp": "uncertain",
+            "lcp": "uncertain",
+            "cls": "uncertain"
+          },
+          "layoutChanged": false
+        }
+      ],
+      "control": null
+    },
+    {
+      "slug": "hero-header",
+      "name": "Hero Header",
+      "repo": "merakiuilabs/hero-header-template",
+      "kind": "vue",
+      "sha": "d6c882ba3643b19988173a5cb5ba25a617b30a62",
+      "framework": "3.2.37",
+      "base": "/",
+      "route": "/",
+      "status": "inconclusive",
+      "beforeStatus": "inconclusive",
+      "afterStatus": "inconclusive",
+      "before": {
+        "cold": 468,
+        "warm": 438,
+        "size": 77270
+      },
+      "after": {
+        "cold": 672,
+        "warm": 455,
+        "size": 77270
+      },
+      "views": [
+        {
+          "viewport": {
+            "width": 390,
+            "height": 823,
+            "dpr": 3
+          },
+          "before": {
+            "metrics": {
+              "bytes": 27230,
+              "imageBytes": 0,
+              "afterBytes": 27230,
+              "fcp": 304,
+              "lcp": 304,
+              "cls": 0
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "unresolved-image",
+              "external-blocked"
+            ],
+            "issues": [],
+            "blocked": [
+              "fonts.googleapis.com",
+              "images.unsplash.com",
+              "cdn.dribbble.com"
+            ],
+            "samples": [
+              {
+                "bytes": 27230,
+                "imageBytes": 0,
+                "afterBytes": 27230,
+                "fcp": 304,
+                "lcp": 304,
+                "cls": 0,
+                "element": "P"
+              },
+              {
+                "bytes": 27230,
+                "imageBytes": 0,
+                "afterBytes": 27230,
+                "fcp": 300,
+                "lcp": 300,
+                "cls": 0,
+                "element": "P"
+              },
+              {
+                "bytes": 27230,
+                "imageBytes": 0,
+                "afterBytes": 27230,
+                "fcp": 304,
+                "lcp": 304,
+                "cls": 0,
+                "element": "P"
+              }
+            ]
+          },
+          "after": {
+            "metrics": {
+              "bytes": 27230,
+              "imageBytes": 0,
+              "afterBytes": 27230,
+              "fcp": 304,
+              "lcp": 304,
+              "cls": 0
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "unresolved-image",
+              "external-blocked",
+              "baseline-mismatch"
+            ],
+            "issues": [],
+            "blocked": [
+              "fonts.googleapis.com",
+              "images.unsplash.com",
+              "cdn.dribbble.com"
+            ],
+            "samples": [
+              {
+                "bytes": 27230,
+                "imageBytes": 0,
+                "afterBytes": 27230,
+                "fcp": 312,
+                "lcp": 312,
+                "cls": 0,
+                "element": "P"
+              },
+              {
+                "bytes": 27230,
+                "imageBytes": 0,
+                "afterBytes": 27230,
+                "fcp": 300,
+                "lcp": 300,
+                "cls": 0,
+                "element": "P"
+              },
+              {
+                "bytes": 27230,
+                "imageBytes": 0,
+                "afterBytes": 27230,
+                "fcp": 304,
+                "lcp": 304,
+                "cls": 0,
+                "element": "P"
+              }
+            ]
+          },
+          "comparison": null,
+          "layoutChanged": null
+        },
+        {
+          "viewport": {
+            "width": 1440,
+            "height": 900,
+            "dpr": 1
+          },
+          "before": {
+            "metrics": {
+              "bytes": 27230,
+              "imageBytes": 0,
+              "afterBytes": 27230,
+              "fcp": 32,
+              "lcp": 32,
+              "cls": 0
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "unresolved-image",
+              "external-blocked"
+            ],
+            "issues": [],
+            "blocked": [
+              "fonts.googleapis.com",
+              "images.unsplash.com",
+              "cdn.dribbble.com"
+            ],
+            "samples": [
+              {
+                "bytes": 27230,
+                "imageBytes": 0,
+                "afterBytes": 27230,
+                "fcp": 32,
+                "lcp": 32,
+                "cls": 0,
+                "element": "H3"
+              },
+              {
+                "bytes": 27230,
+                "imageBytes": 0,
+                "afterBytes": 27230,
+                "fcp": 32,
+                "lcp": 32,
+                "cls": 0,
+                "element": "H3"
+              },
+              {
+                "bytes": 27230,
+                "imageBytes": 0,
+                "afterBytes": 27230,
+                "fcp": 32,
+                "lcp": 32,
+                "cls": 0,
+                "element": "H3"
+              }
+            ]
+          },
+          "after": {
+            "metrics": {
+              "bytes": 27230,
+              "imageBytes": 0,
+              "afterBytes": 27230,
+              "fcp": 28,
+              "lcp": 28,
+              "cls": 0
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "unresolved-image",
+              "external-blocked",
+              "baseline-mismatch"
+            ],
+            "issues": [],
+            "blocked": [
+              "fonts.googleapis.com",
+              "images.unsplash.com",
+              "cdn.dribbble.com"
+            ],
+            "samples": [
+              {
+                "bytes": 27230,
+                "imageBytes": 0,
+                "afterBytes": 27230,
+                "fcp": 28,
+                "lcp": 28,
+                "cls": 0,
+                "element": "H3"
+              },
+              {
+                "bytes": 27230,
+                "imageBytes": 0,
+                "afterBytes": 27230,
+                "fcp": 28,
+                "lcp": 28,
+                "cls": 0,
+                "element": "H3"
+              },
+              {
+                "bytes": 27230,
+                "imageBytes": 0,
+                "afterBytes": 27230,
+                "fcp": 32,
+                "lcp": 32,
+                "cls": 0,
+                "element": "H3"
+              }
+            ]
+          },
+          "comparison": null,
+          "layoutChanged": null
+        }
+      ],
+      "control": null
+    },
+    {
+      "slug": "cruip",
+      "name": "Cruip",
+      "repo": "cruip/vuejs-admin-dashboard-template",
+      "kind": "vue",
+      "sha": "1306a8aa7308b66cbfb1020067a25ae4d42f7192",
+      "framework": "3.5.48",
+      "base": "/",
+      "route": "/",
+      "status": "inconclusive",
+      "beforeStatus": "inconclusive",
+      "afterStatus": "inconclusive",
+      "before": {
+        "cold": 462,
+        "warm": 428,
+        "size": 660977
+      },
+      "after": {
+        "cold": 497,
+        "warm": 457,
+        "size": 660977
+      },
+      "views": [
+        {
+          "viewport": {
+            "width": 390,
+            "height": 823,
+            "dpr": 3
+          },
+          "before": {
+            "metrics": {
+              "bytes": 191875,
+              "imageBytes": 0,
+              "afterBytes": 191875,
+              "fcp": 1064,
+              "lcp": 1064,
+              "cls": 0
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "external-blocked"
+            ],
+            "issues": [],
+            "blocked": [
+              "fonts.googleapis.com"
+            ],
+            "samples": [
+              {
+                "bytes": 191875,
+                "imageBytes": 0,
+                "afterBytes": 191875,
+                "fcp": 1080,
+                "lcp": 1080,
+                "cls": 0,
+                "element": "DIV"
+              },
+              {
+                "bytes": 191875,
+                "imageBytes": 0,
+                "afterBytes": 191875,
+                "fcp": 1064,
+                "lcp": 1064,
+                "cls": 0,
+                "element": "DIV"
+              },
+              {
+                "bytes": 191875,
+                "imageBytes": 0,
+                "afterBytes": 191875,
+                "fcp": 1056,
+                "lcp": 1056,
+                "cls": 0,
+                "element": "DIV"
+              }
+            ]
+          },
+          "after": {
+            "metrics": {
+              "bytes": 191875,
+              "imageBytes": 0,
+              "afterBytes": 191875,
+              "fcp": 1084,
+              "lcp": 1084,
+              "cls": 0
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "external-blocked",
+              "baseline-mismatch"
+            ],
+            "issues": [],
+            "blocked": [
+              "fonts.googleapis.com"
+            ],
+            "samples": [
+              {
+                "bytes": 191875,
+                "imageBytes": 0,
+                "afterBytes": 191875,
+                "fcp": 1084,
+                "lcp": 1084,
+                "cls": 0,
+                "element": "DIV"
+              },
+              {
+                "bytes": 191875,
+                "imageBytes": 0,
+                "afterBytes": 191875,
+                "fcp": 1088,
+                "lcp": 1088,
+                "cls": 0,
+                "element": "DIV"
+              },
+              {
+                "bytes": 191875,
+                "imageBytes": 0,
+                "afterBytes": 191875,
+                "fcp": 1032,
+                "lcp": 1032,
+                "cls": 0,
+                "element": "DIV"
+              }
+            ]
+          },
+          "comparison": null,
+          "layoutChanged": null
+        },
+        {
+          "viewport": {
+            "width": 1440,
+            "height": 900,
+            "dpr": 1
+          },
+          "before": {
+            "metrics": {
+              "bytes": 191875,
+              "imageBytes": 0,
+              "afterBytes": 191875,
+              "fcp": 136,
+              "lcp": 136,
+              "cls": 0
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "external-blocked"
+            ],
+            "issues": [],
+            "blocked": [
+              "fonts.googleapis.com"
+            ],
+            "samples": [
+              {
+                "bytes": 191875,
+                "imageBytes": 0,
+                "afterBytes": 191875,
+                "fcp": 136,
+                "lcp": 136,
+                "cls": 0,
+                "element": "H1"
+              },
+              {
+                "bytes": 191875,
+                "imageBytes": 0,
+                "afterBytes": 191875,
+                "fcp": 140,
+                "lcp": 140,
+                "cls": 0,
+                "element": "H1"
+              },
+              {
+                "bytes": 191875,
+                "imageBytes": 0,
+                "afterBytes": 191875,
+                "fcp": 132,
+                "lcp": 132,
+                "cls": 0,
+                "element": "H1"
+              }
+            ]
+          },
+          "after": {
+            "metrics": {
+              "bytes": 191875,
+              "imageBytes": 0,
+              "afterBytes": 191875,
+              "fcp": 124,
+              "lcp": 124,
+              "cls": 0
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "external-blocked",
+              "baseline-mismatch"
+            ],
+            "issues": [],
+            "blocked": [
+              "fonts.googleapis.com"
+            ],
+            "samples": [
+              {
+                "bytes": 191875,
+                "imageBytes": 0,
+                "afterBytes": 191875,
+                "fcp": 124,
+                "lcp": 124,
+                "cls": 0,
+                "element": "H1"
+              },
+              {
+                "bytes": 191875,
+                "imageBytes": 0,
+                "afterBytes": 191875,
+                "fcp": 128,
+                "lcp": 128,
+                "cls": 0,
+                "element": "H1"
+              },
+              {
+                "bytes": 191875,
+                "imageBytes": 0,
+                "afterBytes": 191875,
+                "fcp": 124,
+                "lcp": 124,
+                "cls": 0,
+                "element": "H1"
+              }
+            ]
+          },
+          "comparison": null,
+          "layoutChanged": null
+        }
+      ],
+      "control": null
+    },
+    {
+      "slug": "foxy",
+      "name": "Foxy",
+      "repo": "ryanbalieiro/vue-agency-landing-page-template",
+      "kind": "vue",
+      "sha": "1d8faf77ed723d764ff9492f941d8e524dc59f37",
+      "framework": "3.5.48",
+      "base": "/vue-agency-landing-page-template/",
+      "readySelector": "body:not(:has(#foxy-loader)) .foxy-quote-avatar img",
+      "route": "/",
+      "status": "inconclusive",
+      "beforeStatus": "inconclusive",
+      "afterStatus": "inconclusive",
+      "before": {
+        "cold": 3831,
+        "warm": 3815,
+        "size": 4061692
+      },
+      "after": {
+        "cold": 2599,
+        "warm": 2127,
+        "size": 5099803
+      },
+      "views": [
+        {
+          "viewport": {
+            "width": 390,
+            "height": 823,
+            "dpr": 3
+          },
+          "before": {
+            "metrics": {
+              "bytes": 2226817,
+              "imageBytes": 1729300,
+              "afterBytes": 2226817,
+              "fcp": 1484,
+              "lcp": 2380,
+              "cls": 0.8596103223101329
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "external-blocked",
+              "possible-external-error"
+            ],
+            "issues": [],
+            "blocked": [
+              "fonts.googleapis.com",
+              "admin.ryanbalieiro.com"
+            ],
+            "samples": [
+              {
+                "bytes": 2226817,
+                "imageBytes": 1729300,
+                "afterBytes": 2226817,
+                "fcp": 1484,
+                "lcp": 2376,
+                "cls": 0.8595187862914478,
+                "element": "IMG"
+              },
+              {
+                "bytes": 2226817,
+                "imageBytes": 1729300,
+                "afterBytes": 2226817,
+                "fcp": 1504,
+                "lcp": 2380,
+                "cls": 0.8596103223101329,
+                "element": "IMG"
+              },
+              {
+                "bytes": 2226817,
+                "imageBytes": 1729300,
+                "afterBytes": 2226817,
+                "fcp": 1484,
+                "lcp": 2392,
+                "cls": 0.8596428028328922,
+                "element": "IMG"
+              }
+            ]
+          },
+          "after": {
+            "metrics": {
+              "bytes": 1632594,
+              "imageBytes": 1132100,
+              "afterBytes": 1632594,
+              "fcp": 1432,
+              "lcp": 1852,
+              "cls": 0
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "external-blocked",
+              "possible-external-error",
+              "baseline-mismatch"
+            ],
+            "issues": [],
+            "blocked": [
+              "fonts.googleapis.com",
+              "admin.ryanbalieiro.com"
+            ],
+            "samples": [
+              {
+                "bytes": 1632594,
+                "imageBytes": 1132100,
+                "afterBytes": 1632594,
+                "fcp": 1436,
+                "lcp": 1816,
+                "cls": 0,
+                "element": "IMG"
+              },
+              {
+                "bytes": 1632594,
+                "imageBytes": 1132100,
+                "afterBytes": 1632594,
+                "fcp": 1432,
+                "lcp": 1852,
+                "cls": 0,
+                "element": "IMG"
+              },
+              {
+                "bytes": 1632594,
+                "imageBytes": 1132100,
+                "afterBytes": 1632594,
+                "fcp": 1412,
+                "lcp": 1852,
+                "cls": 0,
+                "element": "IMG"
+              }
+            ]
+          },
+          "comparison": null,
+          "layoutChanged": null
+        },
+        {
+          "viewport": {
+            "width": 1440,
+            "height": 900,
+            "dpr": 1
+          },
+          "before": {
+            "metrics": {
+              "bytes": 2226817,
+              "imageBytes": 1729300,
+              "afterBytes": 2226817,
+              "fcp": 1008,
+              "lcp": 1348,
+              "cls": 0.536557098765432
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "external-blocked",
+              "possible-external-error"
+            ],
+            "issues": [],
+            "blocked": [
+              "fonts.googleapis.com",
+              "admin.ryanbalieiro.com"
+            ],
+            "samples": [
+              {
+                "bytes": 2226817,
+                "imageBytes": 1729300,
+                "afterBytes": 2226817,
+                "fcp": 1008,
+                "lcp": 1308,
+                "cls": 0.5365586419753086,
+                "element": "IMG"
+              },
+              {
+                "bytes": 2226817,
+                "imageBytes": 1729300,
+                "afterBytes": 2226817,
+                "fcp": 1008,
+                "lcp": 1360,
+                "cls": 0.5365540123456789,
+                "element": "IMG"
+              },
+              {
+                "bytes": 2226817,
+                "imageBytes": 1729300,
+                "afterBytes": 2226817,
+                "fcp": 1016,
+                "lcp": 1348,
+                "cls": 0.536557098765432,
+                "element": "IMG"
+              }
+            ]
+          },
+          "after": {
+            "metrics": {
+              "bytes": 1336642,
+              "imageBytes": 836148,
+              "afterBytes": 1336642,
+              "fcp": 1012,
+              "lcp": 1328,
+              "cls": 0
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "external-blocked",
+              "possible-external-error",
+              "baseline-mismatch"
+            ],
+            "issues": [],
+            "blocked": [
+              "fonts.googleapis.com",
+              "admin.ryanbalieiro.com"
+            ],
+            "samples": [
+              {
+                "bytes": 1336642,
+                "imageBytes": 836148,
+                "afterBytes": 1336642,
+                "fcp": 1012,
+                "lcp": 1328,
+                "cls": 0,
+                "element": "IMG"
+              },
+              {
+                "bytes": 1336642,
+                "imageBytes": 836148,
+                "afterBytes": 1336642,
+                "fcp": 1012,
+                "lcp": 1296,
+                "cls": 0,
+                "element": "IMG"
+              },
+              {
+                "bytes": 1336642,
+                "imageBytes": 836148,
+                "afterBytes": 1336642,
+                "fcp": 1012,
+                "lcp": 1328,
+                "cls": 0,
+                "element": "IMG"
+              }
+            ]
+          },
+          "comparison": null,
+          "layoutChanged": null
+        }
+      ],
+      "control": {
+        "viewport": {
+          "width": 390,
+          "height": 823,
+          "dpr": 3
+        },
+        "before": {
+          "metrics": {
+            "bytes": 2226817,
+            "imageBytes": 1729300,
+            "afterBytes": 2226817,
+            "fcp": 1500,
+            "lcp": 2388,
+            "cls": 0.8595822709495681
+          },
+          "level": "repeatable",
+          "observed": true,
+          "reasons": [],
+          "issues": [],
+          "blocked": [],
+          "samples": [
+            {
+              "bytes": 2226817,
+              "imageBytes": 1729300,
+              "afterBytes": 2226817,
+              "fcp": 1500,
+              "lcp": 2376,
+              "cls": 0.8594995932552717,
+              "element": "IMG"
+            },
+            {
+              "bytes": 2226817,
+              "imageBytes": 1729300,
+              "afterBytes": 2226817,
+              "fcp": 1516,
+              "lcp": 2388,
+              "cls": 0.8595822709495681,
+              "element": "IMG"
+            },
+            {
+              "bytes": 2226817,
+              "imageBytes": 1729300,
+              "afterBytes": 2226817,
+              "fcp": 1480,
+              "lcp": 2424,
+              "cls": 0.8597018583288182,
+              "element": "IMG"
+            }
+          ]
+        },
+        "after": {
+          "metrics": {
+            "bytes": 1632594,
+            "imageBytes": 1132100,
+            "afterBytes": 1632594,
+            "fcp": 1432,
+            "lcp": 1848,
+            "cls": 0
+          },
+          "level": "repeatable",
+          "observed": true,
+          "reasons": [],
+          "issues": [],
+          "blocked": [],
+          "samples": [
+            {
+              "bytes": 1632594,
+              "imageBytes": 1132100,
+              "afterBytes": 1632594,
+              "fcp": 1432,
+              "lcp": 1880,
+              "cls": 0,
+              "element": "IMG"
+            },
+            {
+              "bytes": 1632594,
+              "imageBytes": 1132100,
+              "afterBytes": 1632594,
+              "fcp": 1416,
+              "lcp": 1816,
+              "cls": 0,
+              "element": "IMG"
+            },
+            {
+              "bytes": 1632594,
+              "imageBytes": 1132100,
+              "afterBytes": 1632594,
+              "fcp": 1432,
+              "lcp": 1848,
+              "cls": 0,
+              "element": "IMG"
+            }
+          ]
+        },
+        "comparison": {
+          "bytes": "improvement",
+          "imageBytes": "improvement",
+          "afterBytes": "improvement",
+          "fcp": "uncertain",
+          "lcp": "improvement",
+          "cls": "improvement"
+        },
+        "layoutChanged": false
+      }
+    },
+    {
+      "slug": "sakai",
+      "name": "Sakai",
+      "repo": "primefaces/sakai-vue",
+      "kind": "vue",
+      "sha": "ec6b6ef53ad4fa7f2861277f50f2d9e236c40372",
+      "framework": "3.5.48",
+      "base": "/",
+      "readySelector": "img[alt=\"Hero Image\"]",
+      "spa": true,
+      "route": "/landing",
+      "status": "inconclusive",
+      "beforeStatus": "inconclusive",
+      "afterStatus": "inconclusive",
+      "before": {
+        "cold": 824,
+        "warm": 769,
+        "size": 5865642
+      },
+      "after": {
+        "cold": 932,
+        "warm": 826,
+        "size": 5921734
+      },
+      "views": [
+        {
+          "viewport": {
+            "width": 390,
+            "height": 823,
+            "dpr": 3
+          },
+          "before": {
+            "metrics": {
+              "bytes": 1417213,
+              "imageBytes": 1225439,
+              "afterBytes": 1417213,
+              "fcp": 752,
+              "lcp": 1348,
+              "cls": 0.08189363132282305
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "external-blocked"
+            ],
+            "issues": [],
+            "blocked": [
+              "fonts.cdnfonts.com"
+            ],
+            "samples": [
+              {
+                "bytes": 1417213,
+                "imageBytes": 1225439,
+                "afterBytes": 1417213,
+                "fcp": 772,
+                "lcp": 1364,
+                "cls": 0.08189363132282305,
+                "element": "IMG"
+              },
+              {
+                "bytes": 1417213,
+                "imageBytes": 1225439,
+                "afterBytes": 1417213,
+                "fcp": 752,
+                "lcp": 1348,
+                "cls": 0.08189363132282305,
+                "element": "IMG"
+              },
+              {
+                "bytes": 1417213,
+                "imageBytes": 1225439,
+                "afterBytes": 1417213,
+                "fcp": 752,
+                "lcp": 1344,
+                "cls": 0.08189363132282305,
+                "element": "IMG"
+              }
+            ]
+          },
+          "after": {
+            "metrics": {
+              "bytes": 258009,
+              "imageBytes": 66031,
+              "afterBytes": 1388059,
+              "fcp": 716,
+              "lcp": 948,
+              "cls": 0.000042713969513205926
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "external-blocked",
+              "baseline-mismatch"
+            ],
+            "issues": [],
+            "blocked": [
+              "fonts.cdnfonts.com"
+            ],
+            "samples": [
+              {
+                "bytes": 258009,
+                "imageBytes": 66031,
+                "afterBytes": 1388059,
+                "fcp": 716,
+                "lcp": 948,
+                "cls": 0.000042713969513205926,
+                "element": "IMG"
+              },
+              {
+                "bytes": 258009,
+                "imageBytes": 66031,
+                "afterBytes": 1388059,
+                "fcp": 728,
+                "lcp": 952,
+                "cls": 0.000042713969513205926,
+                "element": "IMG"
+              },
+              {
+                "bytes": 258009,
+                "imageBytes": 66031,
+                "afterBytes": 1388059,
+                "fcp": 708,
+                "lcp": 944,
+                "cls": 0.000042713969513205926,
+                "element": "IMG"
+              }
+            ]
+          },
+          "comparison": null,
+          "layoutChanged": null
+        },
+        {
+          "viewport": {
+            "width": 1440,
+            "height": 900,
+            "dpr": 1
+          },
+          "before": {
+            "metrics": {
+              "bytes": 1417213,
+              "imageBytes": 1225439,
+              "afterBytes": 1417213,
+              "fcp": 76,
+              "lcp": 80,
+              "cls": 0.15008680555555556
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "external-blocked"
+            ],
+            "issues": [],
+            "blocked": [
+              "fonts.cdnfonts.com"
+            ],
+            "samples": [
+              {
+                "bytes": 1417213,
+                "imageBytes": 1225439,
+                "afterBytes": 1417213,
+                "fcp": 80,
+                "lcp": 96,
+                "cls": 0.15008680555555556,
+                "element": "IMG"
+              },
+              {
+                "bytes": 1417213,
+                "imageBytes": 1225439,
+                "afterBytes": 1417213,
+                "fcp": 76,
+                "lcp": 76,
+                "cls": 0,
+                "element": "IMG"
+              },
+              {
+                "bytes": 1417213,
+                "imageBytes": 1225439,
+                "afterBytes": 1417213,
+                "fcp": 72,
+                "lcp": 80,
+                "cls": 0.15008680555555556,
+                "element": "IMG"
+              }
+            ]
+          },
+          "after": {
+            "metrics": {
+              "bytes": 1388059,
+              "imageBytes": 1196081,
+              "afterBytes": 1388059,
+              "fcp": 80,
+              "lcp": 80,
+              "cls": 0
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "external-blocked",
+              "baseline-mismatch"
+            ],
+            "issues": [],
+            "blocked": [
+              "fonts.cdnfonts.com"
+            ],
+            "samples": [
+              {
+                "bytes": 1388059,
+                "imageBytes": 1196081,
+                "afterBytes": 1388059,
+                "fcp": 76,
+                "lcp": 76,
+                "cls": 0,
+                "element": "IMG"
+              },
+              {
+                "bytes": 1388059,
+                "imageBytes": 1196081,
+                "afterBytes": 1388059,
+                "fcp": 96,
+                "lcp": 112,
+                "cls": 0.15008680555555556,
+                "element": "IMG"
+              },
+              {
+                "bytes": 1388059,
+                "imageBytes": 1196081,
+                "afterBytes": 1388059,
+                "fcp": 80,
+                "lcp": 80,
+                "cls": 0,
+                "element": "IMG"
+              }
+            ]
+          },
+          "comparison": null,
+          "layoutChanged": null
+        }
+      ],
+      "control": {
+        "viewport": {
+          "width": 390,
+          "height": 823,
+          "dpr": 3
+        },
+        "before": {
+          "metrics": {
+            "bytes": 1417213,
+            "imageBytes": 1225439,
+            "afterBytes": 1417213,
+            "fcp": 760,
+            "lcp": 1356,
+            "cls": 0.08189363132282305
+          },
+          "level": "repeatable",
+          "observed": true,
+          "reasons": [],
+          "issues": [],
+          "blocked": [],
+          "samples": [
+            {
+              "bytes": 1417213,
+              "imageBytes": 1225439,
+              "afterBytes": 1417213,
+              "fcp": 768,
+              "lcp": 1360,
+              "cls": 0.08189363132282305,
+              "element": "IMG"
+            },
+            {
+              "bytes": 1417213,
+              "imageBytes": 1225439,
+              "afterBytes": 1417213,
+              "fcp": 760,
+              "lcp": 1356,
+              "cls": 0.08189363132282305,
+              "element": "IMG"
+            },
+            {
+              "bytes": 1417213,
+              "imageBytes": 1225439,
+              "afterBytes": 1417213,
+              "fcp": 760,
+              "lcp": 1352,
+              "cls": 0.08189363132282305,
+              "element": "IMG"
+            }
+          ]
+        },
+        "after": {
+          "metrics": {
+            "bytes": 258009,
+            "imageBytes": 66031,
+            "afterBytes": 1388059,
+            "fcp": 732,
+            "lcp": 960,
+            "cls": 0.000042713969513205926
+          },
+          "level": "repeatable",
+          "observed": true,
+          "reasons": [],
+          "issues": [],
+          "blocked": [],
+          "samples": [
+            {
+              "bytes": 258009,
+              "imageBytes": 66031,
+              "afterBytes": 1388059,
+              "fcp": 748,
+              "lcp": 972,
+              "cls": 0.000042713969513205926,
+              "element": "IMG"
+            },
+            {
+              "bytes": 258009,
+              "imageBytes": 66031,
+              "afterBytes": 1388059,
+              "fcp": 728,
+              "lcp": 960,
+              "cls": 0.000042713969513205926,
+              "element": "IMG"
+            },
+            {
+              "bytes": 258009,
+              "imageBytes": 66031,
+              "afterBytes": 1388059,
+              "fcp": 732,
+              "lcp": 960,
+              "cls": 0.000042713969513205926,
+              "element": "IMG"
+            }
+          ]
+        },
+        "comparison": {
+          "bytes": "improvement",
+          "imageBytes": "improvement",
+          "afterBytes": "improvement",
+          "fcp": "uncertain",
+          "lcp": "improvement",
+          "cls": "improvement"
+        },
+        "layoutChanged": false
+      }
+    },
+    {
+      "slug": "play",
+      "name": "Play Bootstrap",
+      "repo": "uideck/play-bootstrap",
+      "kind": "html",
+      "sha": "96e57206252039b92ea5bfe84c71fbfd0c29a19c",
+      "base": "/",
+      "route": "/",
+      "status": "failed",
+      "beforeStatus": "failed",
+      "afterStatus": "failed",
+      "before": {
+        "cold": 247,
+        "warm": 229,
+        "size": 2201226
+      },
+      "after": {
+        "cold": 628,
+        "warm": 336,
+        "size": 2154105
+      },
+      "views": [
+        {
+          "viewport": {
+            "width": 390,
+            "height": 823,
+            "dpr": 3
+          },
+          "before": {
+            "metrics": {
+              "bytes": 746323,
+              "imageBytes": 613311,
+              "afterBytes": 746323,
+              "fcp": 528,
+              "lcp": 1464,
+              "cls": 0.0315694410200459
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "external-blocked"
+            ],
+            "issues": [
+              "404 /assets/images/logo/logo-2.svg",
+              "broken local image"
+            ],
+            "blocked": [
+              "fonts.googleapis.com"
+            ],
+            "samples": [
+              {
+                "bytes": 746323,
+                "imageBytes": 613311,
+                "afterBytes": 746323,
+                "fcp": 528,
+                "lcp": 1464,
+                "cls": 0.0315694410200459,
+                "element": "IMG"
+              },
+              {
+                "bytes": 746323,
+                "imageBytes": 613311,
+                "afterBytes": 746323,
+                "fcp": 512,
+                "lcp": 1468,
+                "cls": 0.0315694410200459,
+                "element": "IMG"
+              },
+              {
+                "bytes": 746323,
+                "imageBytes": 613311,
+                "afterBytes": 746323,
+                "fcp": 528,
+                "lcp": 1464,
+                "cls": 0.0315694410200459,
+                "element": "IMG"
+              }
+            ]
+          },
+          "after": {
+            "metrics": {
+              "bytes": 699158,
+              "imageBytes": 565958,
+              "afterBytes": 699158,
+              "fcp": 516,
+              "lcp": 1388,
+              "cls": 0.0315694410200459
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "external-blocked",
+              "baseline-mismatch"
+            ],
+            "issues": [
+              "404 /assets/images/logo/logo-2.svg",
+              "broken local image"
+            ],
+            "blocked": [
+              "fonts.googleapis.com"
+            ],
+            "samples": [
+              {
+                "bytes": 699158,
+                "imageBytes": 565958,
+                "afterBytes": 699158,
+                "fcp": 552,
+                "lcp": 1384,
+                "cls": 0.0315694410200459,
+                "element": "IMG"
+              },
+              {
+                "bytes": 699158,
+                "imageBytes": 565958,
+                "afterBytes": 699158,
+                "fcp": 516,
+                "lcp": 1388,
+                "cls": 0.0315694410200459,
+                "element": "IMG"
+              },
+              {
+                "bytes": 699158,
+                "imageBytes": 565958,
+                "afterBytes": 699158,
+                "fcp": 504,
+                "lcp": 1396,
+                "cls": 0.0315694410200459,
+                "element": "IMG"
+              }
+            ]
+          },
+          "comparison": null,
+          "layoutChanged": null
+        },
+        {
+          "viewport": {
+            "width": 1440,
+            "height": 900,
+            "dpr": 1
+          },
+          "before": {
+            "metrics": {
+              "bytes": 746323,
+              "imageBytes": 613311,
+              "afterBytes": 746323,
+              "fcp": 52,
+              "lcp": 360,
+              "cls": 9.77366255144033e-7
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "external-blocked"
+            ],
+            "issues": [
+              "404 /assets/images/logo/logo-2.svg",
+              "broken local image"
+            ],
+            "blocked": [
+              "fonts.googleapis.com"
+            ],
+            "samples": [
+              {
+                "bytes": 746323,
+                "imageBytes": 613311,
+                "afterBytes": 746323,
+                "fcp": 56,
+                "lcp": 360,
+                "cls": 9.77366255144033e-7,
+                "element": "IMG"
+              },
+              {
+                "bytes": 746323,
+                "imageBytes": 613311,
+                "afterBytes": 746323,
+                "fcp": 52,
+                "lcp": 360,
+                "cls": 0,
+                "element": "IMG"
+              },
+              {
+                "bytes": 746323,
+                "imageBytes": 613311,
+                "afterBytes": 746323,
+                "fcp": 48,
+                "lcp": 60,
+                "cls": 9.77366255144033e-7,
+                "element": "IMG"
+              }
+            ]
+          },
+          "after": {
+            "metrics": {
+              "bytes": 699158,
+              "imageBytes": 565958,
+              "afterBytes": 699158,
+              "fcp": 52,
+              "lcp": 360,
+              "cls": 9.77366255144033e-7
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "external-blocked",
+              "baseline-mismatch"
+            ],
+            "issues": [
+              "404 /assets/images/logo/logo-2.svg",
+              "broken local image"
+            ],
+            "blocked": [
+              "fonts.googleapis.com"
+            ],
+            "samples": [
+              {
+                "bytes": 699158,
+                "imageBytes": 565958,
+                "afterBytes": 699158,
+                "fcp": 56,
+                "lcp": 360,
+                "cls": 9.77366255144033e-7,
+                "element": "IMG"
+              },
+              {
+                "bytes": 699158,
+                "imageBytes": 565958,
+                "afterBytes": 699158,
+                "fcp": 48,
+                "lcp": 60,
+                "cls": 9.77366255144033e-7,
+                "element": "IMG"
+              },
+              {
+                "bytes": 699158,
+                "imageBytes": 565958,
+                "afterBytes": 699158,
+                "fcp": 52,
+                "lcp": 360,
+                "cls": 9.77366255144033e-7,
+                "element": "IMG"
+              }
+            ]
+          },
+          "comparison": null,
+          "layoutChanged": null
+        }
+      ],
+      "control": null
+    },
+    {
+      "slug": "appsite",
+      "name": "Appsite",
+      "repo": "faizmalkani/appsite",
+      "kind": "html",
+      "sha": "8bf6f2ee8f17624574572ab17096659f02a391f7",
+      "base": "/",
+      "route": "/",
+      "status": "failed",
+      "beforeStatus": "failed",
+      "afterStatus": "failed",
+      "before": {
+        "cold": 192,
+        "warm": 209,
+        "size": 3088351
+      },
+      "after": {
+        "cold": 919,
+        "warm": 247,
+        "size": 2826257
+      },
+      "views": [
+        {
+          "viewport": {
+            "width": 390,
+            "height": 823,
+            "dpr": 3
+          },
+          "before": {
+            "metrics": {
+              "bytes": 667648,
+              "imageBytes": 586039,
+              "afterBytes": 667648,
+              "fcp": 560,
+              "lcp": 560,
+              "cls": 0
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "external-blocked"
+            ],
+            "issues": [
+              "script error",
+              "404 /polymer/polymer.html",
+              "404 /iron-icon/iron-icon.html",
+              "404 /iron-flex-layout/classes/iron-flex-layout.html",
+              "404 /paper-styles/default-theme.html",
+              "404 /paper-styles/color.html",
+              "404 /paper-material/paper-material.html",
+              "404 /paper-ripple/paper-ripple.html",
+              "404 /paper-behaviors/paper-button-behavior.html",
+              "404 /iron-a11y-keys-behavior/iron-a11y-keys-behavior.html",
+              "404 /iron-iconset-svg/iron-iconset-svg.html"
+            ],
+            "blocked": [
+              "ajax.googleapis.com",
+              "cdnjs.cloudflare.com",
+              "cdn.rawgit.com",
+              "fonts.googleapis.com"
+            ],
+            "samples": [
+              {
+                "bytes": 667648,
+                "imageBytes": 586039,
+                "afterBytes": 667648,
+                "fcp": 592,
+                "lcp": 592,
+                "cls": 0,
+                "element": "DIV"
+              },
+              {
+                "bytes": 667648,
+                "imageBytes": 586039,
+                "afterBytes": 667648,
+                "fcp": 560,
+                "lcp": 560,
+                "cls": 0,
+                "element": "DIV"
+              },
+              {
+                "bytes": 667648,
+                "imageBytes": 586039,
+                "afterBytes": 667648,
+                "fcp": 560,
+                "lcp": 560,
+                "cls": 0,
+                "element": "DIV"
+              }
+            ]
+          },
+          "after": {
+            "metrics": {
+              "bytes": 405516,
+              "imageBytes": 323697,
+              "afterBytes": 405516,
+              "fcp": 512,
+              "lcp": 512,
+              "cls": 0
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "external-blocked",
+              "baseline-mismatch"
+            ],
+            "issues": [
+              "script error",
+              "404 /polymer/polymer.html",
+              "404 /iron-icon/iron-icon.html",
+              "404 /iron-flex-layout/classes/iron-flex-layout.html",
+              "404 /paper-styles/default-theme.html",
+              "404 /paper-styles/color.html",
+              "404 /paper-material/paper-material.html",
+              "404 /paper-ripple/paper-ripple.html",
+              "404 /paper-behaviors/paper-button-behavior.html",
+              "404 /iron-a11y-keys-behavior/iron-a11y-keys-behavior.html",
+              "404 /iron-iconset-svg/iron-iconset-svg.html"
+            ],
+            "blocked": [
+              "ajax.googleapis.com",
+              "cdnjs.cloudflare.com",
+              "cdn.rawgit.com",
+              "fonts.googleapis.com"
+            ],
+            "samples": [
+              {
+                "bytes": 405516,
+                "imageBytes": 323697,
+                "afterBytes": 405516,
+                "fcp": 516,
+                "lcp": 516,
+                "cls": 0,
+                "element": "DIV"
+              },
+              {
+                "bytes": 405516,
+                "imageBytes": 323697,
+                "afterBytes": 405516,
+                "fcp": 512,
+                "lcp": 512,
+                "cls": 0,
+                "element": "DIV"
+              },
+              {
+                "bytes": 405516,
+                "imageBytes": 323697,
+                "afterBytes": 405516,
+                "fcp": 512,
+                "lcp": 512,
+                "cls": 0,
+                "element": "DIV"
+              }
+            ]
+          },
+          "comparison": null,
+          "layoutChanged": null
+        },
+        {
+          "viewport": {
+            "width": 1440,
+            "height": 900,
+            "dpr": 1
+          },
+          "before": {
+            "metrics": {
+              "bytes": 667648,
+              "imageBytes": 586039,
+              "afterBytes": 667648,
+              "fcp": 60,
+              "lcp": 60,
+              "cls": 0
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "external-blocked"
+            ],
+            "issues": [
+              "script error",
+              "404 /polymer/polymer.html",
+              "404 /iron-icon/iron-icon.html",
+              "404 /iron-flex-layout/classes/iron-flex-layout.html",
+              "404 /paper-styles/default-theme.html",
+              "404 /paper-styles/color.html",
+              "404 /paper-ripple/paper-ripple.html",
+              "404 /paper-material/paper-material.html",
+              "404 /paper-behaviors/paper-button-behavior.html",
+              "404 /iron-a11y-keys-behavior/iron-a11y-keys-behavior.html",
+              "404 /iron-iconset-svg/iron-iconset-svg.html"
+            ],
+            "blocked": [
+              "ajax.googleapis.com",
+              "cdnjs.cloudflare.com",
+              "cdn.rawgit.com",
+              "fonts.googleapis.com"
+            ],
+            "samples": [
+              {
+                "bytes": 667648,
+                "imageBytes": 586039,
+                "afterBytes": 667648,
+                "fcp": 60,
+                "lcp": 60,
+                "cls": 0,
+                "element": "DIV"
+              },
+              {
+                "bytes": 667648,
+                "imageBytes": 586039,
+                "afterBytes": 667648,
+                "fcp": 60,
+                "lcp": 60,
+                "cls": 0,
+                "element": "DIV"
+              },
+              {
+                "bytes": 667648,
+                "imageBytes": 586039,
+                "afterBytes": 667648,
+                "fcp": 56,
+                "lcp": 56,
+                "cls": 0,
+                "element": "DIV"
+              }
+            ]
+          },
+          "after": {
+            "metrics": {
+              "bytes": 405516,
+              "imageBytes": 323697,
+              "afterBytes": 405516,
+              "fcp": 64,
+              "lcp": 64,
+              "cls": 0
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "external-blocked",
+              "baseline-mismatch"
+            ],
+            "issues": [
+              "script error",
+              "404 /polymer/polymer.html",
+              "404 /iron-a11y-keys-behavior/iron-a11y-keys-behavior.html",
+              "404 /iron-icon/iron-icon.html",
+              "404 /iron-flex-layout/classes/iron-flex-layout.html",
+              "404 /paper-styles/default-theme.html",
+              "404 /paper-material/paper-material.html",
+              "404 /paper-styles/color.html",
+              "404 /paper-ripple/paper-ripple.html",
+              "404 /iron-iconset-svg/iron-iconset-svg.html",
+              "404 /paper-behaviors/paper-button-behavior.html"
+            ],
+            "blocked": [
+              "ajax.googleapis.com",
+              "cdnjs.cloudflare.com",
+              "cdn.rawgit.com",
+              "fonts.googleapis.com"
+            ],
+            "samples": [
+              {
+                "bytes": 405516,
+                "imageBytes": 323697,
+                "afterBytes": 405516,
+                "fcp": 60,
+                "lcp": 60,
+                "cls": 0,
+                "element": "DIV"
+              },
+              {
+                "bytes": 405516,
+                "imageBytes": 323697,
+                "afterBytes": 405516,
+                "fcp": 64,
+                "lcp": 64,
+                "cls": 0,
+                "element": "DIV"
+              },
+              {
+                "bytes": 405516,
+                "imageBytes": 323697,
+                "afterBytes": 405516,
+                "fcp": 68,
+                "lcp": 68,
+                "cls": 0,
+                "element": "DIV"
+              }
+            ]
+          },
+          "comparison": null,
+          "layoutChanged": null
+        }
+      ],
+      "control": null
+    },
+    {
+      "slug": "discord",
+      "name": "Discord Bot",
+      "repo": "JastinXyz/discord-bot-landing-page-web",
+      "kind": "html",
+      "sha": "913428649cd4dcc17778306b6709a15930c84f9c",
+      "base": "/",
+      "route": "/",
+      "status": "failed",
+      "beforeStatus": "failed",
+      "afterStatus": "failed",
+      "before": {
+        "cold": 163,
+        "warm": 165,
+        "size": 396228
+      },
+      "after": {
+        "cold": 232,
+        "warm": 209,
+        "size": 396174
+      },
+      "views": [
+        {
+          "viewport": {
+            "width": 390,
+            "height": 823,
+            "dpr": 3
+          },
+          "before": {
+            "metrics": {
+              "bytes": 98448,
+              "imageBytes": 36035,
+              "afterBytes": 98448,
+              "fcp": 424,
+              "lcp": 424,
+              "cls": 0
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "external-blocked"
+            ],
+            "issues": [
+              "script error"
+            ],
+            "blocked": [
+              "unpkg.com",
+              "cdnjs.cloudflare.com",
+              "fonts.googleapis.com"
+            ],
+            "samples": [
+              {
+                "bytes": 98448,
+                "imageBytes": 36035,
+                "afterBytes": 98448,
+                "fcp": 424,
+                "lcp": 424,
+                "cls": 0,
+                "element": "IMG"
+              },
+              {
+                "bytes": 98448,
+                "imageBytes": 36035,
+                "afterBytes": 98448,
+                "fcp": 448,
+                "lcp": 448,
+                "cls": 0,
+                "element": "IMG"
+              },
+              {
+                "bytes": 98448,
+                "imageBytes": 36035,
+                "afterBytes": 98448,
+                "fcp": 424,
+                "lcp": 424,
+                "cls": 0,
+                "element": "IMG"
+              }
+            ]
+          },
+          "after": {
+            "metrics": {
+              "bytes": 98547,
+              "imageBytes": 36035,
+              "afterBytes": 98547,
+              "fcp": 340,
+              "lcp": 340,
+              "cls": 0
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "external-blocked",
+              "baseline-mismatch"
+            ],
+            "issues": [
+              "script error"
+            ],
+            "blocked": [
+              "unpkg.com",
+              "cdnjs.cloudflare.com",
+              "fonts.googleapis.com"
+            ],
+            "samples": [
+              {
+                "bytes": 98547,
+                "imageBytes": 36035,
+                "afterBytes": 98547,
+                "fcp": 340,
+                "lcp": 340,
+                "cls": 0,
+                "element": "IMG"
+              },
+              {
+                "bytes": 98547,
+                "imageBytes": 36035,
+                "afterBytes": 98547,
+                "fcp": 340,
+                "lcp": 340,
+                "cls": 0,
+                "element": "IMG"
+              },
+              {
+                "bytes": 98547,
+                "imageBytes": 36035,
+                "afterBytes": 98547,
+                "fcp": 348,
+                "lcp": 348,
+                "cls": 0,
+                "element": "IMG"
+              }
+            ]
+          },
+          "comparison": null,
+          "layoutChanged": null
+        },
+        {
+          "viewport": {
+            "width": 1440,
+            "height": 900,
+            "dpr": 1
+          },
+          "before": {
+            "metrics": {
+              "bytes": 98448,
+              "imageBytes": 36035,
+              "afterBytes": 98448,
+              "fcp": 32,
+              "lcp": 32,
+              "cls": 0.00005542836130401234
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "external-blocked"
+            ],
+            "issues": [
+              "script error"
+            ],
+            "blocked": [
+              "unpkg.com",
+              "cdnjs.cloudflare.com",
+              "fonts.googleapis.com"
+            ],
+            "samples": [
+              {
+                "bytes": 98448,
+                "imageBytes": 36035,
+                "afterBytes": 98448,
+                "fcp": 32,
+                "lcp": 32,
+                "cls": 0.00005542836130401234,
+                "element": "IMG"
+              },
+              {
+                "bytes": 98448,
+                "imageBytes": 36035,
+                "afterBytes": 98448,
+                "fcp": 36,
+                "lcp": 36,
+                "cls": 0.00005545046457047325,
+                "element": "IMG"
+              },
+              {
+                "bytes": 98448,
+                "imageBytes": 36035,
+                "afterBytes": 98448,
+                "fcp": 32,
+                "lcp": 32,
+                "cls": 0.00005541951999742798,
+                "element": "IMG"
+              }
+            ]
+          },
+          "after": {
+            "metrics": {
+              "bytes": 98547,
+              "imageBytes": 36035,
+              "afterBytes": 98547,
+              "fcp": 40,
+              "lcp": 40,
+              "cls": 0.00005544604391718107
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "external-blocked",
+              "baseline-mismatch"
+            ],
+            "issues": [
+              "script error"
+            ],
+            "blocked": [
+              "unpkg.com",
+              "cdnjs.cloudflare.com",
+              "fonts.googleapis.com"
+            ],
+            "samples": [
+              {
+                "bytes": 98547,
+                "imageBytes": 36035,
+                "afterBytes": 98547,
+                "fcp": 36,
+                "lcp": 36,
+                "cls": 0.00005542836130401234,
+                "element": "IMG"
+              },
+              {
+                "bytes": 98547,
+                "imageBytes": 36035,
+                "afterBytes": 98547,
+                "fcp": 40,
+                "lcp": 40,
+                "cls": 0.00005545046457047325,
+                "element": "IMG"
+              },
+              {
+                "bytes": 98547,
+                "imageBytes": 36035,
+                "afterBytes": 98547,
+                "fcp": 40,
+                "lcp": 40,
+                "cls": 0.00005544604391718107,
+                "element": "IMG"
+              }
+            ]
+          },
+          "comparison": null,
+          "layoutChanged": null
+        }
+      ],
+      "control": null
+    },
+    {
+      "slug": "agency",
+      "name": "Agency",
+      "repo": "StartBootstrap/startbootstrap-agency",
+      "kind": "html",
+      "sha": "b2d5d5c6b1396bc5b0e8dd92c693b106cfb7cee1",
+      "base": "/",
+      "route": "/",
+      "status": "inconclusive",
+      "beforeStatus": "inconclusive",
+      "afterStatus": "inconclusive",
+      "before": {
+        "cold": 195,
+        "warm": 199,
+        "size": 1266442
+      },
+      "after": {
+        "cold": 891,
+        "warm": 314,
+        "size": 1168459
+      },
+      "views": [
+        {
+          "viewport": {
+            "width": 390,
+            "height": 823,
+            "dpr": 3
+          },
+          "before": {
+            "metrics": {
+              "bytes": 1015219,
+              "imageBytes": 977466,
+              "afterBytes": 1015219,
+              "fcp": 516,
+              "lcp": 1936,
+              "cls": 0
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "external-blocked",
+              "possible-external-error"
+            ],
+            "issues": [],
+            "blocked": [
+              "use.fontawesome.com",
+              "fonts.googleapis.com",
+              "cdn.jsdelivr.net",
+              "cdn.startbootstrap.com"
+            ],
+            "samples": [
+              {
+                "bytes": 1015219,
+                "imageBytes": 977466,
+                "afterBytes": 1015219,
+                "fcp": 516,
+                "lcp": 1936,
+                "cls": 0,
+                "element": "HEADER"
+              },
+              {
+                "bytes": 1015219,
+                "imageBytes": 977466,
+                "afterBytes": 1015219,
+                "fcp": 516,
+                "lcp": 1936,
+                "cls": 0,
+                "element": "HEADER"
+              },
+              {
+                "bytes": 1015219,
+                "imageBytes": 977466,
+                "afterBytes": 1015219,
+                "fcp": 512,
+                "lcp": 1932,
+                "cls": 0,
+                "element": "HEADER"
+              }
+            ]
+          },
+          "after": {
+            "metrics": {
+              "bytes": 402031,
+              "imageBytes": 363944,
+              "afterBytes": 701215,
+              "fcp": 208,
+              "lcp": 940,
+              "cls": 0
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "external-blocked",
+              "possible-external-error",
+              "baseline-mismatch"
+            ],
+            "issues": [],
+            "blocked": [
+              "use.fontawesome.com",
+              "fonts.googleapis.com",
+              "cdn.jsdelivr.net",
+              "cdn.startbootstrap.com"
+            ],
+            "samples": [
+              {
+                "bytes": 402031,
+                "imageBytes": 363944,
+                "afterBytes": 701215,
+                "fcp": 200,
+                "lcp": 936,
+                "cls": 0,
+                "element": "HEADER"
+              },
+              {
+                "bytes": 402031,
+                "imageBytes": 363944,
+                "afterBytes": 701215,
+                "fcp": 208,
+                "lcp": 940,
+                "cls": 0,
+                "element": "HEADER"
+              },
+              {
+                "bytes": 402031,
+                "imageBytes": 363944,
+                "afterBytes": 701215,
+                "fcp": 208,
+                "lcp": 940,
+                "cls": 0,
+                "element": "HEADER"
+              }
+            ]
+          },
+          "comparison": null,
+          "layoutChanged": null
+        },
+        {
+          "viewport": {
+            "width": 1440,
+            "height": 900,
+            "dpr": 1
+          },
+          "before": {
+            "metrics": {
+              "bytes": 1015219,
+              "imageBytes": 977466,
+              "afterBytes": 1015219,
+              "fcp": 32,
+              "lcp": 60,
+              "cls": 0
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "external-blocked",
+              "possible-external-error"
+            ],
+            "issues": [],
+            "blocked": [
+              "use.fontawesome.com",
+              "fonts.googleapis.com",
+              "cdn.jsdelivr.net",
+              "cdn.startbootstrap.com"
+            ],
+            "samples": [
+              {
+                "bytes": 1015219,
+                "imageBytes": 977466,
+                "afterBytes": 1015219,
+                "fcp": 32,
+                "lcp": 56,
+                "cls": 0,
+                "element": "HEADER"
+              },
+              {
+                "bytes": 1015219,
+                "imageBytes": 977466,
+                "afterBytes": 1015219,
+                "fcp": 32,
+                "lcp": 60,
+                "cls": 0,
+                "element": "HEADER"
+              },
+              {
+                "bytes": 1015219,
+                "imageBytes": 977466,
+                "afterBytes": 1015219,
+                "fcp": 32,
+                "lcp": 60,
+                "cls": 0,
+                "element": "HEADER"
+              }
+            ]
+          },
+          "after": {
+            "metrics": {
+              "bytes": 697731,
+              "imageBytes": 659644,
+              "afterBytes": 838023,
+              "fcp": 44,
+              "lcp": 44,
+              "cls": 0
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "external-blocked",
+              "possible-external-error",
+              "baseline-mismatch"
+            ],
+            "issues": [],
+            "blocked": [
+              "use.fontawesome.com",
+              "fonts.googleapis.com",
+              "cdn.jsdelivr.net",
+              "cdn.startbootstrap.com"
+            ],
+            "samples": [
+              {
+                "bytes": 697731,
+                "imageBytes": 659644,
+                "afterBytes": 838023,
+                "fcp": 48,
+                "lcp": 48,
+                "cls": 0,
+                "element": "HEADER"
+              },
+              {
+                "bytes": 697731,
+                "imageBytes": 659644,
+                "afterBytes": 838023,
+                "fcp": 44,
+                "lcp": 44,
+                "cls": 0,
+                "element": "HEADER"
+              },
+              {
+                "bytes": 697731,
+                "imageBytes": 659644,
+                "afterBytes": 838023,
+                "fcp": 36,
+                "lcp": 36,
+                "cls": 0,
+                "element": "HEADER"
+              }
+            ]
+          },
+          "comparison": null,
+          "layoutChanged": null
+        }
+      ],
+      "control": null
+    },
+    {
+      "slug": "freelancer",
+      "name": "Freelancer",
+      "repo": "StartBootstrap/startbootstrap-freelancer",
+      "kind": "html",
+      "sha": "5bc65b4bd01e4ab63186395d5f95c7fdaa26216d",
+      "base": "/",
+      "route": "/",
+      "status": "inconclusive",
+      "beforeStatus": "inconclusive",
+      "afterStatus": "inconclusive",
+      "before": {
+        "cold": 192,
+        "warm": 188,
+        "size": 413013
+      },
+      "after": {
+        "cold": 317,
+        "warm": 236,
+        "size": 412959
+      },
+      "views": [
+        {
+          "viewport": {
+            "width": 390,
+            "height": 823,
+            "dpr": 3
+          },
+          "before": {
+            "metrics": {
+              "bytes": 186424,
+              "imageBytes": 153860,
+              "afterBytes": 186424,
+              "fcp": 524,
+              "lcp": 524,
+              "cls": 0
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "external-blocked",
+              "possible-external-error"
+            ],
+            "issues": [],
+            "blocked": [
+              "use.fontawesome.com",
+              "fonts.googleapis.com",
+              "cdn.jsdelivr.net",
+              "cdn.startbootstrap.com"
+            ],
+            "samples": [
+              {
+                "bytes": 186424,
+                "imageBytes": 153860,
+                "afterBytes": 186424,
+                "fcp": 508,
+                "lcp": 508,
+                "cls": 0,
+                "element": "IMG"
+              },
+              {
+                "bytes": 186424,
+                "imageBytes": 153860,
+                "afterBytes": 186424,
+                "fcp": 536,
+                "lcp": 536,
+                "cls": 0,
+                "element": "IMG"
+              },
+              {
+                "bytes": 186424,
+                "imageBytes": 153860,
+                "afterBytes": 186424,
+                "fcp": 524,
+                "lcp": 524,
+                "cls": 0,
+                "element": "IMG"
+              }
+            ]
+          },
+          "after": {
+            "metrics": {
+              "bytes": 186446,
+              "imageBytes": 153860,
+              "afterBytes": 186446,
+              "fcp": 192,
+              "lcp": 276,
+              "cls": 0
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "external-blocked",
+              "possible-external-error",
+              "baseline-mismatch"
+            ],
+            "issues": [],
+            "blocked": [
+              "use.fontawesome.com",
+              "fonts.googleapis.com",
+              "cdn.jsdelivr.net",
+              "cdn.startbootstrap.com"
+            ],
+            "samples": [
+              {
+                "bytes": 186446,
+                "imageBytes": 153860,
+                "afterBytes": 186446,
+                "fcp": 184,
+                "lcp": 272,
+                "cls": 0,
+                "element": "IMG"
+              },
+              {
+                "bytes": 186446,
+                "imageBytes": 153860,
+                "afterBytes": 186446,
+                "fcp": 192,
+                "lcp": 276,
+                "cls": 0,
+                "element": "IMG"
+              },
+              {
+                "bytes": 186446,
+                "imageBytes": 153860,
+                "afterBytes": 186446,
+                "fcp": 192,
+                "lcp": 276,
+                "cls": 0,
+                "element": "IMG"
+              }
+            ]
+          },
+          "comparison": null,
+          "layoutChanged": null
+        },
+        {
+          "viewport": {
+            "width": 1440,
+            "height": 900,
+            "dpr": 1
+          },
+          "before": {
+            "metrics": {
+              "bytes": 186424,
+              "imageBytes": 153860,
+              "afterBytes": 186424,
+              "fcp": 36,
+              "lcp": 36,
+              "cls": 0
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "external-blocked",
+              "possible-external-error"
+            ],
+            "issues": [],
+            "blocked": [
+              "use.fontawesome.com",
+              "fonts.googleapis.com",
+              "cdn.jsdelivr.net",
+              "cdn.startbootstrap.com"
+            ],
+            "samples": [
+              {
+                "bytes": 186424,
+                "imageBytes": 153860,
+                "afterBytes": 186424,
+                "fcp": 28,
+                "lcp": 28,
+                "cls": 0,
+                "element": "IMG"
+              },
+              {
+                "bytes": 186424,
+                "imageBytes": 153860,
+                "afterBytes": 186424,
+                "fcp": 36,
+                "lcp": 36,
+                "cls": 0,
+                "element": "IMG"
+              },
+              {
+                "bytes": 186424,
+                "imageBytes": 153860,
+                "afterBytes": 186424,
+                "fcp": 36,
+                "lcp": 36,
+                "cls": 0,
+                "element": "IMG"
+              }
+            ]
+          },
+          "after": {
+            "metrics": {
+              "bytes": 186446,
+              "imageBytes": 153860,
+              "afterBytes": 186446,
+              "fcp": 36,
+              "lcp": 36,
+              "cls": 0
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "external-blocked",
+              "possible-external-error",
+              "baseline-mismatch"
+            ],
+            "issues": [],
+            "blocked": [
+              "use.fontawesome.com",
+              "fonts.googleapis.com",
+              "cdn.jsdelivr.net",
+              "cdn.startbootstrap.com"
+            ],
+            "samples": [
+              {
+                "bytes": 186446,
+                "imageBytes": 153860,
+                "afterBytes": 186446,
+                "fcp": 36,
+                "lcp": 36,
+                "cls": 0,
+                "element": "IMG"
+              },
+              {
+                "bytes": 186446,
+                "imageBytes": 153860,
+                "afterBytes": 186446,
+                "fcp": 36,
+                "lcp": 52,
+                "cls": 0.27911610852569874,
+                "element": "IMG"
+              },
+              {
+                "bytes": 186446,
+                "imageBytes": 153860,
+                "afterBytes": 186446,
+                "fcp": 36,
+                "lcp": 36,
+                "cls": 0,
+                "element": "IMG"
+              }
+            ]
+          },
+          "comparison": null,
+          "layoutChanged": null
+        }
+      ],
+      "control": null
+    },
+    {
+      "slug": "grayscale",
+      "name": "Grayscale",
+      "repo": "StartBootstrap/startbootstrap-grayscale",
+      "kind": "html",
+      "sha": "d974402542d05abcbaa8d21d4dd78e53680f2edd",
+      "base": "/",
+      "route": "/",
+      "status": "inconclusive",
+      "beforeStatus": "inconclusive",
+      "afterStatus": "inconclusive",
+      "before": {
+        "cold": 182,
+        "warm": 181,
+        "size": 1345980
+      },
+      "after": {
+        "cold": 702,
+        "warm": 279,
+        "size": 599930
+      },
+      "views": [
+        {
+          "viewport": {
+            "width": 390,
+            "height": 823,
+            "dpr": 3
+          },
+          "before": {
+            "metrics": {
+              "bytes": 1143156,
+              "imageBytes": 1110883,
+              "afterBytes": 1143156,
+              "fcp": 524,
+              "lcp": 524,
+              "cls": 0
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "external-blocked",
+              "possible-external-error"
+            ],
+            "issues": [],
+            "blocked": [
+              "use.fontawesome.com",
+              "fonts.googleapis.com",
+              "cdn.jsdelivr.net",
+              "cdn.startbootstrap.com"
+            ],
+            "samples": [
+              {
+                "bytes": 1143156,
+                "imageBytes": 1110883,
+                "afterBytes": 1143156,
+                "fcp": 524,
+                "lcp": 524,
+                "cls": 0,
+                "element": "H1"
+              },
+              {
+                "bytes": 1143156,
+                "imageBytes": 1110883,
+                "afterBytes": 1143156,
+                "fcp": 508,
+                "lcp": 508,
+                "cls": 0,
+                "element": "H1"
+              },
+              {
+                "bytes": 1143156,
+                "imageBytes": 1110883,
+                "afterBytes": 1143156,
+                "fcp": 528,
+                "lcp": 528,
+                "cls": 0,
+                "element": "H1"
+              }
+            ]
+          },
+          "after": {
+            "metrics": {
+              "bytes": 379187,
+              "imageBytes": 346666,
+              "afterBytes": 397009,
+              "fcp": 208,
+              "lcp": 208,
+              "cls": 0
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "external-blocked",
+              "possible-external-error",
+              "baseline-mismatch"
+            ],
+            "issues": [],
+            "blocked": [
+              "use.fontawesome.com",
+              "fonts.googleapis.com",
+              "cdn.jsdelivr.net",
+              "cdn.startbootstrap.com"
+            ],
+            "samples": [
+              {
+                "bytes": 379187,
+                "imageBytes": 346666,
+                "afterBytes": 397009,
+                "fcp": 212,
+                "lcp": 212,
+                "cls": 0,
+                "element": "H1"
+              },
+              {
+                "bytes": 379187,
+                "imageBytes": 346666,
+                "afterBytes": 397009,
+                "fcp": 208,
+                "lcp": 208,
+                "cls": 0,
+                "element": "H1"
+              },
+              {
+                "bytes": 379187,
+                "imageBytes": 346666,
+                "afterBytes": 397009,
+                "fcp": 200,
+                "lcp": 200,
+                "cls": 0,
+                "element": "H1"
+              }
+            ]
+          },
+          "comparison": null,
+          "layoutChanged": null
+        },
+        {
+          "viewport": {
+            "width": 1440,
+            "height": 900,
+            "dpr": 1
+          },
+          "before": {
+            "metrics": {
+              "bytes": 1143156,
+              "imageBytes": 1110883,
+              "afterBytes": 1143156,
+              "fcp": 40,
+              "lcp": 40,
+              "cls": 0
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "external-blocked",
+              "possible-external-error"
+            ],
+            "issues": [],
+            "blocked": [
+              "use.fontawesome.com",
+              "fonts.googleapis.com",
+              "cdn.jsdelivr.net",
+              "cdn.startbootstrap.com"
+            ],
+            "samples": [
+              {
+                "bytes": 1143156,
+                "imageBytes": 1110883,
+                "afterBytes": 1143156,
+                "fcp": 52,
+                "lcp": 52,
+                "cls": 0,
+                "element": "H1"
+              },
+              {
+                "bytes": 1143156,
+                "imageBytes": 1110883,
+                "afterBytes": 1143156,
+                "fcp": 40,
+                "lcp": 40,
+                "cls": 0,
+                "element": "H1"
+              },
+              {
+                "bytes": 1143156,
+                "imageBytes": 1110883,
+                "afterBytes": 1143156,
+                "fcp": 40,
+                "lcp": 40,
+                "cls": 0,
+                "element": "H1"
+              }
+            ]
+          },
+          "after": {
+            "metrics": {
+              "bytes": 397009,
+              "imageBytes": 364488,
+              "afterBytes": 397009,
+              "fcp": 28,
+              "lcp": 28,
+              "cls": 0
+            },
+            "level": "incomplete",
+            "observed": false,
+            "reasons": [
+              "external-blocked",
+              "possible-external-error",
+              "baseline-mismatch"
+            ],
+            "issues": [],
+            "blocked": [
+              "use.fontawesome.com",
+              "fonts.googleapis.com",
+              "cdn.jsdelivr.net",
+              "cdn.startbootstrap.com"
+            ],
+            "samples": [
+              {
+                "bytes": 397009,
+                "imageBytes": 364488,
+                "afterBytes": 397009,
+                "fcp": 28,
+                "lcp": 28,
+                "cls": 0,
+                "element": "H1"
+              },
+              {
+                "bytes": 397009,
+                "imageBytes": 364488,
+                "afterBytes": 397009,
+                "fcp": 28,
+                "lcp": 28,
+                "cls": 0,
+                "element": "H1"
+              },
+              {
+                "bytes": 397009,
+                "imageBytes": 364488,
+                "afterBytes": 397009,
+                "fcp": 32,
+                "lcp": 32,
+                "cls": 0,
+                "element": "H1"
+              }
+            ]
+          },
+          "comparison": null,
+          "layoutChanged": null
+        }
+      ],
+      "control": null
+    }
+  ]
+}

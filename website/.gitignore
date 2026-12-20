@@ -1,0 +1,5 @@
+node_modules/
+dist/
+.assettally/
+*.log
+.DS_Store

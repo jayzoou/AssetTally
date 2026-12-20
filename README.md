@@ -8,6 +8,8 @@
 
 English · [简体中文](https://github.com/jayzoou/AssetTally/blob/main/README.zh-CN.md) · [Changelog](https://github.com/jayzoou/AssetTally/blob/main/CHANGELOG.md) · [Issues](https://github.com/jayzoou/AssetTally/issues)
 
+[Website](https://jayzoou.github.io/AssetTally/) · [Get started](https://jayzoou.github.io/AssetTally/docs/) · [Benchmarks](https://jayzoou.github.io/AssetTally/benchmarks/) · [HooBank report](https://jayzoou.github.io/AssetTally/reports/hoobank/)
+
 **Optimize images and first paint in one Vite build.**
 
 Add AssetTally to `vite.config.ts` for React, Vue 3 or plain HTML. It generates responsive images, reduces render-blocking CSS and coordinates hero images, entry scripts and critical fonts. Keep your entry points, router and output directory. Script-free HTML stays script-free.
