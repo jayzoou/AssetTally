@@ -20,14 +20,29 @@ let max = 0
 const files = [...Object.entries(pages), ['/404.html', notFound]]
 for (const [route, file] of files) {
   const html = raw(file)
+  const zh = route.startsWith('/zh/')
   if (route === '/' || route === '/zh/') {
     assert(html.includes('https://www.npmjs.com/package/assettally/v/' + release), file)
     assert(html.includes('v' + release), file)
   }
   if (route === '/docs/' || route === '/zh/docs/') {
     assert(html.includes('optimizeStaticPages()') && html.includes('inlineCss'), file)
+    const overview = read(zh ? '../docs/zh-CN/README.md' : '../README.md', 'utf8')
+    for (const name of [
+      'configuration',
+      'images',
+      'first-paint',
+      'static-sites',
+      'verification',
+      'build-internals',
+    ]) {
+      const path = `docs/${zh ? 'zh-CN' : 'en'}/${name}.md`
+      const url = 'https://github.com/jayzoou/AssetTally/blob/main/' + path
+      assert(html.includes(`href="${url}"`), file + ' missing ' + path)
+      assert(overview.includes(`](${url})`), 'README missing ' + path)
+      assert(existsSync('../' + path), path)
+    }
   }
-  const zh = route.startsWith('/zh/')
   assert(html.includes('<html lang="' + (zh ? 'zh-CN' : 'en') + '">'), file)
   assert.match(html, /<title>[^<]+ · AssetTally<\/title>/)
   assert.match(html, /<meta name="description" content="[^"]+"/)

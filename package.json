@@ -1,6 +1,6 @@
 {
   "name": "assettally",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Vite plugin for responsive images, critical CSS, font preloading and SidePages static HTML optimization. Verify performance locally with Chromium.",
   "type": "module",
   "license": "MIT",
@@ -35,7 +35,7 @@
     "dist/*.js",
     "dist/*.d.ts",
     "dist/visitors.LICENSE.md",
-    "README.zh-CN.md",
+    "docs/zh-CN/README.md",
     "CHANGELOG.md",
     "LICENSE"
   ],

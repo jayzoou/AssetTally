@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1
+
+- Show the English README by default on npm. The Chinese edition now lives at [docs/zh-CN/README.md](https://github.com/jayzoou/AssetTally/blob/main/docs/zh-CN/README.md).
+- Shorten both quick starts and link to dedicated guides for configuration, responsive images, first paint, static sites, verification and build diagnostics.
+- Keep the optimization behavior of 0.2.0 unchanged.
+
 ## 0.2.0
 
 - Optimize eligible SidePages output on Vite 8. Inline small page-specific styles at their original position and preload late hydration entries without changing the app markup. Shared CSS and dynamic loaders stay intact.

@@ -15,4 +15,4 @@
 
 [共享 CSS 实验](css-fuse.zh-CN.md)验证了特定导航下复用缓存的可行性，也发现无缓存时的导航回退和版本升级时的 JS 缓存成本。实验代码、测试数据和本机报告不进入 npm 安装包。官网既有 21 个项目的历史基准仍标记为 0.1.0。
 
-更多信息见[接入与配置](../README.zh-CN.md)、[变更记录](../CHANGELOG.md)和[发布检查流程](release-0.1.0.zh-CN.md#复核流程)。
+更多信息见[快速接入](zh-CN/README.md)、[完整配置](zh-CN/configuration.md)、[变更记录](../CHANGELOG.md)和[发布检查流程](release-0.1.0.zh-CN.md#复核流程)。

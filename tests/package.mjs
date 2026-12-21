@@ -42,12 +42,16 @@ try {
       file,
     )
   const paths = new Set(packed.files.map((x) => x.path))
-  for (const file of ['README.md', 'README.zh-CN.md', 'CHANGELOG.md', 'LICENSE', 'package.json'])
+  // npm selects a README from the project root before it applies the package file list.
+  const rootReadmes = (files) => files.filter((file) => /^readme(?:\.|$)/i.test(file))
+  assert.deepEqual(rootReadmes(await readdir('.')), ['README.md'])
+  assert.deepEqual(rootReadmes([...paths]), ['README.md'])
+  for (const file of ['docs/zh-CN/README.md', 'CHANGELOG.md', 'LICENSE', 'package.json'])
     assert.ok(paths.has(file), file)
   for (const file of paths)
     assert.match(
       file,
-      /^(?:dist\/(?:[\w-]+(?:\.d\.ts|\.js)|visitors\.LICENSE\.md)|README(?:\.zh-CN)?\.md|CHANGELOG\.md|LICENSE|package\.json)$/,
+      /^(?:dist\/(?:[\w-]+(?:\.d\.ts|\.js)|visitors\.LICENSE\.md)|(?:docs\/zh-CN\/)?README\.md|CHANGELOG\.md|LICENSE|package\.json)$/,
     )
   const seven = process.env.ASSETTALLY_VITE === '7'
   const deps = seven

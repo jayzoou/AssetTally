@@ -16,6 +16,14 @@ export function Docs({ zh }: Language) {
     ['options', t('Options', '优化选项')],
     ['limits', t('Compatibility', '兼容性')],
   ]
+  const guides = [
+    ['configuration', t('Configuration', '完整配置')],
+    ['images', t('Responsive images', '响应式图片')],
+    ['first-paint', t('First paint', '首屏加载')],
+    ['static-sites', t('Static sites', '静态站点')],
+    ['verification', t('Verification', '效果验证')],
+    ['build-internals', t('Build internals', '构建原理')],
+  ]
   return (
     <Layout zh={zh} path="docs/" title={title} description={description}>
       <div className="wrap docs">
@@ -26,9 +34,14 @@ export function Docs({ zh }: Language) {
               {label}
             </a>
           ))}
-          <a href={repo + '/blob/main/README' + (zh ? '.zh-CN' : '') + '.md'}>
-            {t('Full reference', '完整配置')} <ArrowUpRight size={15} />
-          </a>
+          <div className="references">
+            <div className="eyebrow">{t('Reference', '详细文档')}</div>
+            {guides.map(([file, label]) => (
+              <a key={file} href={`${repo}/blob/main/docs/${zh ? 'zh-CN' : 'en'}/${file}.md`}>
+                {label} <ArrowUpRight size={15} />
+              </a>
+            ))}
+          </div>
         </aside>
         <article className="prose">
           <h1>{title}</h1>

@@ -1,6 +1,6 @@
 # AssetTally P23 实测
 
-[逐次数据](./p23-samples.json) · [上一版](./p22-benchmark.zh-CN.md) · [接入与配置](../README.zh-CN.md)
+[逐次数据](./p23-samples.json) · [上一版](./p22-benchmark.zh-CN.md) · [快速接入](zh-CN/README.md) · [完整配置](zh-CN/configuration.md)
 
 ## 结论
 

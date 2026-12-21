@@ -215,7 +215,7 @@ export async function finish(
   const optimizedFiles = files.filter((f) => assetFiles.has(f.path))
   const report = {
     schema: 1,
-    version: '0.2.0',
+    version: '0.2.1',
     buildId: digest!.digest('hex'),
     totalBytes,
     pruned: ctx.pruned,
