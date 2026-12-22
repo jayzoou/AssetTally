@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.2.2
+
+Upgrade from 0.2.1 with your existing Vite configuration. Rebuild and test image changes, loading overlays and application controls in production output.
+
+### Compatibility fixes
+
+- Prevent stale images after recognized `src` changes, including writes in collection handlers. Preserve URLs used by selectors and application code, and respect author-managed image selection.
+- Preserve loader transitions when changing `top` to a transform could break a transition listener, a position check or a fixed descendant.
+- Keep independent JSON requests parallel while making results and errors available in declaration order. A slow later request no longer blocks access to an earlier result.
+- Keep original non-public image files and their Vite manifest keys with `images.prune: false` for HTML, CSS, React and Vue.
+- Detect hydration APIs re-exported through local modules.
+
+### Images and verification
+
+- Generate responsive candidates for supported HTML gallery swaps. Clear generated candidates for unknown URLs and restore them on return. Reuse files across thumbnails, mobile carousels and lightboxes.
+- Improve sizing for high-density screens and try same-width JPEG compression for eligible gallery photos with additional quality checks. Encode independent sources concurrently within existing limits.
+- Defer hidden slides in supported HTML carousels, prefetch nearby photos and keep the previous frame visible until the latest selection decodes. Retry a failed prefetch once on selection. Use `images.deferSections: false` to retain original scheduling for carousels and later sections.
+- Report protected references, swap sources and scheduled slides. CLI, JSON and HTML verification reports distinguish load checks and configured budgets from untested interactions.
+
 ## 0.2.1
 
 - Show the English README by default on npm. The Chinese edition now lives at [docs/zh-CN/README.md](https://github.com/jayzoou/AssetTally/blob/main/docs/zh-CN/README.md).

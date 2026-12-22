@@ -42,19 +42,26 @@ export type RecordLine = Partial<Use> & {
   sizes?: string
   priority?: 'preload' | 'high' | 'route-decode'
   deferred?: boolean
+  deferredSlide?: boolean
   scheduling?: 'late' | 'dialog'
   scheduledSource?: string
   background?: Result['background']
   threshold?: Result['threshold']
   dimensions?: [number, number]
   webpQuality?: number
+  jpegQuality?: number
   variants?: { width: number; bytes: number; format: string }[]
   variantsBytes?: number
   parameters?: object
   sources?: object
   reasons?: string[]
+  protection?: string[]
+  retainedSrc?: boolean
+  swap?: 'responsive' | 'fallback'
+  swapSources?: { asset: string; bytes: number; widths: number[]; jpegQuality?: number }[]
 }
 export interface Context {
+  interactions?: import('./interactions.js').Interactions
   project?: import('./project-cache.js').ProjectCache
   clock?: import('./timing.js').BuildClock
   critical: import('./priority.js').Critical
@@ -176,6 +183,14 @@ export async function transformSites(
   const { marker, readMarker, planKey } = await import('./markup.js')
   const { config: c, options } = ctx
   const importer = slash(relative(c.root, id))
+  const gallery =
+    optimize && ctx.enabled && id.endsWith('.html') && options.runtimeSources && options.runtimeResponsive
+      ? ctx.interactions?.swaps?.gallery
+      : undefined
+  gallery?.prepare(ctx, sites, ctx.styles.pages.get(resolve(id)) ?? [])
+  const slides = gallery && ctx.interactions?.swaps?.slides
+  const slideRows = slides && new Map<Site, RecordLine>()
+  slides?.prepare(ctx, sites, ctx.styles.pages.get(resolve(id)) ?? [])
   const auto =
     optimize &&
     ctx.enabled &&
@@ -338,14 +353,21 @@ export async function transformSites(
     for (const f of r.variants ?? []) ctx.emitted.add(f.path)
     if (r.full && !site.forward?.preserve) ctx.emitted.add(r.full.path)
   }
-  function render(site: Site, src: Site['attrs'][number], r: Result, meta?: string, early?: string) {
+  function render(
+    site: Site,
+    src: Site['attrs'][number],
+    r: Result,
+    meta?: string,
+    early?: string,
+    preserve = false,
+  ) {
     if (src.data) return renderData(site, src, r, meta)
     const jsx = site.syntax === 'jsx'
     const full = r.full && (early ?? reference(r.full.path))
     const smaller = r.variants ?? []
     const files = [...smaller, ...(r.full ? [r.full] : [])]
     let value = code.slice(src.start, src.end)
-    if (full) {
+    if (full && !preserve) {
       if (site.forward) {
         scriptEnd = site.forward.scriptEnd
         value = jsx
@@ -415,6 +437,10 @@ export async function transformSites(
         value += 'sizes="' + r.sizes!.replaceAll('&', '&amp;') + '" srcset="' + set + '" '
       }
       value += fallback
+    } else if (preserve && full) {
+      // Keep the attribute visible to URL selectors. A density candidate
+      // lets the browser fetch the same-width encoding instead.
+      value = (jsx ? 'srcSet={' + binding(full) + ' + " 1x"} ' : 'srcset="' + full + ' 1x" ') + value
     }
     edit().overwrite(src.start, src.end, value)
     for (const f of files) ctx.emitted.add(f.path)
@@ -472,6 +498,18 @@ export async function transformSites(
         removed.add(flag.start)
       }
     if (!optimize) return
+    const guard =
+      site.syntax !== 'css'
+        ? ctx.interactions?.image(
+            site.forward?.target ?? site.attrs,
+            src?.value,
+            site.forward ? undefined : code,
+          )
+        : undefined
+    const swap = site.syntax === 'html' && !site.forward && !src?.data ? guard?.swap : undefined
+    const thumb = gallery?.thumbs.get(site)
+    if (guard?.mutable && !swap && ignore !== true && !ignore?.includes('responsive'))
+      ignore = [...(ignore ?? []), 'responsive']
     if (
       ctx.enabled &&
       ctx.runtime?.roots.size &&
@@ -527,6 +565,12 @@ export async function transformSites(
     }
     const kind = site.syntax === 'css' ? 'background' : 'img'
     const row: RecordLine = { importer, line, column, status: 'unsupported', kind, ignore }
+    slideRows?.set(site, row)
+    if (guard)
+      row.protection = [
+        ...(guard.mutable ? ['src-write'] : []),
+        ...(guard.preserve ? [guard.read ? 'src-read' : 'src-selector'] : []),
+      ]
     if (src?.data) row.dataSource = src.data.kind
     ctx.rows.push(row)
     if (ignore === true) row.status = 'ignored'
@@ -550,6 +594,22 @@ export async function transformSites(
     }
     try {
       const asset = await sourceAsset(c, src, id, resolver)
+      if (guard?.preserve) {
+        if (asset?.public) (ctx.keepPublic ??= new Set()).add(asset.path)
+        if (
+          (guard.mutable && !swap) ||
+          !asset?.public ||
+          site.forward ||
+          src.data ||
+          ignore === true ||
+          ignore?.includes('responsive')
+        ) {
+          row.reason = guard.read
+            ? 'Original src read by application code'
+            : 'Original src required by a selector'
+          return
+        }
+      }
       // Resolve aliases before testing the extension. A URL ending in
       // .webp may resolve to a local PNG and vice versa.
       const schedule =
@@ -568,6 +628,7 @@ export async function transformSites(
       const section =
         asset &&
         schedule &&
+        (!guard || guard.readOnly) &&
         !ignore &&
         kind === 'img' &&
         !ctx.protectedFiles.has(asset.path) &&
@@ -639,8 +700,8 @@ export async function transformSites(
         parameters: d.p,
         sources: d.origin,
       })
-      if (!d.enabled.length) {
-        row.status = ignore === true ? 'ignored' : d.reasons[0]
+      if (!d.enabled.length || (guard?.preserve && !d.p.responsive)) {
+        row.status = ignore === true ? 'ignored' : (d.reasons[0] ?? 'unsupported')
         return
       }
       if (!ctx.enabled || ctx.protectedFiles.has(asset.path) || ctx.protectedFiles.has('*')) {
@@ -653,11 +714,27 @@ export async function transformSites(
         row.reason = 'Shared prop requires responsive metadata. Original retained.'
         return
       }
-      const hint =
+      const group =
+        asset.public && c.build.copyPublicDir && d.p.responsive && !d.p.sizes && !d.p.widths
+          ? gallery?.layouts.get(site)
+          : undefined
+      const alternatives =
+        swap && gallery && asset.public && d.p.responsive
+          ? gallery.urls(swap.sources, src.value, c.base, group?.urls)
+          : []
+      let hint =
         planned?.hint ??
+        group?.layout ??
         (site.syntax !== 'css' && d.p.responsive && !d.p.sizes && layout
-          ? layout.inferLayout(site, sheets, options.containerSizes, ctx.styles.mount)
+          ? layout.inferLayout(site, sheets, options.containerSizes, ctx.styles.mount, !!swap || !!thumb)
           : undefined)
+      if (hint && (alternatives.length || thumb)) {
+        hint = { ...hint, gallery: true }
+        if (thumb && layout && gallery)
+          hint = gallery.thumbnail(site, thumb, hint, sheets, options.containerSizes)
+        else if (gallery && options.containerSizes && swap?.sources.some((s) => s.copy))
+          hint = gallery.cap(site, hint, sheets)
+      }
       const r =
         planned?.result ??
         (await ctx.encoder.optimize(
@@ -667,7 +744,7 @@ export async function transformSites(
           false,
           site.background,
           asset.public && c.build.copyPublicDir,
-          d.autoPhoto,
+          d.autoPhoto || (!!(hint?.squareCover || hint?.gallery) && d.autoQuality),
         ))
       // Independent list entries may finish out of order. Serialize edits,
       // binding allocation and priority decisions in template order.
@@ -676,18 +753,29 @@ export async function transformSites(
         row.layout = {
           ...hint,
           sizes: hint.sizes.replaceAll('intrinsic', r.width + 'px'),
-          reserve: !!r.reserve,
+          reserve: !swap && !!r.reserve,
         }
       if (r.width && r.height) row.dimensions = [r.width, r.height]
       row.background = r.background
       row.webpQuality = r.webpQuality
+      row.jpegQuality = r.jpegQuality
       row.threshold = r.threshold
       row.publicBudget = r.publicBudget
       row.sizes = r.sizes
       if (r.variants?.length)
         row.variants = r.variants.map(({ width, bytes, format }) => ({ width, bytes, format }))
       if (site.syntax === 'css' && r.full && !r.background) ctx.critical.backgroundFiles.set(row, r.full.path)
-      if (r.status === 'optimized') {
+      const sizes = r.sizes ?? d.p.sizes ?? row.layout?.sizes
+      const choices =
+        gallery &&
+        alternatives.length &&
+        sizes &&
+        !sizes.includes('intrinsic') &&
+        r.width &&
+        (r.status === 'optimized' || r.status === 'no-benefit')
+          ? await gallery.plan(ctx, id, row, alternatives, hint, sizes)
+          : []
+      if (r.status === 'optimized' || choices.length) {
         let early: string | undefined
         if (
           ctx.critical.rootHero === id &&
@@ -701,8 +789,15 @@ export async function transformSites(
           early = decodeModule(ctx, id, site, r, code)
           if (early) row.priority = 'route-decode'
         }
-        render(site, src, r, planned?.meta, early)
-        if (r.full && !asset.public && ctx.options.prune) {
+        const dynamic = !!(
+          swap &&
+          (r.variants?.length || choices.length || ((group || guard?.read) && r.full) || r.jpegQuality)
+        )
+        const keepSrc = !!(dynamic || group || (thumb && d.p.responsive) || guard?.preserve)
+        render(site, src, dynamic ? { ...r, reserve: false } : r, planned?.meta, early, keepSrc)
+        if (dynamic && swap) edit().appendLeft(src.start, swap.register(row, sizes!, choices))
+        if (keepSrc) row.retainedSrc = true
+        if (r.full && !row.retainedSrc && !asset.public && !site.forward?.preserve) {
           const replacements = ctx.replacements.get(asset.asset) ?? new Set<string>()
           replacements.add(r.full.path)
           ctx.replacements.set(asset.asset, replacements)
@@ -721,6 +816,7 @@ export async function transformSites(
         defer(r.width, r.height, !!(r.reserve && r.variants?.length))
       if (
         d.p.priority &&
+        (!guard || guard.readOnly) &&
         !row.scheduling &&
         ctx.options.priority &&
         r.width &&
@@ -813,6 +909,7 @@ export async function transformSites(
     await window.at(-1)
     if (failure) throw failure.reason
   }
+  if (slideRows) slides?.register(slideRows, edit)
   const helpers: string[] = []
   for (const [value, name] of repeatedSizes)
     if (name) helpers.push('const ' + name + '=' + JSON.stringify(value) + ';')

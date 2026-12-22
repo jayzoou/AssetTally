@@ -6,20 +6,28 @@ type Props = Record<string, string>
 type Match = { selector: string; media: string; props: Props }
 const relevant =
   /^(?:order|visibility|content-visibility|opacity|contain|rotate|perspective|place-items|place-self|justify-self|justify-items|align-items|align-self|overflow(?:-x)?|float|writing-mode|columns|column-count|max-inline-size|min-inline-size|display|box-sizing|width|max-width|min-width|inline-size|position|grid(?:-.+)?|flex(?:-.+)?|gap|column-gap|padding(?:-.+)?|margin(?:-.+)?|border(?:-(?:inline|left|right|width|inline-width|left-width|right-width))?|transform|scale|zoom|font-size|all)$/
-function properties(rule: Rule) {
+function properties(rule: Rule, image?: Props) {
   const out: Props = Object.create(null)
   for (const d of rule.nodes) {
-    if (d.type !== 'decl' || !relevant.test(d.prop.toLowerCase())) continue
+    if (d.type !== 'decl') continue
     const key = d.prop.toLowerCase()
-    out[key] = d.important || key in out ? '?' : d.value.trim()
+    const target = relevant.test(key)
+      ? out
+      : image && /^(?:(?:min-|max-)?(?:height|block-size)|aspect-ratio|object-fit)$/.test(key)
+        ? image
+        : undefined
+    if (target) target[key] = d.important || key in target ? '?' : d.value.trim()
   }
   return out
 }
-export function geometryRules(root: Root) {
+export function geometryRules(root: Root, imageBoxes?: Match[]) {
   const matches: Match[] = []
   root.walkRules((rule) => {
-    const props = properties(rule)
-    if (!Object.keys(props).length) return
+    const image = imageBoxes && Object.create(null)
+    const props = properties(rule, image)
+    const hasBox = image && Object.keys(image).length
+    const hasProps = Object.keys(props).length
+    if (!hasProps && !hasBox) return
     const p = rule.parent
     const media =
       p?.type === 'root'
@@ -27,8 +35,12 @@ export function geometryRules(root: Root) {
         : p?.type === 'atrule' && p.name === 'media' && p.parent?.type === 'root'
           ? p.params
           : '?'
-    for (const selector of rule.selectors)
-      matches.push({ selector: selector.trim(), media: media.replace(/:\s*/, ': '), props })
+    for (const name of rule.selectors) {
+      const selector = name.trim(),
+        condition = media.replace(/:\s*/, ': ')
+      if (hasProps) matches.push({ selector, media: condition, props })
+      if (hasBox) imageBoxes?.push({ selector, media: condition, props: image })
+    }
   })
   return matches
 }

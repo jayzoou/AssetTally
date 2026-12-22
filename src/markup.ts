@@ -30,7 +30,7 @@ export function readMarker(attrs: Attr[], warn: (msg: string) => void): Ignore |
   return true
 }
 
-export function htmlSites(code: string) {
+export function htmlSites(code: string, interactions?: import('./interactions.js').Interactions) {
   const sites: Site[] = []
   const preloads: string[] = []
   const fontPreloads: string[] = []
@@ -54,7 +54,7 @@ export function htmlSites(code: string) {
   const modules: { start: number; src: string; managed: boolean }[] = []
   let fontManaged = false
   const textRuns: import('./fonts.js').TextRun[] = []
-  function visit(node: DefaultTreeAdapterMap['node'], picture: boolean, parent?: Frame) {
+  function visit(node: DefaultTreeAdapterMap['node'], picture: boolean, parent?: Frame, loader?: string) {
     let frame = parent
     if ('tagName' in node) {
       if (node.tagName === 'head') {
@@ -68,6 +68,14 @@ export function htmlSites(code: string) {
         return pos ? [{ name: a.name, value: a.value, start: pos.startOffset, end: pos.endOffset }] : []
       })
       const get = (key: string) => attrs.find((a) => a.name === key)?.value
+      for (const a of attrs)
+        if (
+          /^on/i.test(a.name) &&
+          /querySelector|getElementById|getElementsBy|document\.images|propertyName|getComputedStyle/.test(
+            a.value,
+          )
+        )
+          inlineScripts.push('function ' + a.name.replace(/[^a-z]/gi, '') + '(event){' + a.value + '}')
       if (
         !picture &&
         (node.tagName === 'astro-island' ||
@@ -128,6 +136,20 @@ export function htmlSites(code: string) {
           .map((x) => '.' + x) ?? []),
         ...(get('id') ? ['#' + get('id')] : []),
       ]
+      if (interactions) {
+        for (const a of attrs)
+          if (
+            /^data-(?:image|slide|index)$/.test(a.name) &&
+            /^\d{1,4}$/.test(a.value) &&
+            interactions.slideIds.size < 16
+          )
+            interactions.slideIds.add(a.value)
+        if (loader) interactions.descendant(loader, [node.tagName, ...names], get('style'))
+        loader =
+          names.find(
+            (name) => name.startsWith('.') && /(?:^|[.-])(?:loader|preloader|splash)(?:$|-)/i.test(name),
+          ) ?? loader
+      }
       for (const token of names)
         for (const key of [token, node.tagName + token]) unique.set(key, (unique.get(key) ?? 0) + 1)
       if (
@@ -247,7 +269,7 @@ export function htmlSites(code: string) {
       }
       picture ||= node.tagName === 'picture'
     }
-    if ('childNodes' in node) for (const c of node.childNodes) visit(c, picture, frame)
+    if ('childNodes' in node) for (const c of node.childNodes) visit(c, picture, frame, loader)
     if ('content' in node) visit(node.content, true)
   }
   const shell = viteShell(code)

@@ -51,6 +51,7 @@ export interface Site {
   columnAt?: number
   coverGutter?: { rem: number; tokens: Set<string> }
   forward?: {
+    target?: Attr[]
     preserve?: boolean
     original?: string
     prop: string
@@ -406,6 +407,13 @@ export function vueSites(code: string, id: string, calls?: ComponentCall[], ligh
       const range = { start: offset + prop.loc.start.offset, end: offset + prop.loc.end.offset }
       if (prop.type === NodeTypes.ATTRIBUTE) {
         attrs.push({ ...range, name: prop.name, value: prop.value?.content ?? '' })
+      } else if (
+        prop.name === 'on' &&
+        prop.arg?.type === NodeTypes.SIMPLE_EXPRESSION &&
+        prop.arg.isStatic &&
+        n.tag === 'img'
+      ) {
+        attrs.push({ ...range, name: 'on' + prop.arg.content, value: prop.exp?.loc.source })
       } else if (prop.name === 'for' || prop.name === 'slot') {
         scoped = true
         if (prop.name === 'slot') slot = true

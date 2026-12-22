@@ -692,7 +692,14 @@ export async function verify(
         })
       }
     const status = failed ? 'failed' : incomplete ? 'inconclusive' : 'passed'
-    const result = { schema: 1, environment, runs, status, pages }
+    const result = {
+      schema: 1,
+      environment,
+      runs,
+      status,
+      scope: { interactions: 'untested', budgets: Object.keys(options.budgets ?? {}) },
+      pages,
+    }
     await replaceFile(join(dest, 'verify.json'), JSON.stringify(result, null, 2) + '\n')
     await writeHtml(dest, result, screens, build)
     return result
@@ -716,6 +723,10 @@ export function transferImpact(before: Transfer, after: Transfer) {
     afterScroll: saving(before.afterBytes, after.afterBytes),
   }
 }
+export function verificationStatus(status: string) {
+  return 'Load checks and configured budgets ' + status + ' · Interactions not tested'
+}
+
 export function verificationLines(result: Awaited<ReturnType<typeof verify>>) {
   function change(s: { savedBytes: number; savedPercent: number | null }) {
     return (

@@ -13,7 +13,11 @@ const offset = /^-?(?:\d+(?:\.\d+)?(?:s?vh|px)|0)$/
 // Only a full-screen fixed overlay with a dedicated, one-way exit class.
 // Preserve the resting top (including its vh fallback) and translate by
 // the difference. Do not rewrite a normal-flow element or a keyframe.
-export function stabilizeOverlay(css: string, proof?: LoaderProof) {
+export function stabilizeOverlay(
+  css: string,
+  proof?: LoaderProof,
+  protect?: (base: string, selector: string, fixedChild: boolean) => boolean,
+) {
   if (css.length > 512 * 1024 || !/\b(?:loader|preloader|splash)\b/i.test(css)) return
   let root
   try {
@@ -97,11 +101,13 @@ export function stabilizeOverlay(css: string, proof?: LoaderProof) {
       /var\(/.test(spec)
     )
       continue
+    let fixedChild = false
     let ambiguous = false
     const affected = new RegExp('\\.(?:' + match[1].slice(1) + '|' + name.split('.').at(-1) + ')(?![\\w-])')
     root.walkRules((r) => {
       if (r === base || r === exit) return
       if (affected.test(r.selector) || r.parent === base) {
+        if (values(r, 'position').some((d) => d.value === 'fixed')) fixedChild = true
         if (
           r.nodes.some((d) => d.type === 'decl' && (unsafe.test(d.prop) || d.prop === 'height')) ||
           values(r, 'top').length ||
@@ -112,6 +118,7 @@ export function stabilizeOverlay(css: string, proof?: LoaderProof) {
           ambiguous = true
       }
     })
+    if (protect?.(match[1], name, fixedChild)) continue
     if (ambiguous || base.nodes.some((n) => n.type === 'atrule')) continue
     const positions = rest.map((d) => {
       const v = d.value

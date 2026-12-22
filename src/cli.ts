@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { parseArgs } from 'node:util'
 import { resolve } from 'node:path'
-import { verify, verificationLines } from './verify.js'
+import { verify, verificationLines, verificationStatus } from './verify.js'
 
 async function main() {
   const { positionals, values } = parseArgs({
@@ -43,7 +43,7 @@ async function main() {
     dest,
   )
   for (const line of verificationLines(result)) console.log(line)
-  console.log(result.status, resolve(dest, 'report.html'))
+  console.log(verificationStatus(result.status), resolve(dest, 'report.html'))
   process.exitCode = result.status === 'failed' ? 1 : result.status === 'inconclusive' ? 2 : 0
 }
 main().catch((e) => {

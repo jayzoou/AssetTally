@@ -24,6 +24,8 @@ CDN、反向代理或 `vite preview` 的 CORS 中间件可能只在请求时添�
 
 开启 `images.deferSections` 后，插件会识别首屏主视觉之后、至少隔了一个区块的作品、团队和画廊图片，以及 React、Vue 中类似 `Hero → Features → Highlights` 的静态组件顺序。确认能预留尺寸后才添加原生懒加载，同一文件在隐藏弹窗中的副本也可一起延迟。大幅本地 SVG 需要明确的宽高和匹配的 viewBox，内容与 URL 保持不变。已有加载设置、条件图片或 `no-assettally` 时跳过。
 
+同一选项还控制[隐藏轮播图的加载时机](images.md#隐藏轮播图的加载时机)。首图保留原加载方式。符合条件的轮播提前准备相邻图片，更多图片按浏览顺序请求。
+
 ## 入口样式
 
 普通客户端构建默认 `inlineCss: 'auto'`。仅当单个 HTML 入口引用一份独占的、带内容哈希的 Vite 样式表时，插件才考虑原位内联整份 CSS。浏览器可少发一次阻塞请求，构建目录也不会多留一份相同的样式。图片与字体 URL 保持原样。
@@ -42,7 +44,7 @@ CDN、反向代理或 `vite preview` 的 CORS 中间件可能只在请求时添�
 
 默认检查入口和挂载阶段的本地 JSON 读取。连续 2–6 个独立的 `const x = await fetch(...)` 可以并行发出。仅处理同一站点 `public` 目录中可确认的静态文件，每个最多 32 KiB，合计最多 64 KiB。支持绝对路径、`import.meta.env.BASE_URL + 'data/a.json'` 和可追溯到默认 GET 请求的部分 `loadJSON` 封装。
 
-处理后保留各变量对应的结果和按声明顺序遇到的第一个错误。后续请求会提前发出，即使首个请求失败也会执行。这组固定读取不接受请求选项、动态路径或依赖前一个结果的调用。如果站点用静态路径提供动态接口、自定义了全局 `fetch`，或请求顺序会影响 Cookie，请通过 `exclude` 排除模块或设置 `renderBlocking: false`。
+处理后保留各变量对应的结果和按声明顺序遇到的第一个错误。前一个请求完成后，对应变量会按原顺序初始化，即使后面的请求挂起，点击事件也能读取已就绪的结果。固定读取和清单批次均按顺序处理结果。轮到失败项时立即进入原错误处理流程，无需等更靠后的慢请求。后续请求会提前发出，即使首个请求失败也会执行。这组固定读取不接受请求选项、动态路径或依赖前一个结果的调用。如果站点用静态路径提供动态接口、自定义了全局 `fetch`，或请求顺序会影响 Cookie，请通过 `exclude` 排除模块或设置 `renderBlocking: false`。
 
 **清单驱动的区块**也能分批加载。例如，入口先读取 `/list.json`，再用 `for (const item of list.parts)` 执行 `item.data = await (await fetch(item.jsonPath)).json()`。插件核对本地清单和文件，默认每批最多 4 个，按原顺序写入。每批内的其他请求可能在报错前就已发出。支持部分 `loadJSON` 封装和逐项空对象回退。
 
@@ -54,7 +56,7 @@ CDN、反向代理或 `vite preview` 的 CORS 中间件可能只在请求时添�
 
 对于固定全屏、居中显示的 Canvas 背景，插件会核对元素 ID，以及脚本是否连续用 `window.innerWidth` 和 `window.innerHeight` 设置画布像素尺寸。仅在 Canvas 为唯一子元素且没有宽、高或内联样式属性时，使用 CSS 预留初始宽度。应用接管尺寸后该规则自动失效，绘制和缩放逻辑保持不变。
 
-构建时默认检查全屏固定加载遮罩。对于明确的退出类和单一 `top` 过渡，插件将位移换算为 `translateY`，保留起点、时长和缓动。支持普通 CSS、HTML 内联样式表以及能确认同一根元素绑定的 Vue scoped CSS 或 SCSS。已有变换、关键帧或定位冲突时跳过。依赖 `transitionend.propertyName === 'top'`、运行时读写位置或有固定定位子元素时，建议用 `exclude` 排除对应样式文件或设置 `layoutStability: false`。不注入运行时代码。
+构建时默认检查全屏固定加载遮罩。对于明确的退出类和单一 `top` 过渡，插件将位移换算为 `translateY`，保留起点、时长和缓动。支持普通 CSS、HTML 内联样式表以及能确认同一根元素绑定的 Vue scoped CSS 或 SCSS。已有变换、关键帧或定位冲突时跳过。识别到过渡事件与 `propertyName` 依赖、遮罩的计算样式 `top` 或 `offsetTop` 读取，或能确定 HTML 遮罩内有固定定位子元素时，保留对应的 `top` 动画。详细报告的 `protectedOverlays` 记录原因。若外部脚本依赖 `transitionend.propertyName === 'top'`、运行时读写位置或有固定定位子元素时，建议用 `exclude` 排除对应样式文件或设置 `layoutStability: false`。不注入运行时代码。
 
 用 `report: 'detailed'` 查看 `reservedCanvases`、`sectionHints`、`stabilizedOverlays`、`entryBoosted`、`deferredImages`、`criticalFont`、`priorityImages`、`responsiveBackgrounds` 和逐条引用。静态分析无法确认实际首屏边界或 LCP 元素。建议在手机上比较 FCP、LCP、CLS 和滚动前后的下载量，尤其是 CSS 会重排区块时。
 

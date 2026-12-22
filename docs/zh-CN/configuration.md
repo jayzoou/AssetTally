@@ -35,7 +35,7 @@ assetTally({
 
 | 选项 | 用途 |
 | --- | --- |
-| `mode` | 默认 `'optimize'`，`'audit'` 只统计 |
+| `mode` | 默认 `'optimize'`，`'audit'` 在优化关闭时统计可识别的引用，仍消费客户端忽略标记，无法预测节省量 |
 | `ssg` | 默认 `'auto'`，用 `'external'` 在外部渲染前保护客户端 |
 | `include / exclude` | 按解析后的源文件匹配相对项目根目录的 glob，包含 `public/` 前缀。排除优先 |
 | `rules` | 按 `asset`、`importer`、`kind` 组合匹配。`kind` 可为 `img` 或 `background`。`ignore: true` 完全保护，方法数组仅禁止所列操作 |
@@ -47,8 +47,8 @@ assetTally({
 | `images` | 设为 `false` 停用图片优化。`elements`、`backgrounds`、`public` 分别控制标签、CSS 背景和 public 来源 |
 | `images.dataSources` | 默认开启。关闭后跳过列表、对象属性分析及复用字段的选图信息传递 |
 | `images.components` | 默认开启，设为 `false` 可单独关闭跨组件识别 |
-| `images.runtimeSources` | 默认开启。设为 `false` 关闭本地 JSON 图片匹配。依赖 `dataSources`、`elements` 和 `public` |
-| `images.prune` | 默认开启。如果外部系统直接按原图键读取 Vite manifest，可设为 `false` 保留 Vite 原有输出 |
+| `images.runtimeSources` | 默认开启。设为 `false` 关闭本地 JSON 图片匹配和脚本换图的后续图片匹配。依赖 `dataSources`、`elements` 和 `public` |
+| `images.prune` | 默认开启，替换后可能没有原图键。后端依赖原图时设为 `false`，即使唯一引用已被替换，也让 Vite 输出非 public 原文件。启用 `build.manifest` 时保留原图键。页面继续用优化图，部署需额外空间 |
 | `images.recompressPublic` | 默认开启。无损重压符合条件的公共 PNG 副本，原 URL 保持可用 |
 | `images.compress / webp / responsive` | 独立控制同格式同尺寸重压、WebP 择优、响应式变体，默认均开启 |
 | `images.strategy` | 默认 `'balanced'`。`'lossless'` 要求解码 RGBA 完全一致并禁用缩放，仍可选无损 WebP |
@@ -60,7 +60,7 @@ assetTally({
 | `images.autoSizes` | 默认 `true`。设为 `false` 关闭自动推导，仍可显式配置 `sizes`。单设 `widths` 只改变候选档位 |
 | `images.containerSizes` | 默认 `true`。设为 `false` 跳过父容器间距和多列推导，保留基础 `autoSizes` |
 | `images.componentResponsive` | 默认开启。关闭后，组件传参保留同宽优化，直接引用的图片仍可生成响应式候选 |
-| `images.runtimeResponsive` | 默认开启。设为 `false` 仅关闭运行时图片的响应式选图。受 `runtimeSources`、`responsive` 和画质策略控制 |
+| `images.runtimeResponsive` | 默认开启。设为 `false` 关闭运行时图片的响应式选图和图库后续图片的候选生成，首图仍可响应式选图。受 `runtimeSources`、`responsive` 和画质策略控制 |
 | `images.backgroundResponsive` | 默认 `true`。关闭后背景只做同宽优化。关闭 `responsive` 也会禁用背景候选 |
 | `images.highDpr` | 默认开启。设为 `false` 使用原来的自动选档策略。显式 `widths` 或 `sizes` 优先 |
 | `images.quality / widths / sizes / maxVariants` | 有损编码质量 1–100、候选像素宽度、布局声明和新增档数上限 1–6 |
@@ -77,7 +77,7 @@ assetTally({
 | --- | --- |
 | `images.priority` | 默认 `true`。设为 `false` 停用图片优先级提示、预加载和关联的延迟加载 |
 | `images.coordinateEntry` | 默认 `true`。设为 `false` 只关闭入口协调和关联的延迟加载。关闭 `images.priority` 也会关闭它 |
-| `images.deferSections` | 默认 `true`，依赖 `images.priority`。控制后续区块与隐藏弹窗图片的延迟加载 |
+| `images.deferSections` | 默认 `true`，依赖 `images.priority`。控制后续区块、隐藏弹窗和符合条件的轮播图片的延迟加载 |
 | `inlineCss` | 默认 `'auto'`。可选 `true` 或 `false`，控制单入口和静态页面样式内联 |
 | `renderBlocking` | 默认 `true`。控制入口 CSS 内联、静态页面加载提示、启动阶段的小型 JSON 并行读取与加载界面徽标预加载 |
 | `manifestConcurrency` | 默认 `4`，可选 `1`–`4`。仅控制清单读取后的区块请求，受 `renderBlocking` 总开关控制 |

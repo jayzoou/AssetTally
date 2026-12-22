@@ -4,6 +4,8 @@
 
 Choose the integration by when your generator writes HTML. For custom SSR, use `mode: 'audit'` and avoid client-only opt-out attributes in server markup.
 
+Automatic detection follows calls through local re-exports, aliases and `export *`. Calling `boot(...)` through `export { hydrateRoot as boot } from 'react-dom/client'` protects the client markup. An unused re-export alone leaves optimizations available. Configure external renderers explicitly. Compare image URLs in the server HTML, the hydrated DOM and the first remount.
+
 ## SidePages with Vite 8
 
 With SidePages 1.1.0 on Vite 8, keep the site's build command and register `assetTally()` in the Vite plugins. No browser or route list is required. The plugin protects the client module graph and checks each document **after** SidePages assembles the HTML. This works with a Vite manifest, multiple hydration entries, a subpath base and hybrid routing.

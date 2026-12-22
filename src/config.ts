@@ -281,21 +281,20 @@ export function configure(o: AssetTallyOptions = {}) {
     if (p.widths) p.widths = [...new Set(p.widths)].sort((a, b) => a - b)
     const enabled = methods.filter((m) => p[m])
     if (!enabled.length && !reasons.length) reasons.push('disabled')
+    const autoQuality = img.quality === undefined && !origin.quality && p.strategy === 'balanced'
     return {
+      autoQuality,
       p,
       hits,
       reasons,
       enabled: reasons.length ? [] : enabled,
       origin,
-      autoPhoto:
-        (use.kind === 'background' || use.runtime) &&
-        img.quality === undefined &&
-        !origin.quality &&
-        p.strategy === 'balanced',
+      autoPhoto: (use.kind === 'background' || use.runtime) && autoQuality,
     }
   }
   return {
     decide,
+    audit: o.mode === 'audit',
     manifestConcurrency: o.manifestConcurrency ?? 4,
     inlineCss:
       o.mode === 'audit' || o.renderBlocking === false || o.include || o.exclude

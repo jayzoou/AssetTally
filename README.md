@@ -57,6 +57,10 @@ npx vite build
 
 Development keeps the originals. The production build prints a summary. Responsive variants can increase disk usage even when phones download less.
 
+## Upgrading from 0.2.1
+
+Run `npm install -D assettally@0.2.2` and rebuild with your existing configuration. The Node.js and Vite requirements are unchanged. If your app uses a gallery or a loading overlay, test rapid image changes, the exit animation and the first click after loading in the production build. The verifier does not perform these actions.
+
 ## Check the result (optional)
 
 Run on trusted local output only. Install Chromium once, then verify your build directory (default `dist`).
@@ -92,6 +96,8 @@ Use `assetTally({ mode: 'audit' })` to analyze without optimizing. To skip one i
 ## Compatibility
 
 - Existing `picture`, `srcset`, `sizes` and loading hints stay in place. Remote images and ambiguous bindings are skipped.
+- Test gallery swaps and other interactions against the production build. AssetTally guards recognizable `src` writes and URL selectors. Use `no-assettally` for behavior hidden in external scripts. A passing verification covers loading and configured budgets. It does not exercise buttons.
+- Set `images.prune: false` if a backend needs original image keys in the Vite manifest. This costs deployment space.
 - If your server or CDN blocks inline styles, set `inlineCss: false`.
 - With SidePages 1.1 and Vite 8, AssetTally can inline page-specific styles and preload late hydration modules. It preserves server-rendered image markup.
 - For custom SSR, use `mode: 'audit'`. If another tool generates HTML after Vite, see the [static site guide](https://github.com/jayzoou/AssetTally/blob/main/docs/en/static-sites.md).

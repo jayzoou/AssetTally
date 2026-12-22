@@ -41,7 +41,12 @@ export function inspectBundle(ctx: Context, bundle: Rollup.OutputBundle) {
     )
       throw new Error('[AssetTally] Unresolved cache URL in ' + item.fileName)
   }
-  if (ctx.options.report !== 'detailed') return { entries: [], outputs }
+  const effects = {
+    inlineCss: !!ctx.critical?.inlinedStyle,
+    overlays: ctx.critical?.overlays.length ?? 0,
+    parallelGroups: (ctx.critical?.readGroups.length ?? 0) + (ctx.critical?.manifestGroups.length ?? 0),
+  }
+  if (ctx.options.report !== 'detailed') return { entries: [], outputs, effects }
   for (const entry of Object.values(bundle)) {
     if (entry.type !== 'chunk' || !entry.isEntry) continue
     const eager = new Set<string>()
@@ -62,13 +67,13 @@ export function inspectBundle(ctx: Context, bundle: Rollup.OutputBundle) {
       dynamicImports: [...lazy].filter((x) => !eager.has(x)).sort(),
     })
   }
-  return { entries, outputs }
+  return { entries, outputs, effects }
 }
 
 export async function finish(
   ctx: Context,
   dir: string,
-  { entries, outputs }: ReturnType<typeof inspectBundle>,
+  { entries, outputs, effects }: ReturnType<typeof inspectBundle>,
   start: number,
   summarize?: (summary: BuildSummary) => void,
 ) {
@@ -191,6 +196,19 @@ export async function finish(
     timings,
   })
   const longest = Object.entries(timings?.stages ?? {}).sort((a, b) => b[1].wallMs - a[1].wallMs)[0]
+  const changes = {
+    replacedUrls: rows.filter((r) => r.replacementBytes && !r.retainedSrc).length,
+    generatedSrcsets: rows.filter(
+      (r) => r.kind === 'img' && (r.widths?.length || (r.retainedSrc && r.replacementBytes)),
+    ).length,
+    ...effects,
+    originalsKept: !options.prune ? [...(ctx.replacements?.keys() ?? [])].sort() : [],
+    swapSources: new Set(rows.flatMap((row) => row.swapSources?.map((s) => s.asset) ?? [])).size,
+    responsiveSwaps: rows.filter((r) => r.swap === 'responsive').length,
+    deferredSlides: rows.filter((r) => r.deferredSlide).length,
+    protectedImages: rows.filter((r) => r.protection).length,
+    protectedOverlays: ctx.interactions?.overlays.length ?? 0,
+  }
   const log = () => {
     if (ctx.hydrationSource)
       config.logger.info(
@@ -200,7 +218,7 @@ export async function finish(
       .map(([k, n]) => k + ' ' + (n / 1024).toFixed(1) + ' KiB')
       .join(' · ')
     config.logger.info(
-      `[AssetTally] ${counts.optimized ?? 0}/${rows.length} optimized · ${counts.ignored ?? 0} ignored · ${counts.failed ?? 0} failed · ${variants.size} widths · ${ctx.pruned.length} originals pruned · ${encoded} encoded · ${cached} cached · build window ${elapsedMs} ms${longest ? ' · longest tracked stage ' + longest[0] + ' ' + Math.round(longest[1].wallMs) + ' ms' : ''}\n  Image files: ${netImageBytes > 0 ? '+' : ''}${netImageBytes} B net (${generatedImageBytes} generated, ${prunedBytes} pruned, ${publicBytesSaved} saved on public copies)${netImageBytes > 0 ? ' · compare transfer with verify --baseline' : ''}\n  Disk: ${summary} · total ${totalBytes} B`,
+      `[AssetTally] ${counts.optimized ?? 0}/${rows.length} optimized · ${counts.ignored ?? 0} ignored · ${counts.failed ?? 0} failed · ${variants.size} widths · ${ctx.pruned.length} originals pruned · ${encoded} encoded · ${cached} cached · build window ${elapsedMs} ms${longest ? ' · longest tracked stage ' + longest[0] + ' ' + Math.round(longest[1].wallMs) + ' ms' : ''}\n  Image files: ${netImageBytes > 0 ? '+' : ''}${netImageBytes} B net (${generatedImageBytes} generated, ${prunedBytes} pruned, ${publicBytesSaved} saved on public copies)${netImageBytes > 0 ? ' · compare transfer with verify --baseline' : ''}\n  Disk: ${summary} · total ${totalBytes} B\n  Changes · ${changes.replacedUrls} URL replacements · ${changes.generatedSrcsets} srcsets · CSS inlined ${changes.inlineCss ? 'yes' : 'no'} · ${changes.overlays} overlay transitions · ${changes.parallelGroups} parallel JSON groups · ${changes.originalsKept.length} originals kept by prune:false · guarded ${changes.protectedImages} images and ${changes.protectedOverlays} overlays${options.audit ? '\n  Audit counts references with optimizations disabled. Client ignore markers are consumed. Savings are unmeasured.' : ''}`,
     )
   }
   // Summary mode still checks every surviving output, but needs no
@@ -215,9 +233,14 @@ export async function finish(
   const optimizedFiles = files.filter((f) => assetFiles.has(f.path))
   const report = {
     schema: 1,
-    version: '0.2.1',
+    version: '0.2.2',
     buildId: digest!.digest('hex'),
     totalBytes,
+    changes,
+    protectedOverlays:
+      ctx.interactions?.overlays.sort(
+        (a, b) => a.importer.localeCompare(b.importer) || a.selector.localeCompare(b.selector),
+      ) ?? [],
     pruned: ctx.pruned,
     prunedBytes,
     retainedPublic: [...retainedPublic].sort(),

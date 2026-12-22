@@ -23,15 +23,19 @@ export type Layout = {
   }
   sizes: string
   reserve: boolean
+  gallery?: boolean
+  galleryLayout?: 'flex' | 'carousel'
+  squareCover?: boolean
   cappedCover?: boolean
   coverGutter?: number
   coverScale?: number
   columnAt?: number
 }
-type Box = { width?: string; max?: string; height?: string; unsafe?: boolean }
+type Box = { squareCover?: boolean; width?: string; max?: string; height?: string; unsafe?: boolean }
 type Entry = { selector: string; condition: string; box: Box }
 export type Sheet = {
   geometry?: ReturnType<typeof geometryRules>
+  imageBoxes?: ReturnType<typeof geometryRules>
   rules: Entry[]
   utilities: boolean
   screens: Map<string, string>
@@ -53,6 +57,8 @@ export type Styles = {
 
 function declarations(rule: Rule): Box {
   const box: Box = {}
+  let square = false,
+    cover = false
   for (const d of rule.nodes) {
     if (d.type !== 'decl') continue
     const p = d.prop.toLowerCase()
@@ -60,7 +66,10 @@ function declarations(rule: Rule): Box {
       const k = p === 'width' ? 'width' : p === 'height' ? 'height' : 'max'
       if (box[k] !== undefined || d.important) box.unsafe = true
       box[k] = d.value.trim()
-    } else if (
+    } else if (p === 'aspect-ratio' && /^(?:1|1\s*\/\s*1)$/.test(d.value) && !d.important && !square)
+      square = true
+    else if (p === 'object-fit' && d.value === 'cover' && !d.important && !cover) cover = true
+    else if (
       /^(?:min-width|min-height|max-height|inline-size|max-inline-size|flex-basis|zoom|aspect-ratio|scale|rotate|transform|all)$/.test(
         p,
       ) ||
@@ -69,6 +78,8 @@ function declarations(rule: Rule): Box {
     )
       box.unsafe = true
   }
+  if (square && cover && box.width === '100%') box.squareCover = true
+  else if (square || cover) box.unsafe = true
   return box
 }
 function parseSheet(
@@ -79,7 +90,12 @@ function parseSheet(
   const sheet: Sheet = { rules: [], utilities: false, preflight: false, screens: new Map() }
   try {
     const root = postcss.parse(text)
-    sheet.geometry = geometryRules(root)
+    const boxes: ReturnType<typeof geometryRules> = []
+    sheet.geometry = geometryRules(
+      root,
+      /height|object-fit|aspect-ratio|block-size/i.test(text) ? boxes : undefined,
+    )
+    if (boxes.length) sheet.imageBoxes = boxes
     sheet.customSpacing =
       /--spacing(?:-|\s*:)|@config\b|@utility\b|@plugin\b|@theme\s+[^{}]*\{[^}]*--\*\s*:|(?:^|[;{])\s*(?:padding[\w-]*|font-size|font|all)\s*:/i.test(
         text,
@@ -128,7 +144,7 @@ function parseSheet(
 const sheetLimit = 512 * 1024
 function restoreSheet(data: string): Sheet | undefined {
   try {
-    const { rules, geometry, customSpacing } = JSON.parse(
+    const { rules, geometry, imageBoxes, customSpacing } = JSON.parse(
       inflateRawSync(Buffer.from(data, 'base64'), { maxOutputLength: sheetLimit }).toString(),
     )
     if (typeof customSpacing !== 'boolean' || !Array.isArray(rules) || !Array.isArray(geometry)) return
@@ -139,11 +155,20 @@ function restoreSheet(data: string): Sheet | undefined {
       Object.values(obj).every((x) => typeof x === 'string' || x === true)
     for (const r of rules)
       if (typeof r.selector !== 'string' || typeof r.condition !== 'string' || !valid(r.box)) return
-    for (const g of geometry) {
+    if (imageBoxes !== undefined && !Array.isArray(imageBoxes)) return
+    for (const g of [...geometry, ...(imageBoxes ?? [])]) {
       if (typeof g.selector !== 'string' || typeof g.media !== 'string' || !valid(g.props)) return
       Object.setPrototypeOf(g.props, null)
     }
-    return { rules, geometry, customSpacing, utilities: false, preflight: false, screens: new Map() }
+    return {
+      rules,
+      geometry,
+      ...(imageBoxes ? { imageBoxes } : {}),
+      customSpacing,
+      utilities: false,
+      preflight: false,
+      screens: new Map(),
+    }
   } catch {
     return
   }
@@ -153,7 +178,7 @@ async function analyzeSheet(styles: Styles, path: string, text: string, tailwind
   if (text.length < 32768 || tailwind) return parseSheet(text, tailwind)
   const cache = styles.analysis
   const key = cache && 'sheet:' + fingerprint(path)
-  const digest = key && fingerprint('layout-v1\0' + postcss().version + '\0' + text)
+  const digest = key && fingerprint('layout-v3\0' + postcss().version + '\0' + text)
   if (cache && key) {
     const prior = await cache.get<{ digest: string; data: string }>(key)
     if (prior?.digest === digest && typeof prior?.data === 'string') {
@@ -168,13 +193,18 @@ async function analyzeSheet(styles: Styles, path: string, text: string, tailwind
     if (text.length <= sheetLimit && text.includes('url(') && (styles.parsedCss?.size ?? 0) < 2)
       (styles.parsedCss ??= new Map()).set(path, { text, root })
   })
-  if (sheet && cache && key && sheet.rules.length + (sheet.geometry?.length ?? 0) <= 8192) {
-    const { rules, geometry, customSpacing } = sheet
+  if (
+    sheet &&
+    cache &&
+    key &&
+    sheet.rules.length + (sheet.geometry?.length ?? 0) + (sheet.imageBoxes?.length ?? 0) <= 8192
+  ) {
+    const { rules, geometry, imageBoxes, customSpacing } = sheet
     // A selector list can repeat a very large declaration thousands of
     // times in JSON. Bound the expansion before creating the full string.
     let remaining = sheetLimit
     try {
-      const raw = JSON.stringify({ rules, geometry, customSpacing }, (_, value) => {
+      const raw = JSON.stringify({ rules, geometry, imageBoxes, customSpacing }, (_, value) => {
         if (typeof value === 'string') remaining -= value.length
         if (remaining < 0) throw Error('Layout index too large')
         return value
@@ -472,6 +502,7 @@ export function inferLayout(
   sheets: Sheet[],
   containers = true,
   mount?: Cell,
+  swap = false,
 ): Layout | undefined {
   if (site.forward || site.protected || site.syntax === 'css') return
   const attrs = site.attrs
@@ -481,9 +512,18 @@ export function inferLayout(
   const id = get('id') ?? ''
   if (['style', 'class', 'className', 'id'].some((name) => attrs.filter((a) => a.name === name).length > 1))
     return
+  // A gallery often gives its thumbnails and its main image different
+  // widths. Resolve only bare ancestor classes in the static HTML tree.
+  const ancestors = swap && site.syntax === 'html' && site.frame ? new Set<string>() : undefined
+  if (ancestors) {
+    for (let f = site.frame?.parent; f; f = f.parent)
+      for (const c of f.item.attrs.find((a) => a.name === 'class')?.value?.split(/\s+/) ?? [])
+        ancestors.add(c)
+  }
   const boxes = new Map<string, Box>()
   const merge = (condition: string, box: Box) => {
     const old = boxes.get(condition) ?? {}
+    if (box.squareCover && (!swap || condition)) return false
     if (box.unsafe || (Object.keys(box) as (keyof Box)[]).some((k) => k in old && old[k] !== box[k]))
       return false
     boxes.set(condition, { ...old, ...box })
@@ -493,12 +533,13 @@ export function inferLayout(
   const cssWidths: { condition: string; rank: number }[] = []
   for (const sheet of sheets) {
     for (const entry of sheet.rules) {
-      const match = matchRule(entry.selector, classes, id)
+      const parent = ancestors && /^\.([\w-]+)\s+img$/.exec(entry.selector)
+      const match = parent ? ancestors!.has(parent[1]) : matchRule(entry.selector, classes, id)
       if (match === 'ambiguous' || (match && !merge(entry.condition, entry.box))) return
       if (match && entry.box.width) {
         const rank =
           (entry.selector.includes('#') ? 100 : entry.selector.includes('.') ? 10 : 0) +
-          (entry.selector.startsWith('img') ? 1 : 0)
+          (parent || entry.selector.startsWith('img') ? 1 : 0)
         cssWidths.push({ condition: entry.condition, rank })
       }
     }
@@ -633,6 +674,18 @@ export function inferLayout(
     return { source: 'tailwind', basis: 'viewport-bound', sizes: 'auto, 100vw', reserve: true }
   const base = boxes.get('')
   if (!base?.width || base.width === 'auto') return
+  // A square crop needs only the slot width for a square source. The
+  // encoder checks the source aspect ratio before considering any sizes.
+  if (base.squareCover) {
+    if (
+      boxes.size !== 1 ||
+      (base.max && base.max !== '100%') ||
+      (base.height && base.height !== 'auto') ||
+      attrs.some((a) => a.name === 'width' || a.name === 'height')
+    )
+      return
+    return { source, basis: 'viewport-bound', sizes: '100vw', reserve: false, squareCover: true }
+  }
   const media = [...boxes.keys()].filter(Boolean)
   if (media.length > 6) return
   // Overlapping queries must not rely on a previous query's cap or height.

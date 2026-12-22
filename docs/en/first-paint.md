@@ -24,6 +24,8 @@ For static HTML, a shared hero background can be preloaded after the stylesheets
 
 With `images.deferSections` enabled, eligible images in later projects, team and gallery sections get native lazy loading. AssetTally looks for a hero and an intervening section, or a static sequence such as `Hero → Features → Highlights` in React or Vue. It checks for reserved dimensions or known fluid sizing first. A hidden dialog can reuse a deferred file. Large local SVGs need explicit dimensions and a matching viewBox. Their contents and URLs stay unchanged. Existing loading controls, conditional sources and `no-assettally` are respected.
 
+This option also controls [hidden slides](images.md#scheduling-hidden-slides). Supported carousels keep the first image, warm nearby photos and request other slides as the user navigates.
+
 ## Entry styles
 
 For ordinary client builds with `inlineCss: 'auto'`, a single HTML entry can inline its private, hashed Vite stylesheet in the original cascade position. This saves a blocking request and removes the separate copy from the build. Image and font URLs stay unchanged.
@@ -42,7 +44,7 @@ For ordinary client builds with `inlineCss: 'auto'`, a single HTML entry can inl
 
 AssetTally can overlap 2–6 consecutive, independent `const x = await fetch(...)` reads during startup or mounting. Files must exist in the same site's `public` directory. Each file is limited to 32 KiB and the group to 64 KiB. Supported forms include absolute paths, `import.meta.env.BASE_URL + 'data/a.json'` and a narrow set of traceable `loadJSON` helpers using default GET requests.
 
-Values and the first error follow declaration order. Later requests start even if the first one fails. For this group of fixed reads, options, dynamic paths and dependencies on earlier results prevent grouping. Use `exclude` on the module or set `renderBlocking: false` if a static path maps to an API, you override global `fetch`, or request order affects cookies.
+Values and the first error follow declaration order. A handler can read an earlier binding once its request resolves, even if a later response stalls. Both fixed reads and manifest batches propagate a failure as soon as its turn arrives, even if a later response stalls. Later requests start even if the first one fails. For this group of fixed reads, options, dynamic paths and dependencies on earlier results prevent grouping. Use `exclude` on the module or set `renderBlocking: false` if a static path maps to an API, you override global `fetch`, or request order affects cookies.
 
 **Manifest-driven sections** can load in batches. For example, an entry reads `/list.json`, then runs `item.data = await (await fetch(item.jsonPath)).json()` inside `for (const item of list.parts)`. AssetTally checks the local files, starts up to four reads per batch and writes results in order. Other reads in that batch may start before an error is reported. Some traceable `loadJSON` wrappers and per-item empty-object fallbacks also qualify.
 
@@ -54,7 +56,7 @@ When a startup screen waits for a small local SVG that also serves as the favico
 
 For a centered, fixed, full-screen canvas background, AssetTally checks for an element ID and adjacent assignments of `window.innerWidth` and `window.innerHeight` to the bitmap. A CSS rule reserves the initial width only while the canvas is the sole child and has no size or style attributes. The app retains control of drawing and resizing.
 
-For full-screen fixed loaders with a clear exit class and a single `top` transition, AssetTally converts the displacement to `translateY` and keeps the initial position, duration and easing. This works with CSS, inline HTML stylesheets and scoped Vue CSS or SCSS with matching root classes. Conflicting transforms, animations and positioning prevent the rewrite. If code depends on `transitionend.propertyName === 'top'`, reads or sets the position dynamically, or uses fixed descendants, exclude the stylesheet or set `layoutStability: false`. No runtime script is added.
+For full-screen fixed loaders with a clear exit class and a single `top` transition, AssetTally converts the displacement to `translateY` and keeps the initial position, duration and easing. This works with CSS, inline HTML stylesheets and scoped Vue CSS or SCSS with matching root classes. Conflicting transforms, animations and positioning prevent the rewrite. Detected property-sensitive transition listeners, reads of the loader’s computed `top` or `offsetTop` and known fixed descendants in HTML also preserve the original transition. Check `protectedOverlays` in the detailed report. If external code depends on `transitionend.propertyName === 'top'`, reads or sets the position dynamically, or uses fixed descendants, exclude the stylesheet or set `layoutStability: false`. No runtime script is added.
 
 Use `report: 'detailed'` to inspect `reservedCanvases`, `sectionHints`, `stabilizedOverlays`, `entryBoosted`, `deferredImages`, `criticalFont`, `priorityImages`, `responsiveBackgrounds` and individual references. Static analysis cannot establish the actual fold or LCP element. Compare mobile FCP, LCP, CLS and bytes before and after scrolling, especially when CSS reorders sections.
 

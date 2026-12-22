@@ -219,11 +219,12 @@ export async function manifestPlan(
           if(Array.isArray(__atJsonRows)&&__atJsonRows.length===__atJsonPaths.length&&__atJsonPaths.every((p,i)=>__atJsonRows[i]?.${key}===p)){
             for(let __atJsonI=0;__atJsonI<__atJsonRows.length;__atJsonI+=${limit}){
               const __atJsonBatch=__atJsonRows.slice(__atJsonI,__atJsonI+${limit});
-              const __atJsonResults=await Promise.all(__atJsonBatch.map(async (${row})=>{
+              const __atJsonResults=__atJsonBatch.map(async (${row})=>{
                 ${alias ? 'const ' + alias + '=' + row + '.' + key + ';' : ''}
                 try{return [${expr}]}catch(__atJsonError){return ${fallback ? '[{}]' : '[null,__atJsonError]'}}
-              }));
-              for(const [__atJsonJ,__atJsonResult] of __atJsonResults.entries()){
+              });
+              for(const [__atJsonJ,__atJsonPending] of __atJsonResults.entries()){
+                const __atJsonResult=await __atJsonPending;
                 ${fallback ? '' : 'if(__atJsonResult.length>1)throw __atJsonResult[1];'}
                 __atJsonBatch[__atJsonJ].${dest}=__atJsonResult[0];
               }

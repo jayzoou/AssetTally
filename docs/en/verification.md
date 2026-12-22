@@ -18,6 +18,12 @@ The default check covers the home page on mobile and desktop. Use `--base /store
 
 External requests are blocked. Incomplete observations are marked `inconclusive`. Comparisons require matching environments and at least three runs per report. The CLI exits with 0 for passed, 1 for failed and 2 for inconclusive or invalid checks. Only `strict: true` makes a Vite build require a passing verification.
 
+**Upgrading from 0.2.1.** The final CLI message has changed. For automation, use the exit code or the `status` field in `verify.json`. Existing 0.2.1 baselines work under the same comparison requirements. They lack the new `scope` field.
+
+**A passing check covers loading and configured budgets.** The verifier scrolls but does not exercise application interactions. Run your critical flows against both builds. The JSON field `scope.interactions` is `untested`, and `scope.budgets` lists configured metric names. A visual difference or relative performance regression alone does not fail a run.
+
+The build summary includes URL replacements, generated source sets, CSS inlining, overlay transitions, parallel JSON groups and originals kept by `prune: false`. See `changes` in the detailed build report. An empty `pruned` array only describes final bundle cleanup. A replacement may already have removed the last import.
+
 ## Compare against a baseline
 
 Install AssetTally first. Build **without the plugin** and save the baseline outside `dist`. For a deployment under `/store/`, add `--base /store/` to both `verify` commands.

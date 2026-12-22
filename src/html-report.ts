@@ -146,7 +146,8 @@ export async function writeHtml(dest: string, result: Report, screens: Screens, 
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>AssetTally · Local performance</title><style>${styles}</style></head>
   <body><main><header><b class="brand">▥ &nbsp; AssetTally</b><label>OFFLINE REPORT</label></header>
-  <article><header><h1>${comparable.length ? 'Performance comparison' : 'Performance snapshot'}</h1><span class="tag ${status}">${status}</span></header>
+  <article><header><h1>${comparable.length ? 'Performance comparison' : 'Performance snapshot'}</h1><span class="tag ${status}">Load checks and configured budgets ${status}</span></header>
+  <p>Interactions not tested. Verify critical actions separately.</p>
   <p>${escape(first.route)} · ${first.viewport.width}px · current medians · ${comparable.length} / ${pages.length} views compared</p>
   <div class="stats">${summary}</div></article>
   ${e.simulation ? '<aside>Simulated responses enabled. These measurements depend on local fixtures.</aside>' : ''}

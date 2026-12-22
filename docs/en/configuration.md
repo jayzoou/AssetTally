@@ -35,7 +35,7 @@ Give every rule a unique `name`, at least one `match` field and at least one act
 
 | Option | Behavior |
 | --- | --- |
-| `mode` | `'optimize'` by default. Use `'audit'` to report without encoding |
+| `mode` | `'optimize'` by default. Use `'audit'` to count recognized references with optimizations disabled. Client ignore markers are consumed. Savings are unmeasured |
 | `ssg` | Default `'auto'`. Use `'external'` to protect the client before an external render |
 | `include / exclude` | Root-relative source globs, including `public/`. Exclusions win |
 | `rules` | Match by `asset`, `importer` and `kind` (`img` or `background`). Use `ignore: true` or a list of methods |
@@ -47,8 +47,8 @@ Give every rule a unique `name`, at least one `match` field and at least one act
 | `images` | Set to `false` to disable all image work. Toggle `elements`, `backgrounds` and `public` independently |
 | `images.dataSources` | Enabled by default. Disable list and object analysis and metadata for shared record fields |
 | `images.components` | Follow unambiguous image props across local components. Enabled by default |
-| `images.runtimeSources` | Enabled by default. Disable local JSON image matching with `false`. Requires `dataSources`, `elements` and `public` |
-| `images.prune` | Enabled by default. Disable when external consumers rely on original Vite manifest keys |
+| `images.runtimeSources` | Enabled by default. Set to `false` to disable local JSON image matching and discovery of subsequent gallery images. Requires `dataSources`, `elements` and `public` |
+| `images.prune` | Enabled by default. Original keys may disappear after replacement. Set to `false` to emit original non-public files even after replacing their only use. This preserves original keys with `build.manifest` and costs disk space. Pages can still use optimized images |
 | `images.recompressPublic` | Losslessly recompress eligible public PNG copies at the original URLs. On by default |
 | `images.compress / webp / responsive` | Same-format recompression, WebP candidates and smaller variants. All enabled by default |
 | `images.strategy` | `'balanced'` by default. `'lossless'` requires identical decoded RGBA and disables resizing |
@@ -60,7 +60,7 @@ Give every rule a unique `name`, at least one `match` field and at least one act
 | `images.autoSizes` | Defaults to `true`. Set to `false` to require explicit `sizes`. `widths` alone changes candidate widths only |
 | `images.containerSizes` | Defaults to `true`. Set to `false` to skip parent spacing and column analysis while retaining basic `autoSizes` |
 | `images.componentResponsive` | Enabled by default. Disable for same-width forwarding while retaining responsive variants on direct references |
-| `images.runtimeResponsive` | Enabled by default. Set to `false` to disable responsive selection for runtime images only. Requires `runtimeSources`, `responsive` and a strategy that permits resizing |
+| `images.runtimeResponsive` | Enabled by default. Set to `false` to disable responsive runtime images and candidates for subsequent gallery images. The initial HTML image remains eligible. Requires `runtimeSources`, `responsive` and a strategy that permits resizing |
 | `images.backgroundResponsive` | Enabled by default. Disable for same-width backgrounds only. Turning off `responsive` also disables mobile backgrounds |
 | `images.highDpr` | Enabled by default. Set to `false` for the previous automatic width selection. Explicit `widths` or `sizes` take precedence |
 | `images.quality / widths / sizes / maxVariants` | Lossy quality 1–100, candidate pixel widths, layout hint and variant limit 1–6 |
@@ -77,7 +77,7 @@ See [Responsive images](images.md) for supported layouts, quality checks and pub
 | --- | --- |
 | `images.priority` | Enabled by default. Set to `false` to disable image hints, automatic image preloads and associated lazy loading |
 | `images.coordinateEntry` | Enabled by default. Set to `false` to disable entry coordination and associated lazy loading. Requires `images.priority` |
-| `images.deferSections` | Enabled by default. Requires `images.priority`. Controls later section and dialog scheduling |
+| `images.deferSections` | Enabled by default. Requires `images.priority`. Controls image scheduling for later sections, dialogs and supported carousels |
 | `inlineCss` | Defaults to `'auto'`. Also accepts `true` or `false` for entry and static page CSS inlining |
 | `renderBlocking` | Enabled by default. Controls entry CSS inlining, static page hints, parallel startup JSON reads and loading-screen logo preloads |
 | `manifestConcurrency` | Defaults to `4`. Values `1`–`4` control section reads after a manifest loads. Requires `renderBlocking` |

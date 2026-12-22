@@ -421,6 +421,7 @@ export async function parallelReads(ctx: Context, id: string, code: string, reso
       last = group.at(-1)!
     if (
       group.length > 6 ||
+      script.includes('__atRead') ||
       new Set(group.map((x) => x.url)).size !== group.length ||
       group.some((x) => x.name === first.callee.split('.')[0]) ||
       ast.comments?.some((c) => c.start! >= first.start && c.end! <= last.end)
@@ -432,14 +433,18 @@ export async function parallelReads(ctx: Context, id: string, code: string, reso
       const size = await smallPublic(ctx, url, 32768).catch(() => undefined)
       if (!size || (bytes += size) > 65536) return
     }
-    // All reads start together. Consume results in declaration order, including
-    // the first rejection, without changing the application's fetch function.
+    // Observe all rejections immediately, but initialize each binding at
+    // its own await. A click handler can read it while later requests stall.
     const expr =
-      'const [' +
-      group.map((x) => x.name).join(',') +
-      ']=await Promise.all([' +
+      'const __atReads=[' +
       group.map((x) => x.call).join(',') +
-      '].map(p=>p.then(v=>[v],e=>[null,e]))).then(rows=>rows.map(r=>{if(r.length>1)throw r[1];return r[0]}));'
+      '].map(p=>p.then(v=>[v],e=>[null,e]));' +
+      group
+        .map(({ name }, i) => {
+          const result = '__atRead' + i
+          return `const ${result}=await __atReads[${i}];if(${result}.length>1)throw ${result}[1];const ${name}=${result}[0];`
+        })
+        .join('')
     out.overwrite(first.start + offset, last.end + offset, expr)
     ctx.critical.readGroups.push({
       importer: slash(relative(ctx.config.root, id)),

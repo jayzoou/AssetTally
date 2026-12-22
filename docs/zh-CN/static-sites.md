@@ -4,6 +4,8 @@
 
 先确认 HTML 的生成时机。自定义 SSR 项目建议使用 `mode: 'audit'`，并避免在服务端模板中添加只在客户端生效的忽略标记。
 
+自动检测会沿本地模块中的具名转导、别名和 `export *` 追踪实际调用。例如，入口通过 `export { hydrateRoot as boot } from 'react-dom/client'` 调用 `boot(...)` 时会保护客户端标记。只转导、未调用该方法不会触发这项保护。动态加载器或外部渲染器仍需显式配置。请对照服务端 HTML、接管后的 DOM 和首次重新挂载后的图片 URL。
+
 ## SidePages 与 Vite 8
 
 SidePages 1.1.0 配合 Vite 8 时，只需在 Vite 插件中注册 `assetTally()`，沿用站点的构建命令。无需浏览器或手填路由。插件保护客户端模块图，等 SidePages 组装完 HTML 后再逐页检查。支持多入口、Vite manifest、子路径部署和混合路由。

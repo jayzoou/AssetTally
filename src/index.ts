@@ -1,10 +1,11 @@
+import { Interactions } from './interactions.js'
 import { ProjectCache } from './project-cache.js'
 import { BuildClock } from './timing.js'
 import { componentPreflight, literalHero } from './cost.js'
 import { fingerprint } from './analysis-cache.js'
 import { readSmall as readFile } from './cache-files.js'
 import { mkdtemp, realpath, rm } from 'node:fs/promises'
-import { dirname, join, relative, resolve } from 'node:path'
+import { basename, dirname, join, relative, resolve } from 'node:path'
 import type { Plugin, ResolvedConfig } from 'vite'
 import { configure, type AssetTallyOptions } from './config.js'
 import { preload } from './priority.js'
@@ -203,6 +204,8 @@ export function assetTally(settings: AssetTallyOptions = {}): Plugin {
         ctx.clock?.next('modules')
         return
       }
+      const interactions = (ctx.interactions = new Interactions())
+      const sheetsToCheck: string[] = []
       const inputs = inputFiles(c)
       // Overlap HTML parser startup with the single entry read.
       const firstPage =
@@ -238,8 +241,15 @@ export function assetTally(settings: AssetTallyOptions = {}): Plugin {
       for (const id of inputs) {
         if (!id.endsWith('.html')) continue
         const code = await (firstPage ?? readFile(id, 'utf8').catch(() => ''))
-        const doc = htmlSites(code)
+        const doc = htmlSites(code, interactions)
         const { preloads, customBase, sheets, styles, blocks, heroes, sites, modules } = doc
+        for (const style of styles) interactions.styles(style)
+        for (const href of sheets) {
+          if (!/^(?:\/\/|[\w-]+:)/.test(href))
+            sheetsToCheck.push(
+              resolve(href.startsWith('/') ? c.root : dirname(id), href.replace(/^\//, '').split(/[?#]/)[0]),
+            )
+        }
         if (single && sites.length) ctx.critical.document = { code, doc }
         if (single && !customBase) {
           if (
@@ -251,6 +261,18 @@ export function assetTally(settings: AssetTallyOptions = {}): Plugin {
             const src = modules[0].src
             mounts = doc.mounts
             entry = resolve(src.startsWith('/') ? c.root : dirname(id), src.replace(/^\//, ''))
+            if (
+              sites.some((s) => s.syntax === 'html') &&
+              /\.[jt]s$/.test(entry) &&
+              doc.scripts.length === 1 &&
+              !doc.inlineScripts.length &&
+              !/data-assettally-(?:swap|slide)|\son\w+\s*=/i.test(code) &&
+              options.allowBlocking(slash(relative(c.root, entry))) &&
+              inside(c.root, entry)
+            ) {
+              const { SwapPlan } = await import('./swap.js')
+              interactions.swaps = new SwapPlan(entry)
+            }
           }
           if (doc.canvasScripts.length && options.stabilize(slash(relative(c.root, id)))) {
             const { canvasStyles } = await import('./canvas.js')
@@ -299,18 +321,36 @@ export function assetTally(settings: AssetTallyOptions = {}): Plugin {
           const path = resolve(local.startsWith('/') ? c.root : dirname(id), local.replace(/^\//, ''))
           if (inside(c.root, path) && /\.[cm]?[jt]sx?$/.test(path)) {
             inputs.push(path)
-            if (!modules.some((m) => m.src === src)) classic.add(path)
+            if (!modules.some((m) => m.src === src)) {
+              classic.add(path)
+              if (c.publicDir && local.startsWith('/')) {
+                const copy = resolve(c.publicDir, '.' + local)
+                if (inside(c.publicDir, copy)) {
+                  inputs.push(copy)
+                  classic.add(copy)
+                }
+              }
+            }
           }
         }
       }
       if (
         isBuild() &&
-        (inlineScripts.size || inputs.some((p) => !p.endsWith('.html')) || ctx.signals?.length)
+        (sheetsToCheck.length ||
+          inlineScripts.size ||
+          inputs.some((p) => !p.endsWith('.html')) ||
+          ctx.signals?.length)
       ) {
         const { hydrationGraph } = await import('./hydration.js')
         const evidence = [
           ...(ctx.signals ?? []),
-          ...(await hydrationGraph(c.root, inputs, resolver, inlineScripts)),
+          ...(await hydrationGraph(
+            c.root,
+            [...inputs, ...sheetsToCheck],
+            resolver,
+            inlineScripts,
+            interactions,
+          )),
         ]
         if (evidence.length) {
           ctx.enabled = false
@@ -482,7 +522,7 @@ export function assetTally(settings: AssetTallyOptions = {}): Plugin {
       filter: {
         // Keep Vite from scheduling transforms for plain scripts and
         // styles which cannot trigger any of the handlers below.
-        code: /<(?:img\b|h1\b|p\b|[A-Z]|[a-z][\w-]*-)|url\(|position|innerWidth|\.json|\.src|@import|no-assetta/,
+        code: /<(?:img\b|h1\b|p\b|[A-Z]|[a-z][\w-]*-)|url\(|position|innerWidth|\.json|\.src|\]\.(?:classList\.add|style\.display)|setAttribute|@import|no-assetta/,
         id: {
           include: /\.(?:[jt]sx?|mjs|vue|s?css)$|\.vue\?vue&type=style&|\.html\?html-proxy&/,
           exclude: /\/node_modules\//,
@@ -586,7 +626,12 @@ export function assetTally(settings: AssetTallyOptions = {}): Plugin {
           if (options.stabilize(importer)) {
             if ((!file.endsWith('.vue') || proof) && /\btransition\s*:/.test(code)) {
               const { stabilizeOverlay } = await import('./stability.js')
-              const fix = stabilizeOverlay(code, proof)
+              const fix = stabilizeOverlay(code, proof, (base, selector, fixedChild) => {
+                const reason = fixedChild ? 'fixed-descendant' : ctx.interactions?.overlay(base)
+                if (!reason) return false
+                ctx.interactions?.overlays.push({ importer, selector, reason })
+                return true
+              })
               if (fix) {
                 for (const selector of fix.selectors) ctx.critical.overlays.push({ importer, selector })
                 styleEdits = fix.edits
@@ -693,6 +738,8 @@ export function assetTally(settings: AssetTallyOptions = {}): Plugin {
             }).catch(() => undefined)
           }
         }
+        if (optimize && ctx.enabled && ctx.interactions?.swaps?.entry === id)
+          styleEdits = await ctx.interactions.swaps.patch(ctx, code, styleEdits)
         const dom =
           optimize &&
           ctx.enabled &&
@@ -988,9 +1035,22 @@ export function assetTally(settings: AssetTallyOptions = {}): Plugin {
     },
     renderStart: {
       order: 'post',
-      handler(output) {
+      async handler(output) {
         const ctx = current
         copies = undefined
+        // A direct rewrite can remove the only import before Vite sees it.
+        // Emit through the bundler so hashing, deduplication and manifest keys
+        // use the same origin and naming rules as Vite's asset plugin.
+        if (ctx?.enabled && this.environment.name === 'client' && !options.prune) {
+          for (const asset of [...ctx.replacements.keys()].sort()) {
+            this.emitFile({
+              type: 'asset',
+              name: basename(asset),
+              originalFileName: asset,
+              source: await readFile(resolve(c.root, asset)),
+            })
+          }
+        }
         if (
           !ctx?.enabled ||
           this.environment.name !== 'client' ||
@@ -1031,6 +1091,7 @@ export function assetTally(settings: AssetTallyOptions = {}): Plugin {
           ctx.staticPages = await (await import('./static-pages.js')).optimizeBundle(ctx, bundle, settings)
           return
         }
+        if (ctx?.enabled && this.environment.name === 'client') await ctx.interactions?.swaps?.finish(bundle)
         if (ctx && copies && this.environment.name === 'client') {
           const files = await copies
           const occupied = new Set(Object.keys(bundle).map((x) => x.toLowerCase()))
@@ -1122,13 +1183,13 @@ export function assetTally(settings: AssetTallyOptions = {}): Plugin {
       const dir = built
       built = undefined
       const opt = settings.verify === true ? {} : settings.verify
-      const { verify, verificationLines } = await import('./verify.js')
+      const { verify, verificationLines, verificationStatus } = await import('./verify.js')
       try {
         const dest = reportDirectory(c.root, dir)
         const result = await verify(dir, { base: c.base, ...opt }, dest, summary)
         c.logger.info('[AssetTally] ' + join(dest, 'report.html'))
         for (const line of verificationLines(result)) c.logger.info('[AssetTally] ' + line)
-        c.logger.info('[AssetTally] Verification: ' + result.status)
+        c.logger.info('[AssetTally] ' + verificationStatus(result.status))
         if (opt.strict && result.status !== 'passed') throw new Error('Verification ' + result.status)
       } catch (e) {
         if (opt.strict) throw e

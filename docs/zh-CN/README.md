@@ -57,6 +57,10 @@ npx vite build
 
 开发时继续使用原图，生产构建结束后可在终端查看摘要。多尺寸图片可能增加磁盘占用，同时减少手机下载量。
 
+## 从 0.2.1 升级
+
+运行 `npm install -D assettally@0.2.2`，沿用原配置重新构建。Node.js 和 Vite 的版本要求不变。若项目有图库或加载遮罩，请在生产构建中实测连续换图、遮罩退出动画和加载完成后的首次点击。验证工具不会代替你执行这些操作。
+
 ## 验证效果（可选）
 
 仅验证可信的本地产物。首次使用时安装 Chromium，再验证构建目录（默认为 `dist`）。
@@ -92,6 +96,8 @@ assetTally({
 ## 兼容性
 
 - 保留已有 `picture`、`srcset`、`sizes` 和加载提示，跳过远程图片及无法确定的动态绑定。
+- 上线前请用生产构建实测换图和点击。插件会保护能静态识别的 `src` 写入和 URL 选择器，外部脚本控制的图片可加 `no-assettally`。验证通过只表示加载和已配置的预算通过，未测试业务交互。
+- 后端依赖 Vite manifest 原图键时，请设置 `images.prune: false`。保留原图会增加部署体积。
 - 如果服务器或 CDN 禁止内联样式，请设置 `inlineCss: false`。
 - SidePages 1.1 搭配 Vite 8 时，可按页内联独占样式、提前加载水合模块，并保留服务端生成的图片标记。
 - 自定义 SSR 请使用 `mode: 'audit'`。如果在 Vite 构建后另行生成 HTML，请参阅[静态站点指南](https://github.com/jayzoou/AssetTally/blob/main/docs/zh-CN/static-sites.md)。

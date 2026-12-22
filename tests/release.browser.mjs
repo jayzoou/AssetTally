@@ -23,6 +23,11 @@ if (
       join(f.root, 'reports'),
     )
     assert.equal(result.status, 'passed')
+    assert.deepEqual(result.scope, { interactions: 'untested', budgets: [] })
+    assert.match(
+      await f.read('reports/report.html'),
+      /Load checks and configured budgets passed[\s\S]+Interactions not tested/,
+    )
     assert.equal(await f.read('public/existing.txt'), 'preserve')
     assert.match(await f.read('reports/report.html'), /data:image\/png;base64,/)
     assert.equal(JSON.parse(await f.read('reports/verify.json')).status, 'passed')

@@ -79,10 +79,21 @@ test('only unambiguous small local GETs can be parallelized', async (t) => {
   })
   await assert.rejects(job, /a\.json/)
   assert.deepEqual(seen, ['/a.json', '/b.json'])
+
+  const started = []
+  const stalled = runInNewContext(result.toString(), {
+    fetch(url) {
+      started.push(url)
+      return url === '/a.json' ? Promise.reject(Error(url)) : new Promise(() => {})
+    },
+  })
+  assert.deepEqual(started, ['/a.json', '/b.json'])
+  await assert.rejects(Promise.race([stalled, new Promise((resolve) => setImmediate(resolve))]), /a\.json/)
   assert.throws(() => configure({ renderBlocking: 'invalid' }), /renderBlocking/)
   for (const bad of [
     "import fetch from './custom';" + src,
     'const Promise = window.Promise;' + src,
+    'const __atReads = [];' + src,
     src.replace('start(){', 'start(fetch){'),
     src.replace('a.json', 'b.json'),
     src.replace("'a.json'", "'a.json',{method:'POST'}"),

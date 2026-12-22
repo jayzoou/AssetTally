@@ -123,6 +123,7 @@ export type Result = {
   background?: MobileBackground
   threshold?: Decision
   webpQuality?: number
+  jpegQuality?: number
   publicBudget?: number
   bytes?: number
   width?: number
@@ -131,6 +132,31 @@ export type Result = {
   variants?: File[]
   sizes?: string
   reserve?: boolean
+}
+
+// An already compressed photo gets no benefit from a lower pixel count at
+// high DPR. In addition to the local comparison, require 42 dB RGB PSNR
+// and retain the energy of adjacent-pixel differences in both directions.
+export function clearPhoto(a: Buffer, b: Buffer, width: number) {
+  if (!similar(a, b, width)) return false
+  let error = 0,
+    before = 0,
+    after = 0
+  const stride = width * 3
+  for (let i = 0; i < a.length; i++) {
+    error += (a[i] - b[i]) ** 2
+    if (i % stride >= 3) {
+      before += (a[i] - a[i - 3]) ** 2
+      after += (b[i] - b[i - 3]) ** 2
+    }
+    if (i >= stride) {
+      before += (a[i] - a[i - stride]) ** 2
+      after += (b[i] - b[i - stride]) ** 2
+    }
+  }
+  return (
+    error <= (a.length * 255 ** 2) / 10 ** 4.2 && after >= before * 0.97 ** 2 && after <= before * 1.03 ** 2
+  )
 }
 
 // Compare decoded RGB in local 8x8 windows. Reject concentrated artifacts as
@@ -820,7 +846,8 @@ export class Encoder {
     const inferred = !!layout && !p.sizes && !p.widths
     const autoSlot = inferred && !!(layout.cappedCover || layout.sizes.startsWith('auto,'))
     const compactPublic = copiedPublic && autoSlot && p.responsive && p.strategy === 'balanced'
-    const taggedPhoto = compactPublic && format === 'jpeg' && m.hasProfile && p.webp
+    const gallery = !!layout?.gallery && inferred && copiedPublic && p.responsive && p.strategy === 'balanced'
+    const taggedPhoto = (compactPublic || gallery) && format === 'jpeg' && m.hasProfile && p.webp
     if (
       (format !== 'png' && format !== 'jpeg') ||
       !width ||
@@ -849,7 +876,9 @@ export class Encoder {
     const slot = sizes?.match(/^(\d+)px$/)?.[1]
     // Prioritize the high-density phone candidate if only one file fits.
     // A fluid source gets a small, bounded ladder rather than every breakpoint.
-    const fluid = sizes?.match(/(?:^|,\s*)([0-9.]+)vw$/)?.[1]
+    const fluid =
+      sizes?.match(/(?:^|,\s*)([0-9.]+)vw$/)?.[1] ??
+      (gallery ? sizes?.match(/^min\(([0-9.]+)vw,/)?.[1] : undefined)
     const scale = fluid ? Number(fluid) / 100 : 1
     // A proven square container can be considerably smaller than a phone.
     // Prioritize the mobile 2x candidate, then desktop and low density.
@@ -876,30 +905,41 @@ export class Encoder {
         : undefined
     const fixed = slots?.[0] ?? Number(slot)
     const high = cards?.high ?? (fixed ? 3 * fixed : undefined)
-    const ladder = cards
-      ? cards.ladder
-      : compactPublic
-        ? layout?.cappedCover
-          ? [944, 432]
-          : [800, 384]
-        : slots
-          ? smart && copiedPublic && slots.length > 1
-            ? [slots[0] * 2, 3 * slots[0], slots[0]]
-            : [slots[0] * 2, Math.max(...slots), slots[0], ...(smart ? [3 * slots[0]] : [])]
-          : slot
-            ? [1, 2, 3].map((n) => n * Number(slot))
-            : (fluidWidths ??
-              (inferred
-                ? [
-                    Math.ceil((800 * scale) / 32) * 32,
-                    Math.ceil((416 * scale) / 32) * 32,
-                    smart && width >= 1440
-                      ? roundUp(widePhone * 3 * scale)
-                      : Math.ceil((1088 * scale) / 32) * 32,
-                  ]
-                : [480, 768, 1024, 1440]))
+    const galleryLadder =
+      gallery && layout?.galleryLayout && smart
+        ? [432, 1296, 864]
+        : gallery && fluid && smart
+          ? [roundUp(416 * scale), roundUp(3 * widePhone * scale), roundUp(2 * 416 * scale)]
+          : undefined
+    const ladder =
+      galleryLadder ??
+      (cards
+        ? cards.ladder
+        : compactPublic
+          ? layout?.cappedCover
+            ? [944, 432]
+            : [800, 384]
+          : slots
+            ? smart && copiedPublic && slots.length > 1
+              ? [slots[0] * 2, 3 * slots[0], slots[0]]
+              : [slots[0] * 2, Math.max(...slots), slots[0], ...(smart ? [3 * slots[0]] : [])]
+            : slot
+              ? [1, 2, 3].map((n) => n * Number(slot))
+              : (fluidWidths ??
+                (inferred
+                  ? [
+                      Math.ceil((800 * scale) / 32) * 32,
+                      Math.ceil((416 * scale) / 32) * 32,
+                      smart && width >= 1440
+                        ? roundUp(widePhone * 3 * scale)
+                        : Math.ceil((1088 * scale) / 32) * 32,
+                    ]
+                  : [480, 768, 1024, 1440])))
     const canResize =
-      (!m.hasProfile || !!slots || taggedPhoto) && (!slots || width === height) && p.responsive && !!sizes
+      (!m.hasProfile || !!slots || taggedPhoto) &&
+      ((!slots && !layout?.squareCover) || width === height) &&
+      p.responsive &&
+      !!sizes
     const threshold =
       p.minBytes === 'auto' && size < normalBytes
         ? smallPlan(
@@ -1052,8 +1092,15 @@ export class Encoder {
       size >= width * height * 1.5 &&
       p.minBytes === 'auto' &&
       format === 'png'
-    const candidate = (target: number, out: Format, quality = p.quality, search = 35) => {
-      const lossless = format === 'png' || p.strategy === 'lossless'
+    const candidate = (
+      target: number,
+      out: Format,
+      quality = p.quality,
+      search = 35,
+      chroma444 = false,
+      exact = false,
+    ) => {
+      const lossless = exact || format === 'png' || p.strategy === 'lossless'
       const cropLeft = target === mobile?.width ? mobile.cropLeft : undefined
       // Lossless WebP uses quality to tune compression search, not
       // quantization. Never change the lossy quality or skip pixel checks.
@@ -1079,13 +1126,20 @@ export class Encoder {
           search = Math.max(search, 65)
         quality = Math.min(quality, search)
       } else if (thumbnail && out === 'webp') quality = Math.min(quality, 25)
+      const verifyDisplay = gallery && !!m.icc && format === 'jpeg'
       const key = digest(
         JSON.stringify([
-          cropLeft === undefined
-            ? effort === undefined
-              ? 2
-              : ['lossless-webp', effort]
-            : ['crop', cropLeft],
+          target === width && out === 'jpeg'
+            ? 'jpeg-native-42db-v1'
+            : verifyDisplay
+              ? ['gallery-icc', chroma444]
+              : chroma444
+                ? 'jpeg-444'
+                : cropLeft === undefined
+                  ? effort === undefined
+                    ? 2
+                    : ['lossless-webp', effort]
+                  : ['crop', cropLeft],
           versions,
           p.strategy,
           source,
@@ -1112,7 +1166,7 @@ export class Encoder {
         m.icc,
         cropLeft,
         height,
-        effort,
+        { effort, chroma444, verifyDisplay },
         cost,
         open,
       ).catch((error) => {
@@ -1128,6 +1182,31 @@ export class Encoder {
     const stats = this.stats
     async function select(target: number, limit = Infinity) {
       let best: File | undefined
+      // A gallery can reuse the same file for a thumbnail and a main
+      // image. Never weaken validation to fill a missing density rung.
+      if (
+        gallery &&
+        format === 'jpeg' &&
+        target < width &&
+        autoPhoto &&
+        !layout?.squareCover &&
+        !layout?.galleryLayout
+      ) {
+        // Avoid multiple speculative encodes of an already compact photo.
+        if (target >= width * 0.75 && size < width * height * 0.2)
+          return p.webp ? candidate(target, 'webp') : undefined
+        if (p.webp) {
+          for (const q of target <= 512 ? [96, 99] : [92, 96, 99]) {
+            const next = await candidate(target, 'webp', q)
+            if (next) return next
+          }
+        }
+        const jpeg =
+          (await candidate(target, 'jpeg', p.quality)) ??
+          (await candidate(target, 'jpeg', target <= 512 ? 92 : 96, 35, true))
+        if (jpeg || !p.webp || pixelsAt(target) > 300000) return jpeg
+        return candidate(target, 'webp', p.quality, 35, false, true)
+      }
       // For copied card images, avoid encoding a second fallback for
       // every width. Only try the native codec if WebP fails its checks.
       if (compactPublic && p.webp && target < width) {
@@ -1187,7 +1266,7 @@ export class Encoder {
     // A forwarded URL may also feed a link or other application logic.
     // These plans can only emit responsive metadata. Use the retained
     // original for the byte budget, not an unpublishable full-size WebP.
-    const tryFull = !resize && !compactPublic && !preserve
+    const tryFull = (!resize || gallery) && !compactPublic && !taggedPhoto && !preserve
     if (preserve && !resize && !compactPublic && !autoSlot) this.stats.predictedSkips++
     if (tryFull && !fullPossible) this.stats.predictedSkips++
     // Predict local artifacts on a small tile of dense photographs before
@@ -1354,6 +1433,25 @@ export class Encoder {
       // file. Avoid a speculative second encode when it is unlikely to fit.
       const first = chosen[0]
       const forecast = strictPublic ? planLimit - (available - budget) : budget
+      // Keep the verified smaller file when even it would exhaust the
+      // remaining automatic budget. A larger rung would have to displace
+      // it to fit. Never skip the first rung or the native-resolution check.
+      if (
+        !job &&
+        first &&
+        gallery &&
+        smart &&
+        autoPhoto &&
+        format === 'jpeg' &&
+        p.maxPublicBytes === 'auto' &&
+        w > first.width &&
+        w >= width * 0.75 &&
+        budget <= first.bytes
+      ) {
+        this.stats.budgetSkips++
+        this.stats.skippedVariants++
+        continue
+      }
       if (first && smart && copiedPublic && slots && slots.length > 1 && w === slots[0]) {
         this.stats.predictedSkips++
         continue
@@ -1392,7 +1490,21 @@ export class Encoder {
         continue
       }
       this.stats.variantPixels += pixelsAt(w)
-      const item = job ? job.value : await select(w, limit)
+      let item = job ? job.value : await select(w, limit)
+      // A compact JPEG may miss the pixel check at the default quality.
+      // Retry one small automatic rung. All byte and pixel gates still apply.
+      if (
+        !item &&
+        autoPhoto &&
+        (layout?.squareCover || layout?.galleryLayout) &&
+        inferred &&
+        format === 'jpeg' &&
+        w <= 512
+      ) {
+        const native = await candidate(w, 'jpeg', 96)
+        const webp = p.webp ? await candidate(w, 'webp', 96) : undefined
+        item = webp && (!native || webp.bytes < native.bytes) ? webp : native
+      }
       if (!item || item.bytes >= fallback) continue
       if (item.bytes > budget) {
         if (
@@ -1447,6 +1559,52 @@ export class Encoder {
       while (variants.length && variants.at(-1)!.bytes >= item.bytes) variants.pop()
       variants.push(item)
     }
+    // Plan a compact, native-resolution JPEG *after* the low-density
+    // rungs. Never evict a good phone size to pay for a full-size file.
+    let jpegQuality: number | undefined
+    if (
+      !full &&
+      fullPossible &&
+      gallery &&
+      smart &&
+      autoPhoto &&
+      p.compress &&
+      !preserve &&
+      !m.hasProfile &&
+      format === 'jpeg' &&
+      width >= 640 &&
+      width * height <= 2_000_000 &&
+      size >= normalBytes &&
+      size < width * height * 0.2
+    ) {
+      const used = variants.reduce((n, f) => n + f.bytes, 0)
+      const extra = p.maxPublicBytes === 'auto' && used ? Math.min(49152, Math.floor(size / 2)) : 0
+      const limit = Math.min(
+        (publicBudget ?? Infinity) + extra - used,
+        size - Math.max(p.minSavingsBytes, (size * p.minSavingsPercent) / 100),
+      )
+      if (limit > used) {
+        for (const q of [76, 79]) {
+          const file = await candidate(width, 'jpeg', q)
+          if (!file) continue
+          if (
+            file.bytes <= limit &&
+            file.bytes >= used &&
+            variants.every(
+              (v) =>
+                file.bytes - v.bytes >=
+                Math.max(1024, (file.bytes * Math.max(10, p.minSavingsPercent)) / 100),
+            )
+          ) {
+            full = file
+            jpegQuality = q
+            webpQuality = undefined
+            if (extra && base.publicBudget !== undefined) base.publicBudget += extra
+          }
+          break
+        }
+      }
+    }
     const denseWidth = threshold?.displayWidth
       ? 3 * threshold.displayWidth
       : (high ?? (wide ? 3 * wide : fluid ? widePhone * scale * 3 : undefined))
@@ -1456,6 +1614,7 @@ export class Encoder {
       threshold,
       background: variants.length ? mobile : undefined,
       webpQuality: full ? webpQuality : undefined,
+      jpegQuality,
       status: full || variants.length ? 'optimized' : 'no-benefit',
       full,
       variants,
@@ -1476,7 +1635,15 @@ export class Encoder {
     icc: Buffer | undefined,
     cropLeft: number | undefined,
     height: number,
-    effort: number | undefined,
+    {
+      effort,
+      chroma444,
+      verifyDisplay,
+    }: {
+      effort: number | undefined
+      chroma444: boolean
+      verifyDisplay: boolean
+    },
     cost: (pixels: number) => number,
     open?: OpenImage,
   ): Promise<File | undefined> {
@@ -1562,7 +1729,7 @@ export class Encoder {
         if (format === 'webp')
           enc.webp({ lossless, quality, smartSubsample: true, ...(effort === undefined ? {} : { effort }) })
         else if (format === 'png') enc.png({ compressionLevel: 9, adaptiveFiltering: true })
-        else enc.jpeg({ quality, mozjpeg: true })
+        else enc.jpeg({ quality, mozjpeg: true, ...(chroma444 ? { chromaSubsampling: '4:4:4' } : {}) })
         this.record('prepareMs', prepared)
         const encoding = performance.now()
         const result = await enc.toBuffer()
@@ -1609,7 +1776,21 @@ export class Encoder {
             width <= 512 && height <= 512
               ? await Promise.all([reference(), output()])
               : [await reference(), await output()]
-          if (!(lossless ? equalRgba(a, b, strict) : similar(a, b, width))) return reject()
+          if (
+            !(lossless
+              ? equalRgba(a, b, strict)
+              : format === 'jpeg' && width === original
+                ? clearPhoto(a, b, width)
+                : similar(a, b, width))
+          )
+            return reject()
+          // Compare a direct display-space resize too. Color conversion
+          // before and after filtering need not round to the same values.
+          if (verifyDisplay) {
+            const target = await ref.clone().removeAlpha().raw().toBuffer()
+            const display = lossless ? await sharp(result).removeAlpha().raw().toBuffer() : b
+            if (!similar(target, display, width)) return reject()
+          }
         } finally {
           this.record('validateMs', validating)
         }

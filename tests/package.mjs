@@ -6,6 +6,7 @@ import assert from 'node:assert/strict'
 import { screenshot } from './p15.fixture.mjs'
 import { responsiveFixture } from './p12.fixture.mjs'
 import { styleSample } from './p20.fixture.mjs'
+import { direct, catalog, slides } from './compatibility.fixture.mjs'
 import { startup } from './p18.fixture.mjs'
 import { setupCanvas, setupSections } from './p17.fixture.mjs'
 import { setupLoader, setupPortraits, overlay } from './p16.fixture.mjs'
@@ -117,6 +118,34 @@ try {
       JSON.parse(await readFile(join(legacy, '.assettally/build.json'), 'utf8')).buildTier,
       'direct',
     )
+  }
+  for (const kind of ['react', 'vue', 'html', 'css']) {
+    const folder = resolve(dir, 'manifest-' + kind)
+    const f = await fixture(kind === 'css' ? 'html' : kind, folder)
+    await direct(f, kind)
+    const framework = kind === 'react' || kind === 'vue'
+    const config = `import assetTally from 'assettally/vite'
+${framework ? "import framework from '@vitejs/plugin-" + kind + "'" : ''}
+export default {plugins:[${framework ? 'framework(),' : ''}assetTally({images:{prune:false},report:'detailed'})]}`
+    await f.put('vite.config.ts', config)
+    run('node', [vite, 'build', '--manifest'], folder)
+    const file = JSON.parse(await f.read('dist/.vite/manifest.json'))['source.png']?.file
+    assert.ok(file, kind)
+    assert.deepEqual(await readFile(join(folder, 'dist', file)), await readFile(join(folder, 'source.png')))
+    assert.equal(JSON.parse(await f.read('.assettally/build.json')).counts.optimized, 1)
+    if (kind === 'html') {
+      await catalog(f)
+      run('node', [vite, 'build'], folder)
+      assert.match(await f.read('dist/index.html'), /<img id="product"[^>]*data-assettally-swap[^>]*srcset=/)
+      assert.equal(JSON.parse(await f.read('.assettally/build.json')).changes.responsiveSwaps, 1)
+      await slides(f)
+      run('node', [vite, 'build', '--base', '/shop/'], folder)
+      assert.equal(JSON.parse(await f.read('.assettally/build.json')).changes.swapSources, 2)
+      const entry = (await f.read('dist/index.html')).match(/src="\/shop\/(assets\/[^"]+\.js)"/)[1]
+      const output = await f.read('dist/' + entry)
+      assert.match(output, /\/shop\/item-2\.png/)
+      assert.doesNotMatch(output, /\.assettally\/cache/)
+    }
   }
   for (const kind of ['react', 'vue', 'html']) {
     const folder = resolve(dir, kind)
@@ -378,12 +407,13 @@ export default defineConfig({ plugins: [${framework ? 'framework(),' : ''}assetT
     const boot = await startup(f, kind)
     const originalBoot = await f.read(boot)
     await f.put('delay.css', styleSample())
-    run('node', [vite, 'build'], folder)
+    const startupBuild = run('node', [vite, 'build'], folder)
+    assert.match(startupBuild, /1 parallel JSON groups/)
     const code = (
       await Promise.all((await f.files()).filter((x) => x.endsWith('.js')).map((x) => f.read('dist/' + x)))
     ).join('')
     assert.ok(
-      /Promise\.all\(\[fetch\([^)]*a\.json[^)]*\),\s*fetch\([^)]*b\.json/.test(code),
+      /\[fetch\([^)]*a\.json[^)]*\),\s*fetch\([^)]*b\.json[^)]*\)\]\.map\(/.test(code),
       kind + ' missing parallel JSON reads',
     )
     const styled = await f.read('dist/index.html')

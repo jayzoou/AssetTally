@@ -77,6 +77,25 @@ test('ambiguous requests and changing or invalid input are never speculated', as
   const code = `async function start(){${loop};return list.parts}start()`
   const output = await edit(code)
   assert.ok(output)
+
+  const waiting = structuredClone(rows)
+  const started = []
+  const stalled = runInNewContext(output.toString(), {
+    fetch: async (url) => {
+      if (url === '/list.json') return { json: async () => ({ parts: waiting }) }
+      started.push(url)
+      if (url === '/part-A.json') return { json: async () => 1 }
+      if (url === '/part-B.json') throw Error(url)
+      return new Promise(() => {})
+    },
+  })
+  await assert.rejects(Promise.race([stalled, new Promise((resolve) => setImmediate(resolve))]), /B\.json/)
+  assert.equal(waiting[0].data, 1)
+  assert.ok(waiting.slice(1).every((x) => !('data' in x)))
+  assert.deepEqual(
+    started,
+    rows.slice(0, 4).map((x) => x.jsonPath),
+  )
   const recovery = loop.replace(
     'item.data=await (await fetch(item.jsonPath)).json()',
     'let value={};try{value=await (await fetch(item.jsonPath)).json()}catch(e){value={}}item.data=value',

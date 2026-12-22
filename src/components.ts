@@ -42,7 +42,7 @@ export type Port = {
 export type Hop = { file: string; port: Port; target?: string }
 export const metaKey = (prop: string) => 'assetTallyMeta_' + prop
 type Link = { port?: Port; preserve?: boolean; source?: string; symbol: string; prop: string }
-type End = { port?: Port; preserve?: boolean; end: true; ignore?: Ignore }
+type End = { target: Attr[]; port?: Port; preserve?: boolean; end: true; ignore?: Ignore }
 type Step = Link | End | undefined
 type Trace = (symbol: string, prop: string) => Step
 function memoize(trace: Trace | undefined): Trace | undefined {
@@ -71,6 +71,7 @@ function next(
     if (prop !== 'src') return
     return {
       end: true,
+      target: attrs,
       ignore: readMarker(
         attrs.filter((a) => marker.test(a.name)),
         () => {},
@@ -472,6 +473,8 @@ function vueTrace(code: string, filename: string) {
           ambiguous = true
         }
         const arg = p.arg?.type === NodeTypes.SIMPLE_EXPRESSION && p.arg.isStatic ? p.arg.content : undefined
+        if (n.tag === 'img' && p.name === 'on' && arg)
+          attrs.push({ name: 'on' + arg, value: p.exp?.loc.source, start: 0, end: 0 })
         const expr = p.exp?.loc.source.trim() ?? (p.name === 'bind' ? arg : '') ?? ''
         if (p.name === 'bind') {
           if (!arg || p.modifiers.length) ambiguous = true
@@ -646,6 +649,7 @@ export async function forwardedSites(
           protected: false,
           attrs: [{ ...a, name: 'src', value }],
           forward: {
+            target: end.target,
             preserve: end.preserve || !!a.data?.member,
             original: a.value,
             prop: a.name,
@@ -655,7 +659,8 @@ export async function forwardedSites(
           },
         }
         sites.push(site)
-        if (plan && chain.length === files.length) await plan(site, call, chain)
+        if (plan && chain.length === files.length && !ctx.interactions?.image(end.target, value))
+          await plan(site, call, chain)
       } catch {
         /* unresolved, ambiguous or unsupported component syntax */
       }
