@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { preview } from 'vite'
 import { chromium, webkit, firefox } from 'playwright-core'
+import sharp from 'sharp'
 import { fixture, markup } from './fixtures.mjs'
 import { catalog, indirect, slides, product } from './compatibility.fixture.mjs'
 
@@ -334,22 +335,35 @@ for (const engine of [chromium, webkit, firefox].filter((e) => selected === 'all
             const img = page.locator(selector)
             const info = await img.evaluate(async (el) => {
               await el.decode()
+              // WebKit can resolve decode() before the selected JPEG is drawable.
+              // Cross one paint boundary after decoding, including on first load.
+              await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+              const rect = el.getBoundingClientRect()
               const ctx = document.createElement('canvas').getContext('2d')
               ctx.drawImage(el, 0, 0, 1, 1)
               return {
                 src: new URL(el.src).pathname,
                 chosen: new URL(el.currentSrc).pathname,
                 set: el.srcset,
-                width: el.getBoundingClientRect().width,
+                width: rect.width,
+                clip: {
+                  x: Math.floor(rect.x + rect.width / 2),
+                  y: Math.floor(rect.y + rect.height / 2),
+                  width: 8,
+                  height: 8,
+                },
                 pixel: Array.from(ctx.getImageData(0, 0, 1, 1).data),
               }
             })
             assert.equal(info.src, '/shop/product-' + n + '.jpg')
             assert.equal(Math.round(info.width), expectedWidth)
-            assert.ok(
-              info.pixel[n === 1 ? 0 : 2] > info.pixel[n === 1 ? 2 : 0] + 35,
-              JSON.stringify({ mode, dpr, selector, n, info }),
-            )
+            // Sample both the displayed image and the decoded source once. Never retry a color mismatch.
+            const shot = await page.screenshot({ clip: info.clip })
+            const screen = Array.from(await sharp(shot).resize(1, 1).raw().toBuffer())
+            const detail = JSON.stringify({ mode, dpr, selector, n, info, screen })
+            for (const pixel of [info.pixel, screen]) {
+              assert.ok(pixel[n === 1 ? 0 : 2] > pixel[n === 1 ? 2 : 0] + 35, detail)
+            }
             return info
           }
           const visible = mode === 'flex' ? '#hero' : '.slide.active'
@@ -375,10 +389,6 @@ for (const engine of [chromium, webkit, firefox].filter((e) => selected === 'all
               hero.srcset.includes(new URL(hero.currentSrc).pathname + ' 1280w')
             )
           })
-          // At a breakpoint WebKit can expose the new currentSrc before a
-          // previously hidden image is drawable. Read the first rendering
-          // opportunity after selection. Never retry a failed color check.
-          await page.evaluate(() => new Promise(requestAnimationFrame))
           await verify('#hero', 2, mode === 'flex' ? 550 : 1100)
           assert.ok(
             requests.every((url) => url.includes('/shop/assets/')),
